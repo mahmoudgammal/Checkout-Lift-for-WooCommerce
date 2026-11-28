@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,7 +60,7 @@ When checkout recording is enabled, the plugin also measures a privacy-minimized
 * **Pro analytics** adds 90-day and custom ranges, checkout and outcome filters, comparisons, recognized revenue, recovery attribution, and CSV breakdowns
 * **No external analytics service** and no invented historical backfill; reporting starts with measured activity
 
-The separately installed **Pro add-on** adds Multi-Step Checkout, Google Places Address Autocomplete, Date, Time, DateTime, File Upload, Fee, and Repeater fields; cart/payment/shipping conditions; a four-email recovery sequence; secure cart resume; and advanced revenue analytics. Lite does not ship or load those implementations, and its settings show one contextual upgrade prompt instead of locked controls.
+The separately installed **Pro add-on** adds Google Places Address Autocomplete, Date, Time, DateTime, File Upload, Fee, and Repeater fields; cart/payment/shipping conditions; a four-email recovery sequence; secure cart resume; and advanced revenue analytics. Lite does not ship or load those implementations, and its settings show one contextual upgrade prompt instead of locked controls.
 
 = Built for privacy =
 
@@ -114,7 +114,7 @@ Support is partial. This release does not declare full WooCommerce Checkout Bloc
 
 **Available on supported block flows:** checkout activity capture; hiding, requiring, renaming, reordering, and resizing supported built-in address fields; custom Text and Select fields; and country-based conditions.
 
-**Does not work on the block checkout:** multi-step checkout and field-to-field conditions. Number, Email and URL fields appear as plain text. The Pro-only Date, Time, File upload, Fee and Repeater field types and some Pro condition rules, such as product-category conditions, are also classic-checkout only.
+**Does not work on the block checkout:** field-to-field conditions. Number, Email and URL fields appear as plain text. The Pro-only Date, Time, File upload, Fee and Repeater field types and some Pro condition rules, such as product-category conditions, are also classic-checkout only.
 
 Anything in that second list is **marked in the editor** when your store uses the Checkout block, so you can see it while you are configuring rather than afterwards. The classic checkout is unaffected and keeps all of it.
 
@@ -170,6 +170,10 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.0.4 =
+* Fix: On the Checkout block, a customer who has just placed an order is no longer tracked as a new unfinished checkout, so they no longer receive a recovery email for it
+* Tweak: The reset description in Tools no longer mentions multi-step checkout
+
 = 1.0.3 =
 * New: Unfinished checkouts are marked abandoned after the idle time you set, so abandoned totals are counted
 * New: Recent checkout activity lists the products that were in each cart
@@ -211,6 +215,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Stops customers who just ordered on the Checkout block from being tracked as unfinished checkouts. Recommended for stores using the Checkout block.
 
 = 1.0.3 =
 Marks abandoned checkouts on the free version, shows cart products, fixes phone flags and saved phone numbers, and adds an Arabic translation.

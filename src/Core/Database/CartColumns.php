@@ -70,12 +70,38 @@ final class CartColumns {
 	public const UNFINISHED_STATUSES = array( 'open', 'abandoned' );
 
 	/**
+	 * Seconds after an order in which a capture of the same cart is a late one.
+	 */
+	public const LATE_CAPTURE_SECONDS = 120;
+
+	/**
 	 * Whether a stored row has not yet ended in an order.
 	 *
 	 * @param array<string, mixed> $row Stored cart row.
 	 */
 	public static function is_unfinished( array $row ): bool {
 		return in_array( (string) ( $row['status'] ?? '' ), self::UNFINISHED_STATUSES, true );
+	}
+
+	/**
+	 * Whether a capture of these items belongs to a checkout an order just closed.
+	 *
+	 * A capture sent while the order is being placed can be handled after it.
+	 * Stored as new activity, it would open a checkout for a customer who has
+	 * just paid, and recovery would message them about it.
+	 *
+	 * @param array<string, mixed> $row   Latest stored row for the session.
+	 * @param string               $items Items of the incoming capture, as stored.
+	 * @param int                  $now   Current Unix time.
+	 */
+	public static function closed_moments_ago( array $row, string $items, int $now ): bool {
+		if ( self::is_unfinished( $row ) || (string) ( $row['items'] ?? '' ) !== $items ) {
+			return false;
+		}
+
+		$closed_at = strtotime( (string) ( $row['updated_at'] ?? '' ) . ' UTC' );
+
+		return false !== $closed_at && $now - $closed_at <= self::LATE_CAPTURE_SECONDS;
 	}
 
 	/**

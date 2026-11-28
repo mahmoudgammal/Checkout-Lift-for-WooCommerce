@@ -109,6 +109,10 @@ final class CartCapture {
 			);
 		}
 
+		if ( null !== $existing && CartColumns::closed_moments_ago( $existing, (string) $row['items'], time() ) ) {
+			return $this->refused( 'already_ordered' );
+		}
+
 		$token   = $this->tokens->create();
 		$cart_id = $this->carts->insert( $row, $this->tokens->hash( $token ) );
 

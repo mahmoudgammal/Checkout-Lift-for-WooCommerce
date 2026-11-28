@@ -319,6 +319,24 @@
 		},
 
 		/**
+		 * Report whether the order is being placed or has been placed.
+		 *
+		 * A capture sent from here on reaches the server after the order has
+		 * closed the saved checkout, and would open a new one for a customer
+		 * who has already paid. A failed attempt returns the store to idle, so
+		 * capturing resumes when the customer carries on.
+		 *
+		 * @return {boolean} Whether the order is in progress or complete.
+		 */
+		placing: function () {
+			var checkout = store( 'wc/store/checkout' );
+
+			return !! checkout && [ 'isBeforeProcessing', 'isProcessing', 'isAfterProcessing', 'isComplete' ].some( function ( state ) {
+				return 'function' === typeof checkout[ state ] && checkout[ state ]();
+			} );
+		},
+
+		/**
 		 * Watch the data stores for changes.
 		 *
 		 * @param {Function} onChange Called when something may have changed.
@@ -339,8 +357,9 @@
 				var last = '';
 
 				// Compare payloads so unrelated store writes do not restart the debounce.
+				// The order state is part of it, so a failed attempt sends what it held back.
 				window.wp.data.subscribe( function () {
-					var current = JSON.stringify( self.read() ) + String( self.consented() );
+					var current = JSON.stringify( self.read() ) + String( self.consented() ) + String( self.placing() );
 
 					if ( current !== last ) {
 						last = current;
@@ -409,7 +428,7 @@
 	 * @param {boolean} leaving Whether the page is going away.
 	 */
 	function send( leaving ) {
-		if ( stopped ) {
+		if ( stopped || ( source.placing && source.placing() ) ) {
 			return;
 		}
 

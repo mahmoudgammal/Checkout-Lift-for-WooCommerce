@@ -358,6 +358,72 @@ describe( 'cart tracker', () => {
 			expect( global.fetch ).toHaveBeenCalledTimes( 2 );
 		} );
 
+		it( 'sends nothing once the order is being placed, even when the page is left', () => {
+			document.body.innerHTML = BLOCK_MARKUP;
+
+			let status = 'idle';
+			const billing = { email: 'shopper@example.test' };
+
+			installStores( {
+				'wc/store/cart': cartStore( billing ),
+				'wc/store/checkout': {
+					isBeforeProcessing: () => 'before_processing' === status,
+					isProcessing: () => 'processing' === status,
+					isAfterProcessing: () => 'after_processing' === status,
+					isComplete: () => 'complete' === status,
+				},
+			} );
+
+			run();
+
+			expect( global.fetch ).toHaveBeenCalledTimes( 1 );
+
+			// Placing the order changes the stores the tracker watches. A send
+			// now reaches the server after the order closed the saved checkout
+			// and opens a new one for a customer who has already paid.
+			[ 'before_processing', 'processing', 'after_processing', 'complete' ].forEach( ( state ) => {
+				status = state;
+				billing.phone = '0100000000' + state.length;
+				subscribers.forEach( ( callback ) => callback() );
+				jest.runOnlyPendingTimers();
+			} );
+
+			// The redirect to the order-received page hides this one.
+			hide();
+
+			expect( global.fetch ).toHaveBeenCalledTimes( 1 );
+		} );
+
+		it( 'carries on capturing after an order attempt fails', () => {
+			document.body.innerHTML = BLOCK_MARKUP;
+
+			let processing = false;
+			const billing = { email: 'shopper@example.test' };
+
+			installStores( {
+				'wc/store/cart': cartStore( billing ),
+				'wc/store/checkout': { isProcessing: () => processing },
+			} );
+
+			run();
+
+			processing = true;
+			billing.phone = '01000000000';
+			subscribers.forEach( ( callback ) => callback() );
+			jest.runOnlyPendingTimers();
+
+			expect( global.fetch ).toHaveBeenCalledTimes( 1 );
+
+			// A declined payment or a validation error returns the checkout
+			// to idle, and the customer may still walk away from it.
+			processing = false;
+			subscribers.forEach( ( callback ) => callback() );
+			jest.runOnlyPendingTimers();
+
+			expect( global.fetch ).toHaveBeenCalledTimes( 2 );
+			expect( JSON.parse( global.fetch.mock.calls[ 1 ][ 1 ].body ).phone ).toBe( '01000000000' );
+		} );
+
 		it( 'runs without the jQuery bridge, which that checkout does not load', () => {
 			document.body.innerHTML = BLOCK_MARKUP;
 			installStores( {

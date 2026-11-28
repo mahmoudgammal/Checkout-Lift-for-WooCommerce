@@ -15,7 +15,7 @@ use DesignTich\SimpleCheckoutFieldsEditor\Core\Admin\AdminMenu;
  * Registers one place for everything that is a setting.
  *
  * Settings had grown into whichever screen happened to need them: recovery
- * timings behind the Recovery tab, multi-step and autocomplete behind the
+ * timings behind the Recovery tab, autocomplete behind the
  * field editor's Advanced tab. Each was findable only by someone who already
  * knew where to look.
  */

@@ -127,7 +127,7 @@ export default function Tools() {
 				<CardBody>
 					<p>
 						{ __(
-							'Download every checkout field, along with the multi-step and autocomplete settings, as one file. Keep it before making large changes, or use it to copy this setup to another store.',
+							'Download every checkout field, along with the autocomplete settings, as one file. Keep it before making large changes, or use it to copy this setup to another store.',
 							'checkout-lift-for-woocommerce'
 						) }
 					</p>
@@ -164,7 +164,7 @@ export default function Tools() {
 				<CardBody>
 					<p>
 						{ __(
-							'Clears every field customisation and returns the checkout to the WooCommerce defaults. Multi-step, autocomplete, and recovery settings are left alone.',
+							'Clears every field customisation and returns the checkout to the WooCommerce defaults. Autocomplete and recovery settings are left alone.',
 							'checkout-lift-for-woocommerce'
 						) }
 					</p>
