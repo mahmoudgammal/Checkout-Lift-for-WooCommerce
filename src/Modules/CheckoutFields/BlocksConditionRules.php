@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields;
 
 use DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldConditions\FieldConditionParser;
+use DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldConditions\FieldRuleEvaluator;
 
 /**
  * Turns a field's stored conditions into the rules WooCommerce evaluates.
@@ -47,15 +48,41 @@ final class BlocksConditionRules {
 	);
 
 	/**
-	 * Comparisons a field rule may use.
-	 *
-	 * Only equality, deliberately. The rest of the editor's operators are
-	 * about substrings, emptiness and numeric order on values the document
-	 * object holds as free text, and each needs its own decision about what it
-	 * should mean. Equality covers the common case, which is a field that
-	 * appears for one country.
+	 * Operators with a negated counterpart, expressed as `not` of the positive.
 	 */
-	private const FIELD_OPERATORS = array( 'is', 'is_not' );
+	private const NEGATIONS = array(
+		'is_not'       => 'is',
+		'not_contains' => 'contains',
+		'is_not_empty' => 'is_empty',
+		'checked'      => 'unchecked',
+		'not_in'       => 'in',
+	);
+
+	/**
+	 * What PHP's `trim()` removes, which is what "empty" means on classic.
+	 */
+	private const TRIMMED_PATTERN = '^[ \t\n\r\x0B\x00]*$';
+
+	/**
+	 * Groups compared without regard to case.
+	 *
+	 * Mirrors the classic checkout: `FieldRuleEvaluator::basic_matches()`
+	 * lowercases both sides for `conditions`, while `dependency_matches()`
+	 * compares `field_dependencies` exactly.
+	 */
+	private const CASE_FOLDED_GROUPS = array( 'conditions' );
+
+	/**
+	 * Characters with a meaning in a regular expression.
+	 */
+	private const REGEX_SYNTAX = '^$\\.*+?()[]{}|';
+
+	/**
+	 * Classic checkout rule semantics, the reference every translation follows.
+	 *
+	 * @var FieldRuleEvaluator
+	 */
+	private FieldRuleEvaluator $classic;
 
 	/**
 	 * Create the rule translator.
@@ -63,6 +90,7 @@ final class BlocksConditionRules {
 	 * @param BlocksCustomFields $custom_fields Block checkout field ids.
 	 */
 	public function __construct( private BlocksCustomFields $custom_fields ) {
+		$this->classic = new FieldRuleEvaluator();
 	}
 
 	/**
@@ -77,7 +105,7 @@ final class BlocksConditionRules {
 
 		// Both groups compare a customer-entered value despite separate editor sections.
 		foreach ( array( 'field_dependencies', 'conditions' ) as $key ) {
-			$rule = $this->field_group( $settings[ $key ] ?? null );
+			$rule = $this->field_group( $settings[ $key ] ?? null, $key );
 
 			if ( array() !== $rule ) {
 				$groups[] = $rule;
@@ -109,10 +137,11 @@ final class BlocksConditionRules {
 	/**
 	 * Express a condition on what the customer has entered.
 	 *
-	 * @param mixed $group Stored group.
+	 * @param mixed  $group Stored group.
+	 * @param string $kind  Settings key the group is stored under.
 	 * @return array<string, mixed>
 	 */
-	private function field_group( $group ): array {
+	private function field_group( $group, string $kind ): array {
 		$rules = $this->rules_of( $group );
 
 		if ( array() === $rules ) {
@@ -122,7 +151,7 @@ final class BlocksConditionRules {
 		$schemas = array();
 
 		foreach ( $rules as $rule ) {
-			$schema = $this->field_rule( is_array( $rule ) ? $rule : array() );
+			$schema = $this->field_rule( is_array( $rule ) ? $rule : array(), $kind );
 
 			if ( array() === $schema ) {
 				// A rule without a document path makes its whole group unsupported.
@@ -136,41 +165,154 @@ final class BlocksConditionRules {
 	}
 
 	/**
-	 * Express one rule about an entered value.
+	 * Express one rule about an entered value, against the document's root.
+	 *
+	 * The classic evaluator is asked what the rule makes of an empty answer.
+	 * That settles both whether the operator is allowed in this group (it
+	 * answers null when not) and how an unanswered subject behaves: JSON
+	 * Schema `properties` passes when a key is absent, so where the classic
+	 * checkout says an empty answer does not match, the answer is required.
 	 *
 	 * @param array<string, mixed> $rule Stored rule.
+	 * @param string               $kind Settings key the rule's group is stored under.
 	 * @return array<string, mixed>
 	 */
-	private function field_rule( array $rule ): array {
+	private function field_rule( array $rule, string $kind ): array {
 		$operator = (string) ( $rule['operator'] ?? '' );
 		$operator = '' === $operator ? FieldConditionParser::DEFAULT_OPERATOR : $operator;
 		$subject  = (string) ( $rule['field'] ?? '' );
+		$value    = (string) ( $rule['value'] ?? '' );
+		$path     = '' === $subject ? array() : $this->field_path( $subject );
+		$leaf     = 1 === preg_match( '//u', $value ) ? $this->leaf( $operator, $value, $kind ) : null;
+		$empty    = $this->classic_match( $kind, $operator, $value, '' );
 
-		if ( ! in_array( $operator, self::FIELD_OPERATORS, true ) || '' === $subject ) {
+		if ( array() === $path || null === $leaf || null === $empty ) {
 			return array();
 		}
 
-		$path = $this->field_path( $subject );
+		$schema = $this->at( $path, $leaf );
 
-		if ( array() === $path ) {
-			return array();
+		return $empty ? $schema : $this->answered( $schema, $path );
+	}
+
+	/**
+	 * What the classic checkout makes of one answer, or null when the
+	 * operator is not allowed in this group there.
+	 *
+	 * @param string $kind     Settings key the rule's group is stored under.
+	 * @param string $operator Stored operator.
+	 * @param string $value    Stored value.
+	 * @param string $answer   Customer's answer.
+	 */
+	private function classic_match( string $kind, string $operator, string $value, string $answer ): ?bool {
+		$rule = array(
+			'operator' => $operator,
+			'value'    => $value,
+		);
+
+		return in_array( $kind, self::CASE_FOLDED_GROUPS, true )
+			? $this->classic->basic_matches( $rule, $answer )
+			: $this->classic->dependency_matches( $rule, $answer );
+	}
+
+	/**
+	 * The schema an answer must satisfy for the rule to match, or null when
+	 * the comparison cannot be written for a free-text value.
+	 *
+	 * `greater_than` and `less_than` are left out: the document holds every
+	 * answer as a string, and JSON Schema compares only numbers by size.
+	 *
+	 * @param string $operator Stored operator.
+	 * @param string $value    Stored value, valid UTF-8.
+	 * @param string $kind     Settings key the rule's group is stored under.
+	 * @return array<string, mixed>|null
+	 */
+	private function leaf( string $operator, string $value, string $kind ): ?array {
+		if ( isset( self::NEGATIONS[ $operator ] ) ) {
+			$positive = $this->leaf( self::NEGATIONS[ $operator ], $value, $kind );
+
+			return null === $positive ? null : array( 'not' => $positive );
 		}
 
-		$value   = (string) ( $rule['value'] ?? '' );
-		$matches = array( 'const' => $value );
+		$literal = $this->literal( $value, $kind );
 
-		if ( 'is_not' === $operator ) {
-			$matches = array( 'not' => $matches );
+		return match ( $operator ) {
+			'is' => in_array( $kind, self::CASE_FOLDED_GROUPS, true ) ? array( 'pattern' => '^' . $literal . '$' ) : array( 'const' => $value ),
+			'contains' => array( 'pattern' => $literal ),
+			'starts_with' => array( 'pattern' => '^' . $literal ),
+			// On classic, ending with an empty value means the answer itself is empty.
+			'ends_with' => array( 'pattern' => '' === $value ? '^$' : $literal . '$' ),
+			'is_empty' => array( 'pattern' => self::TRIMMED_PATTERN ),
+			'unchecked' => array( 'pattern' => '^0?$' ),
+			'in' => array( 'enum' => array_map( 'trim', explode( ',', $value ) ) ),
+			default => null,
+		};
+	}
+
+	/**
+	 * The stored value as a pattern body, folded the way its group compares.
+	 *
+	 * @param string $value Stored value, valid UTF-8.
+	 * @param string $kind  Settings key the rule's group is stored under.
+	 */
+	private function literal( string $value, string $kind ): string {
+		return in_array( $kind, self::CASE_FOLDED_GROUPS, true )
+			? $this->case_folded( $value )
+			: (string) preg_replace( '/[' . preg_quote( self::REGEX_SYNTAX, '/' ) . ']/u', '\\\\$0', $value );
+	}
+
+	/**
+	 * Build a pattern body matching the value with ASCII letters in either case.
+	 *
+	 * Written for both validators that run it: Opis in PHP and ajv in the
+	 * browser, which compiles with the `u` flag. That flag rejects needless
+	 * escapes, so only the regex syntax characters are escaped, and no inline
+	 * `(?i)` is used because JavaScript has none. Only ASCII is folded, which
+	 * is what the classic checkout's `strtolower()` does.
+	 *
+	 * @param string $value Stored value, valid UTF-8.
+	 */
+	private function case_folded( string $value ): string {
+		$pattern = '';
+
+		foreach ( (array) preg_split( '//u', $value, -1, PREG_SPLIT_NO_EMPTY ) as $character ) {
+			$character = (string) $character;
+
+			if ( 1 === preg_match( '/^[A-Za-z]$/', $character ) ) {
+				$pattern .= '[' . strtolower( $character ) . strtoupper( $character ) . ']';
+			} elseif ( str_contains( self::REGEX_SYNTAX, $character ) ) {
+				$pattern .= '\\' . $character;
+			} else {
+				$pattern .= $character;
+			}
 		}
 
-		return $this->at( $path[0], $path[1], $matches, $path[2] ?? null );
+		return $pattern;
+	}
+
+	/**
+	 * Require every key along a path, so an absent answer cannot match.
+	 *
+	 * @param array<string, mixed> $schema Rule placed at the path.
+	 * @param array<int, string>   $path   Keys from the document's root.
+	 * @return array<string, mixed>
+	 */
+	private function answered( array $schema, array $path ): array {
+		$node = &$schema;
+
+		foreach ( $path as $key ) {
+			$node['required'] = array( $key );
+			$node             = &$node['properties'][ $key ];
+		}
+
+		return $schema;
 	}
 
 	/**
 	 * Locate a stored field key in the document object.
 	 *
 	 * @param string $stored_key Stored field key.
-	 * @return array{0: string, 1: string, 2?: string} Group, property, and an optional nesting.
+	 * @return array<int, string> Keys from the document's root, or nothing.
 	 */
 	private function field_path( string $stored_key ): array {
 		foreach ( array( 'billing', 'shipping' ) as $section ) {
@@ -182,10 +324,15 @@ final class BlocksConditionRules {
 
 			$name = substr( $stored_key, strlen( $prefix ) );
 
-			// Only core address field paths are established in the checkout document.
-			return in_array( $name, self::ADDRESS_FIELDS, true )
-				? array( 'customer', $section . '_address', $name )
-				: array();
+			if ( in_array( $name, self::ADDRESS_FIELDS, true ) ) {
+				return array( 'customer', $section . '_address', $name );
+			}
+
+			// A custom address field sits beside the core ones under its block id,
+			// where `Validation::get_field_schema_with_context()` also looks for it.
+			$id = $this->custom_fields->field_id( $section, $stored_key );
+
+			return '' === $id ? array() : array( 'customer', $section . '_address', $id );
 		}
 
 		// Order-section custom fields use WooCommerce's registered checkout id.
@@ -200,23 +347,16 @@ final class BlocksConditionRules {
 	 * Returns a schema against the document object's root, so that groups of
 	 * every kind combine the same way afterwards.
 	 *
-	 * @param array<int, array<string, mixed>> $placed Rules, each placed at its path.
+	 * @param array<int, array<string, mixed>> $placed Rules, each against the document's root.
 	 * @param mixed                            $group  Stored group.
 	 * @return array<string, mixed>
 	 */
 	private function grouped( array $placed, $group ): array {
 		$logic = is_array( $group ) ? (string) ( $group['logic'] ?? 'all' ) : 'all';
 
-		$wrapped = array_map(
-			static function ( array $rule ): array {
-				return array( 'properties' => $rule );
-			},
-			$placed
-		);
-
-		$matches = 1 === count( $wrapped )
-			? $wrapped[0]
-			: array( ( 'all' === $logic ? 'allOf' : 'anyOf' ) => $wrapped );
+		$matches = 1 === count( $placed )
+			? $placed[0]
+			: array( ( 'all' === $logic ? 'allOf' : 'anyOf' ) => $placed );
 
 		return $this->inverted( $matches, $group );
 	}
@@ -236,26 +376,18 @@ final class BlocksConditionRules {
 	}
 
 	/**
-	 * Place a rule at a path in the document object.
+	 * Place a rule at a path, as a schema against the document's root.
 	 *
-	 * @param string               $group    Top-level group.
-	 * @param string               $property Property within it.
-	 * @param array<string, mixed> $rule     Rule to place.
-	 * @param string|null          $nested   Optional property one level deeper.
+	 * @param array<int, string>   $path Keys from the document's root.
+	 * @param array<string, mixed> $rule Rule for the value at the end of the path.
 	 * @return array<string, mixed>
 	 */
-	private function at( string $group, string $property, array $rule, ?string $nested = null ): array {
-		if ( null !== $nested ) {
-			$rule = array( 'properties' => array( $nested => $rule ) );
+	private function at( array $path, array $rule ): array {
+		foreach ( array_reverse( $path ) as $key ) {
+			$rule = array( 'properties' => array( $key => $rule ) );
 		}
 
-		return array(
-			$group => array(
-				'properties' => array(
-					$property => $rule,
-				),
-			),
-		);
+		return $rule;
 	}
 
 	/**

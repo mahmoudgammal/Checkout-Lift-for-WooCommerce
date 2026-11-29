@@ -71,7 +71,8 @@ final class OrderFieldRows {
 			if ( '' !== $value ) {
 				$rows[] = array(
 					'label' => $definition['label'],
-					'value' => $value,
+					// A key no longer among the choices is still the customer's answer.
+					'value' => $definition['choices'][ $value ] ?? $value,
 				);
 			}
 		}

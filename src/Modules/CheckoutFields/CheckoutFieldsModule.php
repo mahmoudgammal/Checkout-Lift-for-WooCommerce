@@ -19,13 +19,19 @@ final class CheckoutFieldsModule implements Module {
 	/**
 	 * Create the checkout fields module.
 	 *
-	 * @param ClassicCheckoutAdapter $classic_checkout Classic checkout hooks.
-	 * @param BlocksLocaleAdapter    $block_checkout   Block checkout hooks.
-	 * @param BlocksCustomFields     $block_fields     Block checkout custom fields.
-	 * @param CheckoutFieldsAssets   $assets           Checkout field assets.
+	 * Five parameters, over the four-argument ceiling (clean-code-guard rule 3):
+	 * each is an independent hook adapter, and grouping them into one object
+	 * would only rename this list. Revisit when a sixth adapter is needed.
+	 *
+	 * @param ClassicCheckoutAdapter       $classic_checkout Classic checkout hooks.
+	 * @param ClassicFieldFormatValidation $classic_formats  Classic checkout answer formats.
+	 * @param BlocksLocaleAdapter          $block_checkout   Block checkout hooks.
+	 * @param BlocksCustomFields           $block_fields     Block checkout custom fields.
+	 * @param CheckoutFieldsAssets         $assets           Checkout field assets.
 	 */
 	public function __construct(
 		private ClassicCheckoutAdapter $classic_checkout,
+		private ClassicFieldFormatValidation $classic_formats,
 		private BlocksLocaleAdapter $block_checkout,
 		private BlocksCustomFields $block_fields,
 		private CheckoutFieldsAssets $assets
@@ -52,6 +58,7 @@ final class CheckoutFieldsModule implements Module {
 	public function boot(): void {
 		// Each adapter hooks only the checkout type it supports.
 		$this->classic_checkout->register_hooks();
+		$this->classic_formats->register_hooks();
 		$this->block_checkout->register_hooks();
 		$this->assets->register_hooks();
 

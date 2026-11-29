@@ -80,23 +80,27 @@ export function annotateTypes( types ) {
  * to express are not carried, and because dropping one rule would widen what
  * the merchant asked for, an uncarriable rule takes its whole group with it.
  * That is the part worth saying out loud.
+ *
+ * Every comparison carries except numeric order: the block holds each answer
+ * as text, and its rules compare only numbers by size. Mirrors
+ * `BlocksConditionRules::leaf()`.
  */
-const CARRIED_OPERATORS = [ 'is', 'is_not' ];
+const UNCARRIED_OPERATORS = [ 'greater_than', 'less_than' ];
 
 /**
  * Mark the entries that will not be carried.
  *
- * @param {Array}  entries Options with a `value` and a `label`.
- * @param {Array}  carried Values that survive.
+ * @param {Array}  entries   Options with a `value` and a `label`.
+ * @param {Array}  uncarried Values that do not survive.
  * @return {Array} The same options, annotated where it matters.
  */
-function markUncarried( entries, carried ) {
+function markUncarried( entries, uncarried ) {
 	if ( ! usesBlockCheckout() ) {
 		return entries;
 	}
 
 	return entries.map( ( entry ) =>
-		carried.includes( entry.value )
+		! uncarried.includes( entry.value )
 			? entry
 			: {
 					...entry,
@@ -115,7 +119,7 @@ function markUncarried( entries, carried ) {
  * @return {Array} Operator options, annotated on a block checkout.
  */
 export function annotateFieldOperators( operators ) {
-	return markUncarried( operators, CARRIED_OPERATORS );
+	return markUncarried( operators, UNCARRIED_OPERATORS );
 }
 
 /**
@@ -181,6 +185,18 @@ export default function CheckoutNotice() {
 				'Most settings here apply to it, including field order, visibility, labels, widths and conditions. The few that WooCommerce cannot express on that checkout are marked where you choose them. Checkout Recovery works on both.',
 				'checkout-lift-for-woocommerce'
 			) }
+			<p>
+				{ __(
+					'Billing and shipping share one set of address settings on that checkout. A built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both.',
+					'checkout-lift-for-woocommerce'
+				) }
+			</p>
+			<p>
+				{ __(
+					'Placeholders and default values are not shown on that checkout, and a Textarea field is shown as a single line.',
+					'checkout-lift-for-woocommerce'
+				) }
+			</p>
 		</Notice>
 	);
 }

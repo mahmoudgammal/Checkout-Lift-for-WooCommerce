@@ -48,9 +48,10 @@ final class BlocksCustomFields {
 	/**
 	 * Editor types that survive only as free text.
 	 *
-	 * Registering these loses the browser's own validation and keypad. It is
-	 * still better than dropping the field, because the merchant asked for the
-	 * question and the answer is what matters.
+	 * Registering these loses the input type and its keypad. Number, Email and
+	 * URL keep their format through a `validation` schema; Textarea becomes a
+	 * single line. It is still better than dropping the field, because the
+	 * merchant asked for the question and the answer is what matters.
 	 */
 	private const DEGRADED_TYPES = array( 'number', 'email', 'url', 'textarea' );
 
@@ -70,11 +71,13 @@ final class BlocksCustomFields {
 	 * @param CheckoutFieldsRepository $checkout_fields Stored field settings.
 	 * @param FieldOptionsParser       $options         Select option parser.
 	 * @param CheckoutBlocks           $blocks          Which checkout is configured.
+	 * @param CustomFieldFormats       $formats         Answer formats shared with the classic checkout.
 	 */
 	public function __construct(
 		private CheckoutFieldsRepository $checkout_fields,
 		private FieldOptionsParser $options,
-		private CheckoutBlocks $blocks
+		private CheckoutBlocks $blocks,
+		private CustomFieldFormats $formats
 	) {
 		// The translator depends on this object's field-id mapping.
 		$this->conditions = new BlocksConditionRules( $this );
@@ -199,6 +202,21 @@ final class BlocksCustomFields {
 			}
 
 			$definition['options'] = $options;
+		}
+
+		$format = $this->formats->pattern( (string) ( $settings['type'] ?? '' ) );
+
+		if ( null !== $format ) {
+			// An empty answer passes; whether one is allowed is `required`'s business.
+			$definition['validation'] = array(
+				'anyOf' => array(
+					array( 'const' => '' ),
+					array(
+						'type'    => 'string',
+						'pattern' => $format,
+					),
+				),
+			);
 		}
 
 		$decimals = function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2;

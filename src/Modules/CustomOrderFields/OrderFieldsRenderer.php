@@ -30,6 +30,68 @@ final class OrderFieldsRenderer {
 	public function register_hooks(): void {
 		add_action( 'woocommerce_admin_order_data_after_billing_address', array( $this, 'render_admin' ) );
 		add_action( 'woocommerce_order_details_after_order_table', array( $this, 'render_customer' ) );
+		// Same hook and priority WooCommerce uses for block checkout answers (`WC_Emails::init()`).
+		add_action( 'woocommerce_email_customer_details', array( $this, 'render_email' ), 30, 3 );
+	}
+
+	/**
+	 * Rows this plugin should list for an order, which is none for a block order.
+	 *
+	 * WooCommerce lists a block order's answers itself, on every surface this
+	 * class covers: the admin order screen (`CheckoutFieldsAdmin`), the
+	 * customer's order view (`CheckoutFieldsFrontend`) and the emails
+	 * (`WC_Emails::additional_checkout_fields()`). Listing them here too showed
+	 * each answer twice.
+	 *
+	 * @param WC_Order $order Order.
+	 * @return list<array{label: string, value: string}>
+	 */
+	private function classic_rows( WC_Order $order ): array {
+		return 'store-api' === $order->get_created_via() ? array() : $this->field_rows->for_order( $order );
+	}
+
+	/**
+	 * Render a classic order's answers in its emails.
+	 *
+	 * The action is public, so what it passes is checked rather than trusted
+	 * to be an order.
+	 *
+	 * @param mixed $order         Order the email is about.
+	 * @param bool  $sent_to_admin Whether the email goes to the store.
+	 * @param bool  $plain_text    Whether the email is plain text.
+	 */
+	public function render_email( $order, $sent_to_admin = false, $plain_text = false ): void {
+		unset( $sent_to_admin );
+
+		if ( ! $order instanceof WC_Order ) {
+			return;
+		}
+
+		$rows = $this->classic_rows( $order );
+
+		if ( array() === $rows ) {
+			return;
+		}
+
+		$heading = esc_html( __( 'Additional Information', 'checkout-lift-for-woocommerce' ) );
+
+		if ( $plain_text ) {
+			echo "\n" . $heading . "\n\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+
+			foreach ( $rows as $row ) {
+				echo esc_html( $row['label'] ) . ': ' . esc_html( $row['value'] ) . "\n";
+			}
+
+			return;
+		}
+
+		echo '<h2>' . $heading . '</h2><ul class="scfe-custom-fields" style="margin-bottom: 40px;">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+
+		foreach ( $rows as $row ) {
+			echo '<li><strong>' . esc_html( $row['label'] ) . '</strong>: ' . esc_html( $row['value'] ) . '</li>';
+		}
+
+		echo '</ul>';
 	}
 
 	/**
@@ -38,7 +100,7 @@ final class OrderFieldsRenderer {
 	 * @param WC_Order $order Current order.
 	 */
 	public function render_admin( WC_Order $order ): void {
-		$rows = $this->field_rows->for_order( $order );
+		$rows = $this->classic_rows( $order );
 
 		if ( array() === $rows ) {
 			return;
@@ -61,7 +123,7 @@ final class OrderFieldsRenderer {
 	 * @param WC_Order $order Current order.
 	 */
 	public function render_customer( WC_Order $order ): void {
-		$rows = $this->field_rows->for_order( $order );
+		$rows = $this->classic_rows( $order );
 
 		if ( array() === $rows ) {
 			return;

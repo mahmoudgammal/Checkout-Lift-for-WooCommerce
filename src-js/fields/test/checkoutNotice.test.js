@@ -4,7 +4,9 @@
  * @package SimpleCheckoutFieldsEditor
  */
 
-import {
+import { render, screen } from '@testing-library/react';
+
+import CheckoutNotice, {
 	annotateTypes,
 	annotateFieldOperators,
 	widthNote,
@@ -98,15 +100,37 @@ describe( 'annotateFieldOperators', () => {
 			annotateFieldOperators( operators() ).map( ( o ) => [ o.value, o.label ] )
 		);
 
-		expect( byValue.contains ).toContain( 'not on the Checkout block' );
+		// The block holds every answer as text, so a numeric comparison cannot be written.
 		expect( byValue.greater_than ).toContain( 'not on the Checkout block' );
 
-		// Equality is what does carry, and a qualifier on it would mislead.
+		// What does carry gets no qualifier, which would mislead.
 		expect( byValue.is ).toBe( 'is' );
 		expect( byValue.is_not ).toBe( 'is not' );
+		expect( byValue.contains ).toBe( 'contains' );
 	} );
 } );
 
+
+describe( 'CheckoutNotice', () => {
+	afterEach( () => {
+		delete window.scfe_admin;
+	} );
+
+	it( 'shows nothing on a classic checkout', () => {
+		const { container } = render( <CheckoutNotice /> );
+
+		expect( container.innerHTML ).toBe( '' );
+	} );
+
+	it( 'tells the admin that billing and shipping share one set of settings', () => {
+		window.scfe_admin = { blockCheckout: '1' };
+
+		render( <CheckoutNotice /> );
+
+		expect( screen.queryByText( /Billing and shipping share one set of address settings/ ) ).not.toBeNull();
+		expect( screen.queryByText( /Placeholders and default values are not shown/ ) ).not.toBeNull();
+	} );
+} );
 
 describe( 'widthNote', () => {
 	afterEach( () => {

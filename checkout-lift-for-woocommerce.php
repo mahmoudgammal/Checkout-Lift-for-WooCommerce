@@ -3,7 +3,7 @@
  * Plugin Name:          Checkout Lift for WooCommerce
  * Plugin URI:           https://designtich.com/checkout-lift-for-woocommerce/
  * Description:          Customize WooCommerce checkout fields, track unfinished checkouts, and measure potential abandoned cart value.
- * Version:              1.0.4
+ * Version:              1.1.0
  * Author:               Design Tich
  * Author URI:           https://designtich.com/
  * Text Domain:          checkout-lift-for-woocommerce
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SCFE_VERSION' ) ) {
-	define( 'SCFE_VERSION', '1.0.4' );
+	define( 'SCFE_VERSION', '1.1.0' );
 }
 if ( ! defined( 'SCFE_PLUGIN_DIR' ) ) {
 	define( 'SCFE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -118,7 +118,7 @@ add_action( 'admin_init', 'scfe_enforce_woocommerce_dependency' );
 function scfe_declare_compatibility() {
 	if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', SCFE_PLUGIN_FILE, true );
-		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', SCFE_PLUGIN_FILE, false );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', SCFE_PLUGIN_FILE, true );
 	}
 }
 add_action( 'before_woocommerce_init', 'scfe_declare_compatibility' );

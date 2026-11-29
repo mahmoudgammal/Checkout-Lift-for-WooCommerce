@@ -35,8 +35,9 @@ use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository
  * `OrderController::validate_address_fields()` iterates the `default` entry
  * and merges each country entry over it, so a setting written only into a
  * country is never validated. Everything therefore goes into `default`, and
- * also into any country that already mentions the field, because otherwise
- * that country's stock entry would win over ours for that country alone.
+ * also into every country: a country's stock entry would otherwise win over
+ * ours, and the browser, which never reads `default`, would otherwise show
+ * WooCommerce's own core fields to a country that has no entry.
  *
  * The two halves need two different filters. The `default` entry cannot be
  * written through `woocommerce_get_country_locale`, because WooCommerce
@@ -144,28 +145,43 @@ final class BlocksLocaleAdapter {
 	 */
 	public function filter_locale( array $locale ): array {
 		// Classic checkout uses separate filters that preserve per-section settings.
-		return $this->blocks->in_use() ? $this->apply_to_countries( $locale ) : $locale;
+		if ( ! $this->blocks->in_use() ) {
+			return $locale;
+		}
+
+		// get_countries() builds from its own list and never reads the locale, so this cannot loop.
+		return $this->apply_to_countries( $locale, array_keys( WC()->countries->get_countries() ) );
 	}
 
 	/**
-	 * Overwrite the country entries that would otherwise win.
+	 * Write the decisions into every country entry, existing or not.
+	 *
+	 * The block checkout never reads `default`. A country without an entry
+	 * falls back to WooCommerce's own core fields in the browser, while the
+	 * Store API validates it against `default`. Skipping such a country left
+	 * the two disagreeing, so a field could be required by the server and
+	 * absent from the page, and no order could be placed.
 	 *
 	 * The `default` entry is deliberately not touched here. WooCommerce
 	 * assigns it after this filter has run, so anything written into it is
 	 * discarded without a word.
 	 *
-	 * @param array<string, array<string, array<string, mixed>>> $locale Country locale.
+	 * @param array<string, array<string, array<string, mixed>>> $locale        Country locale.
+	 * @param array<int, string>                                 $country_codes Every country the store knows.
 	 * @return array<string, array<string, array<string, mixed>>>
 	 */
-	public function apply_to_countries( array $locale ): array {
-		foreach ( $this->address_decisions() as $field_key => $decision ) {
-			foreach ( $locale as $country => $entry ) {
-				if ( 'default' === $country || ! isset( $entry[ $field_key ] ) ) {
-					continue;
-				}
+	public function apply_to_countries( array $locale, array $country_codes ): array {
+		$decisions = $this->address_decisions();
 
-				// Apply the override per country so locale merges cannot restore the default.
-				$locale[ $country ][ $field_key ] = array_merge( $entry[ $field_key ], $decision );
+		if ( array() === $decisions ) {
+			return $locale;
+		}
+
+		$countries = array_diff( array_unique( array_merge( array_keys( $locale ), $country_codes ) ), array( 'default' ) );
+
+		foreach ( $countries as $country ) {
+			foreach ( $decisions as $field_key => $decision ) {
+				$locale[ $country ][ $field_key ] = array_merge( $locale[ $country ][ $field_key ] ?? array(), $decision );
 			}
 		}
 

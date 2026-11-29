@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,13 +110,19 @@ To turn on Checkout Recovery, go to **Checkout Lift → Settings → Recovery** 
 
 = Does this work with the new Checkout block? =
 
-Support is partial. This release does not declare full WooCommerce Checkout Blocks compatibility. Use Classic Checkout when every listed editor and conditional-field capability is required.
+Yes. The plugin declares compatibility with the WooCommerce Checkout block.
 
-**Available on supported block flows:** checkout activity capture; hiding, requiring, renaming, reordering, and resizing supported built-in address fields; custom Text and Select fields; and country-based conditions.
+**Works on the block checkout:** checkout activity capture; hiding, requiring, renaming, reordering and resizing built-in address fields; custom Text, Select, Number, Email, URL and Textarea fields, with Number, Email and URL answers checked; country conditions and conditions on other fields, with every comparison except "greater than" and "less than"; and the answers on the order screens and in order emails.
 
-**Does not work on the block checkout:** field-to-field conditions. Number, Email and URL fields appear as plain text. The Pro-only Date, Time, File upload, Fee and Repeater field types and some Pro condition rules, such as product-category conditions, are also classic-checkout only.
+**Differs from Classic Checkout:**
 
-Anything in that second list is **marked in the editor** when your store uses the Checkout block, so you can see it while you are configuring rather than afterwards. The classic checkout is unaffected and keeps all of it.
+* WooCommerce uses one set of address settings for billing and shipping there, so a built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both
+* placeholders and default values are not shown
+* Number, Email and URL fields use a plain text input, although their answers are still checked, and a Textarea field is shown as a single line
+* custom fields are shown at full width
+* "greater than" and "less than" conditions do not apply
+
+Each of these is **marked in the editor** when your store uses the Checkout block, so you see it while you are configuring rather than afterwards. The classic checkout is unaffected. The Pro add-on's Date, Time, File upload, Fee and Repeater field types and its product-category conditions remain classic-checkout only.
 
 = Will it work with my theme? =
 
@@ -170,6 +176,18 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.1.0 =
+* New: The plugin now declares compatibility with the WooCommerce Checkout block. The FAQ lists how that checkout differs from Classic Checkout
+* New: Number, Email and URL fields check the answer on both checkouts. A number must be a whole number, and a web address must start with http:// or https://
+* New: On the Checkout block, conditions on another field support every comparison except "greater than" and "less than", and can use custom billing and shipping fields
+* New: Custom field answers from Classic Checkout orders are included in order emails
+* New: On a Checkout block store, the field editor explains that billing and shipping share one set of address settings there
+* Fix: On the Checkout block, a built-in field you required, renamed, hid or moved now behaves the same on the page as when the order is placed, for every country. Before, a field you made required could be missing from the page for customers outside a few countries, who then could not place the order
+* Fix: On the Checkout block, a field shown "when another field is …" stays hidden until that field is answered
+* Fix: On the Checkout block, conditions ignore upper and lower case, as on Classic Checkout
+* Fix: Order screens and emails show a select option's label instead of its stored value
+* Fix: Checkout block orders no longer show custom field answers twice on the order confirmation and admin order screens
+
 = 1.0.4 =
 * Fix: On the Checkout block, a customer who has just placed an order is no longer tracked as a new unfinished checkout, so they no longer receive a recovery email for it
 * Tweak: The reset description in Tools no longer mentions multi-step checkout
@@ -215,6 +233,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds Checkout block support and fixes block orders failing for most countries. Number, Email and URL fields now reject malformed answers on both checkouts, so check your fields after updating.
 
 = 1.0.4 =
 Stops customers who just ordered on the Checkout block from being tracked as unfinished checkouts. Recommended for stores using the Checkout block.

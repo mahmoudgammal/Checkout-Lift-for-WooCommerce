@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields;
 
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository;
+use DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\FieldOptionsParser;
 
 /**
  * Selects custom fields owned by the base order-fields module.
@@ -20,14 +21,20 @@ final class CustomFieldDefinitions {
 	 * Create the definitions reader.
 	 *
 	 * @param CheckoutFieldsRepository $checkout_fields Stored checkout fields.
+	 * @param FieldOptionsParser       $options         Select option parser.
 	 */
-	public function __construct( private CheckoutFieldsRepository $checkout_fields ) {
+	public function __construct(
+		private CheckoutFieldsRepository $checkout_fields,
+		private FieldOptionsParser $options
+	) {
 	}
 
 	/**
 	 * Return base custom fields keyed by checkout field identifier.
 	 *
-	 * @return array<string, array{label: string, type: string}>
+	 * A select also carries `choices`, stored key to the label the customer saw.
+	 *
+	 * @return array<string, array{label: string, type: string, choices?: array<string, string>}>
 	 */
 	public function all(): array {
 		$definitions = array();
@@ -64,7 +71,7 @@ final class CustomFieldDefinitions {
 	 *
 	 * @param string               $field_key Field identifier.
 	 * @param array<string, mixed> $settings Stored field settings.
-	 * @return array{label: string, type: string}|null
+	 * @return array{label: string, type: string, choices?: array<string, string>}|null
 	 */
 	private function from_settings( string $field_key, array $settings ): ?array {
 		$type              = is_string( $settings['type'] ?? null ) ? $settings['type'] : 'text';
@@ -75,9 +82,15 @@ final class CustomFieldDefinitions {
 			return null;
 		}
 
-		return array(
+		$definition = array(
 			'label' => is_string( $settings['label'] ?? null ) ? $settings['label'] : $field_key,
 			'type'  => $type,
 		);
+
+		if ( 'select' === $type ) {
+			$definition['choices'] = array_map( 'strval', $this->options->parse( $settings['options'] ?? '' ) );
+		}
+
+		return $definition;
 	}
 }

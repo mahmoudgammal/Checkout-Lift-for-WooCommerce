@@ -455,7 +455,10 @@ final class Plugin {
 	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
 	 */
 	private function custom_order_fields_module( $checkout_fields ) {
-		$definitions = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\CustomFieldDefinitions( $checkout_fields );
+		$definitions = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\CustomFieldDefinitions(
+			$checkout_fields,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\FieldOptionsParser()
+		);
 
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\CustomOrderFieldsModule(
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\ClassicOrderPersistence(
@@ -497,6 +500,10 @@ final class Plugin {
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\DefaultAddressFieldsTransformer(),
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\DisabledFields( $checkout_fields )
 			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\ClassicFieldFormatValidation(
+				$checkout_fields,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\CustomFieldFormats()
+			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\BlocksLocaleAdapter(
 				$checkout_fields,
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
@@ -527,7 +534,8 @@ final class Plugin {
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\BlocksCustomFields(
 			$checkout_fields,
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\FieldOptionsParser(),
-			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\CustomFieldFormats()
 		);
 	}
 
