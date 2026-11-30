@@ -37,6 +37,13 @@ final class OrderFieldRows {
 	private const OTHER_PREFIX = '_wc_other/';
 
 	/**
+	 * Present from Lite 1.1.1, which lists block order answers saved under the
+	 * plugin's own key (`for_block_order()`). An add-on checks for it before
+	 * saving answers there, since an older Lite would show them nowhere.
+	 */
+	public const LISTS_BLOCK_ORDER_ANSWERS = true;
+
+	/**
 	 * Prefixes for a field WooCommerce keeps with an address.
 	 *
 	 * An address field is offered under both addresses, and there is no telling
@@ -63,16 +70,40 @@ final class OrderFieldRows {
 	 * @return list<array{label: string, value: string}>
 	 */
 	public function for_order( WC_Order $order ): array {
+		return $this->rows( $order, false );
+	}
+
+	/**
+	 * Return the rows of a block checkout order that WooCommerce does not list.
+	 *
+	 * WooCommerce lists the answers to the fields it registered, which it
+	 * stores under its own keys. An answer under the plugin's own key comes
+	 * from an add-on's block, such as a Pro time picker, and only this lists it.
+	 *
+	 * @param WC_Order $order Block checkout order.
+	 * @return list<array{label: string, value: string}>
+	 */
+	public function for_block_order( WC_Order $order ): array {
+		return $this->rows( $order, true );
+	}
+
+	/**
+	 * Return populated rows, from every key a field could use or the plugin's own only.
+	 *
+	 * @param WC_Order $order    Current order.
+	 * @param bool     $own_only Whether to read the plugin's own key only.
+	 * @return list<array{label: string, value: string}>
+	 */
+	private function rows( WC_Order $order, bool $own_only ): array {
 		$rows = array();
 
 		foreach ( $this->definitions->all() as $field_key => $definition ) {
-			$value = $this->value( $order, (string) $field_key );
+			$value = $this->value( $order, $own_only ? array( '_' . $field_key ) : $this->meta_keys( (string) $field_key ) );
 
 			if ( '' !== $value ) {
 				$rows[] = array(
 					'label' => $definition['label'],
-					// A key no longer among the choices is still the customer's answer.
-					'value' => $definition['choices'][ $value ] ?? $value,
+					'value' => $this->display_value( $value, $definition, (string) $field_key ),
 				);
 			}
 		}
@@ -81,13 +112,40 @@ final class OrderFieldRows {
 	}
 
 	/**
-	 * Read one field's answer from whichever key holds it.
+	 * Present one stored answer.
 	 *
-	 * @param WC_Order $order     Current order.
-	 * @param string   $field_key Stored field key.
+	 * A select shows its choice label; a key no longer among the choices is
+	 * still the customer's answer. The result passes through
+	 * `scfe_order_field_display_value`, so an add-on can present the answers
+	 * of the field types it owns, such as dates in the site's date format.
+	 *
+	 * @param string               $value      Stored answer.
+	 * @param array<string, mixed> $definition Field definition.
+	 * @param string               $field_key  Field identifier.
 	 */
-	private function value( WC_Order $order, string $field_key ): string {
-		foreach ( $this->meta_keys( $field_key ) as $meta_key ) {
+	private function display_value( string $value, array $definition, string $field_key ): string {
+		$display = (string) ( $definition['choices'][ $value ] ?? $value );
+
+		/**
+		 * Filter how a custom field's answer is shown on order screens and in emails.
+		 *
+		 * @param string               $display    Answer as Lite would show it.
+		 * @param array<string, mixed> $definition Field definition, with `label` and `type`.
+		 * @param string               $field_key  Field identifier.
+		 */
+		$filtered = apply_filters( 'scfe_order_field_display_value', $display, $definition, $field_key );
+
+		return is_string( $filtered ) && '' !== $filtered ? $filtered : $display;
+	}
+
+	/**
+	 * Read one field's answer from the first of its keys that holds one.
+	 *
+	 * @param WC_Order           $order     Current order.
+	 * @param array<int, string> $meta_keys Keys to read, in order.
+	 */
+	private function value( WC_Order $order, array $meta_keys ): string {
+		foreach ( $meta_keys as $meta_key ) {
 			$value = $order->get_meta( $meta_key, true );
 
 			if ( is_scalar( $value ) && '' !== (string) $value ) {

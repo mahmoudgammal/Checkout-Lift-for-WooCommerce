@@ -8,7 +8,7 @@ import './style.scss';
 import { createRoot, useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
-import { Button, Notice, Spinner } from '@wordpress/components';
+import { Notice, Spinner } from '@wordpress/components';
 
 import StatTile from './StatTile';
 import RecentCarts from './RecentCarts';
@@ -16,6 +16,7 @@ import FieldsEditor from '../fields/FieldsEditor';
 import SettingsScreen from '../settings';
 import { formatMoney } from './format';
 import RevenueDashboard from './RevenueDashboard';
+import RecoveryUpgrade from './RecoveryUpgrade';
 
 function Overview() {
 	const [ data, setData ] = useState( null );
@@ -46,13 +47,7 @@ function Overview() {
 				<StatTile label={ __( 'In progress', 'checkout-lift-for-woocommerce' ) } value={ carts.open } help={ __( 'Still being filled in', 'checkout-lift-for-woocommerce' ) } />
 				<StatTile label={ __( 'Orders placed', 'checkout-lift-for-woocommerce' ) } value={ carts.completed } help={ __( 'Tracked checkouts that became orders', 'checkout-lift-for-woocommerce' ) } />
 			</div>
-			<div className="scfe-card scfe-upgrade-card">
-				<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'You can see the lost value. The add-on helps win it back.', 'checkout-lift-for-woocommerce' ) }</span></div>
-				<div className="scfe-fields">
-					<p>{ __( 'Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on.', 'checkout-lift-for-woocommerce' ) }</p>
-					<Button variant="primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</Button>
-				</div>
-			</div>
+			<RecoveryUpgrade />
 			<RecentCarts carts={ recent } />
 		</>
 	);

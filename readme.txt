@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,6 +176,11 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.1.1 =
+* Fix: The Checkout Recovery screen no longer offers the recovery add-on when it is already active
+* New: On Checkout block orders, answers an add-on saves from its own checkout block (such as Checkout Lift Pro time fields) are shown on the order screens and in emails
+* Dev: New filter `scfe_order_field_display_value` lets an add-on change how its field types are shown on order screens and in emails
+
 = 1.1.0 =
 * New: The plugin now declares compatibility with the WooCommerce Checkout block. The FAQ lists how that checkout differs from Classic Checkout
 * New: Number, Email and URL fields check the answer on both checkouts. A number must be a whole number, and a web address must start with http:// or https://
@@ -233,6 +238,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Shows answers that an add-on saves from its own Checkout block on order screens and in emails. Needed by Checkout Lift Pro 1.1.0 for Time and Date and time fields on the Checkout block.
 
 = 1.1.0 =
 Adds Checkout block support and fixes block orders failing for most countries. Number, Email and URL fields now reject malformed answers on both checkouts, so check your fields after updating.

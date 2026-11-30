@@ -35,19 +35,21 @@ final class OrderFieldsRenderer {
 	}
 
 	/**
-	 * Rows this plugin should list for an order, which is none for a block order.
+	 * Rows this plugin should list for an order.
 	 *
-	 * WooCommerce lists a block order's answers itself, on every surface this
-	 * class covers: the admin order screen (`CheckoutFieldsAdmin`), the
-	 * customer's order view (`CheckoutFieldsFrontend`) and the emails
-	 * (`WC_Emails::additional_checkout_fields()`). Listing them here too showed
-	 * each answer twice.
+	 * WooCommerce lists the answers to the fields it registered on a block
+	 * order itself, on every surface this class covers: the admin order screen
+	 * (`CheckoutFieldsAdmin`), the customer's order view
+	 * (`CheckoutFieldsFrontend`) and the emails
+	 * (`WC_Emails::additional_checkout_fields()`). Listing those here too showed
+	 * each answer twice, so a block order gets only the answers WooCommerce
+	 * does not know, which an add-on's block saved under the plugin's own key.
 	 *
 	 * @param WC_Order $order Order.
 	 * @return list<array{label: string, value: string}>
 	 */
-	private function classic_rows( WC_Order $order ): array {
-		return 'store-api' === $order->get_created_via() ? array() : $this->field_rows->for_order( $order );
+	private function rows_for( WC_Order $order ): array {
+		return 'store-api' === $order->get_created_via() ? $this->field_rows->for_block_order( $order ) : $this->field_rows->for_order( $order );
 	}
 
 	/**
@@ -67,7 +69,7 @@ final class OrderFieldsRenderer {
 			return;
 		}
 
-		$rows = $this->classic_rows( $order );
+		$rows = $this->rows_for( $order );
 
 		if ( array() === $rows ) {
 			return;
@@ -100,7 +102,7 @@ final class OrderFieldsRenderer {
 	 * @param WC_Order $order Current order.
 	 */
 	public function render_admin( WC_Order $order ): void {
-		$rows = $this->classic_rows( $order );
+		$rows = $this->rows_for( $order );
 
 		if ( array() === $rows ) {
 			return;
@@ -123,7 +125,7 @@ final class OrderFieldsRenderer {
 	 * @param WC_Order $order Current order.
 	 */
 	public function render_customer( WC_Order $order ): void {
-		$rows = $this->classic_rows( $order );
+		$rows = $this->rows_for( $order );
 
 		if ( array() === $rows ) {
 			return;

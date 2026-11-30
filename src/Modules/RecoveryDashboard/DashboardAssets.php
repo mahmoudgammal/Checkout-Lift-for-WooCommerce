@@ -123,6 +123,8 @@ final class DashboardAssets {
 				'blockCheckout' => $this->blocks->in_use(),
 				// Tabs need module availability before their first render.
 				'modules'       => $this->modules->all(),
+				// The add-on's own script is not on every screen; its offer must not show once installed.
+				'proActive'     => (bool) apply_filters( 'scfe_is_pro', false ),
 			)
 		);
 

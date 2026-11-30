@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.1.0\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: Design Tich\n"
 "Language-Team: Arabic\n"
