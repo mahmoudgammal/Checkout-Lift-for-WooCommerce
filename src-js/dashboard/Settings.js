@@ -88,7 +88,7 @@ export default function Settings() {
 						__nextHasNoMarginBottom
 						label={ __( 'Ask the customer for permission first', 'checkout-lift-for-woocommerce' ) }
 						help={ __(
-							'Nothing is stored unless the customer agrees. Required in the EU and UK. Only turn this off if you are certain your local law allows it.',
+							'No contact details or cart are saved unless the customer agrees. Required in the EU and UK. Only turn this off if you are certain your local law allows it. Checkout visits are still counted for Revenue Analytics without any personal data.',
 							'checkout-lift-for-woocommerce'
 						) }
 						checked={ !! values.require_consent }

@@ -9,6 +9,7 @@ import { render, screen } from '@testing-library/react';
 import CheckoutNotice, {
 	annotateTypes,
 	annotateFieldOperators,
+	requiredNote,
 	widthNote,
 	usesBlockCheckout,
 } from '../CheckoutNotice';
@@ -151,5 +152,22 @@ describe( 'widthNote', () => {
 		window.scfe_admin = { blockCheckout: '1' };
 
 		expect( widthNote( { custom: true } ) ).toContain( 'not on the Checkout block' );
+	} );
+} );
+
+describe( 'requiredNote', () => {
+	afterEach( () => {
+		delete window.scfe_admin;
+	} );
+
+	it( 'says nothing on a classic checkout, where required notes apply', () => {
+		expect( requiredNote( { key: 'order_comments' } ) ).toBe( '' );
+	} );
+
+	it( 'marks order notes on the block checkout, which offers them as an optional box', () => {
+		window.scfe_admin = { blockCheckout: '1' };
+
+		expect( requiredNote( { key: 'order_comments' } ) ).toContain( 'not on the Checkout block' );
+		expect( requiredNote( { key: 'billing_phone' } ) ).toBe( '' );
 	} );
 } );

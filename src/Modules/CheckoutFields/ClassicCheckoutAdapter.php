@@ -24,12 +24,17 @@ final class ClassicCheckoutAdapter {
 	 * @param CheckoutFieldsTransformer       $checkout_transformer Checkout transformer.
 	 * @param DefaultAddressFieldsTransformer $address_transformer Default address transformer.
 	 * @param DisabledFields                  $disabled_fields Disabled-field decisions.
+	 * @param PhoneRequirement                $phone Billing phone requirement.
+	 *
+	 * Five parameters, over the four-argument ceiling (clean-code-guard rule 3):
+	 * each is one classic-checkout decision these hooks apply.
 	 */
 	public function __construct(
 		private CheckoutFieldsRepository $checkout_fields,
 		private CheckoutFieldsTransformer $checkout_transformer,
 		private DefaultAddressFieldsTransformer $address_transformer,
-		private DisabledFields $disabled_fields
+		private DisabledFields $disabled_fields,
+		private PhoneRequirement $phone
 	) {
 	}
 
@@ -65,17 +70,22 @@ final class ClassicCheckoutAdapter {
 	public function filter_default_address_fields( array $address_fields ): array {
 		$billing_settings = $this->checkout_fields->fields()['billing'] ?? array();
 
-		return $this->address_transformer->transform( $address_fields, $billing_settings );
+		return $this->address_transformer->transform( $address_fields, $this->phone->shared_settings( $billing_settings ) );
 	}
 
 	/**
-	 * Remove disabled billing fields.
+	 * Remove disabled billing fields and apply the billing phone requirement.
 	 *
 	 * @param array<string, array<string, mixed>> $billing_fields Billing fields.
 	 * @return array<string, array<string, mixed>>
 	 */
 	public function filter_billing_fields( array $billing_fields ): array {
-		return $this->disabled_fields->filter_section( $billing_fields, 'billing' );
+		$billing_settings = $this->checkout_fields->fields()['billing'] ?? array();
+
+		return $this->phone->billing_fields(
+			$this->disabled_fields->filter_section( $billing_fields, 'billing' ),
+			$billing_settings
+		);
 	}
 
 	/**

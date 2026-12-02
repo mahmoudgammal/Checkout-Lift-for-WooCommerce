@@ -19,7 +19,7 @@ import {
 import FieldModal from './FieldModal';
 import { moveField, upsertField, removeField, updateField } from './fieldOperations';
 import Tools from './Tools';
-import CheckoutNotice, { widthNote } from './CheckoutNotice';
+import CheckoutNotice, { requiredNote, widthNote } from './CheckoutNotice';
 import { typeLabel } from './fieldTypes';
 
 const PATH = '/scfe/v1/fields';
@@ -372,6 +372,11 @@ function FieldList() {
 										update( current.section, current.field.key, { required } )
 									}
 								/>
+								{ '' !== requiredNote( current.field ) && (
+									<div className="scfe-panel__note">
+										{ requiredNote( current.field ) }
+									</div>
+								) }
 
 								<CheckboxControl
 									__nextHasNoMarginBottom

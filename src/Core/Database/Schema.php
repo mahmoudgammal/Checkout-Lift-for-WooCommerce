@@ -33,7 +33,7 @@ final class Schema {
 	 * @return list<string>
 	 */
 	public function statements(): array {
-		return array( $this->carts(), $this->messages(), $this->attempts() );
+		return array( $this->carts(), $this->messages(), $this->attempts(), $this->events() );
 	}
 
 	/**
@@ -132,6 +132,29 @@ final class Schema {
 			KEY order_id (order_id),
 			KEY status_last_seen (status,last_seen_at),
 			KEY currency_first_seen (currency,first_seen_at)
+		) {$this->charset_collate()};";
+	}
+
+	/**
+	 * Return the checkout events table.
+	 *
+	 * One row per friction event of an attempt. It holds what happened and to
+	 * which field or method, never what the shopper typed; the attempt row
+	 * holds the timing, outcome and order.
+	 */
+	private function events(): string {
+		$table = $this->tables->name( TableNames::EVENTS );
+
+		return "CREATE TABLE {$table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			attempt_id bigint(20) unsigned NOT NULL,
+			event varchar(24) NOT NULL,
+			subject varchar(64) NOT NULL DEFAULT '',
+			reason varchar(16) NOT NULL DEFAULT '',
+			created_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY attempt_id (attempt_id),
+			KEY event_created (event,created_at)
 		) {$this->charset_collate()};";
 	}
 

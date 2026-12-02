@@ -34,12 +34,17 @@ final class TableNames {
 	public const ATTEMPTS = 'scfe_checkout_attempts';
 
 	/**
+	 * Checkout friction events of an attempt, without any entered value.
+	 */
+	public const EVENTS = 'scfe_checkout_events';
+
+	/**
 	 * Return every table this plugin owns.
 	 *
 	 * @return list<string> Unprefixed table names.
 	 */
 	public static function all(): array {
-		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS );
+		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS, self::EVENTS );
 	}
 
 	/**

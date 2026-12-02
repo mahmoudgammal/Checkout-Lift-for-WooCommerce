@@ -1,0 +1,69 @@
+/**
+ * The checkout health section of Revenue Analytics.
+ *
+ * @package SimpleCheckoutFieldsEditor
+ */
+
+import { render, screen } from '@testing-library/react';
+
+import CheckoutHealth from '../CheckoutHealth';
+
+const ready = {
+	attempts: 120,
+	minimum: 30,
+	ready: true,
+	failure_rate: 37.5,
+	fields: {
+		rows: [
+			{ label: 'Billing: Phone', configurable: true, attempts: 40, share: 33.3, reason: 'invalid' },
+			{ label: 'Terms and conditions', configurable: false, attempts: 31, share: 25.8, reason: 'required' },
+		],
+		others: true,
+	},
+	stops: {
+		abandoned: 60,
+		rows: [
+			{ step: 'opened', attempts: 30, share: 50 },
+			{ step: 'shipping', attempts: null, share: null },
+			{ step: 'payment', attempts: null, share: null },
+			{ step: 'place_order', attempts: null, share: null },
+		],
+	},
+};
+
+describe( 'CheckoutHealth', () => {
+	it( 'says how many attempts it needs before showing anything', () => {
+		render( <CheckoutHealth friction={ { attempts: 12, minimum: 30, ready: false } } placementRate={ 50 } /> );
+
+		screen.getByText( 'Checkout health is shown once a period has at least 30 checkout attempts. This period has 12.' );
+		expect( screen.queryByText( 'Fields that fail most' ) ).toBeNull();
+		screen.getByText( 'These are signals from checkout behaviour, not proof of why a shopper left.' );
+	} );
+
+	it( 'shows the two figures, the fields with their reason, and a link only for editable fields', () => {
+		render( <CheckoutHealth friction={ ready } placementRate={ 55.6 } /> );
+
+		screen.getByText( '55.6%' );
+		screen.getByText( '37.5%' );
+		screen.getByText( 'Billing: Phone' );
+		screen.getByText( '33.3%' );
+		screen.getByText( 'Mostly not accepted as entered', { exact: false } );
+		screen.getByText( 'Mostly left empty' );
+		expect( screen.getAllByRole( 'link', { name: 'Edit in Checkout Fields' } ) ).toHaveLength( 1 );
+		screen.getByText( 'Other fields also failed, each in fewer than 30 attempts, so they are not listed.' );
+	} );
+
+	it( 'shows a step with fewer than 30 abandoned attempts without a number', () => {
+		render( <CheckoutHealth friction={ ready } placementRate={ 55.6 } /> );
+
+		screen.getByText( '50%' );
+		expect( screen.getAllByText( 'Fewer than 30' ) ).toHaveLength( 3 );
+	} );
+
+	it( 'says so when nothing failed or nothing was abandoned', () => {
+		render( <CheckoutHealth friction={ { ...ready, fields: { rows: [], others: false }, stops: { abandoned: 0, rows: [] } } } placementRate={ 90 } /> );
+
+		screen.getByText( 'No field errors were recorded in this period.' );
+		screen.getByText( 'No attempts were abandoned in this period.' );
+	} );
+} );

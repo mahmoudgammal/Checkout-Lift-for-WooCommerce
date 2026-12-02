@@ -10,7 +10,6 @@ declare( strict_types=1 );
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics;
 
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks;
-use DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings;
 use WC_Order;
 
 /**
@@ -21,26 +20,51 @@ final class AttemptTracker {
 	/**
 	 * Create the tracker.
 	 *
-	 * @param AttemptRepository $attempts Attempt storage.
-	 * @param AttemptSession    $session  Session token.
-	 * @param PlacedOrderFacts  $facts    Placed-order fact calculator.
-	 * @param PrivacySettings   $privacy  Tracking preference.
-	 * @param CheckoutBlocks    $blocks   Runtime detector.
+	 * Six parameters, over the four-argument ceiling (clean-code-guard rule 3):
+	 * each is a separate collaborator of the one attempt lifecycle. Revisit when
+	 * R05-WP03 starts attempts on checkout open, if that adds another.
+	 *
+	 * @param AttemptRepository       $attempts Attempt storage.
+	 * @param CheckoutEventRepository $events   Friction events of an attempt.
+	 * @param AttemptSession          $session  Session token.
+	 * @param PlacedOrderFacts        $facts    Placed-order fact calculator.
+	 * @param RecordingPolicy         $policy   Who and what is recorded.
+	 * @param CheckoutBlocks          $blocks   Runtime detector.
 	 */
 	public function __construct(
 		private AttemptRepository $attempts,
+		private CheckoutEventRepository $events,
 		private AttemptSession $session,
 		private PlacedOrderFacts $facts,
-		private PrivacySettings $privacy,
+		private RecordingPolicy $policy,
 		private CheckoutBlocks $blocks
 	) {
+	}
+
+	/**
+	 * Start or refresh the attempt when a shopper opens checkout with items in the cart.
+	 *
+	 * Every checkout visit counts, whether or not the shopper agrees to
+	 * recovery emails: the attempt holds no personal data (owner decision D1,
+	 * 2026-12-01). The order-received and pay-for-order pages are not checkout visits.
+	 */
+	public function from_checkout_page(): void {
+		if ( ! is_checkout() || is_order_received_page() || is_checkout_pay_page() ) {
+			return;
+		}
+
+		if ( ! function_exists( 'WC' ) || null === WC()->cart || WC()->cart->is_empty() ) {
+			return;
+		}
+
+		$this->touch();
 	}
 
 	/**
 	 * Record meaningful checkout activity.
 	 */
 	public function touch(): void {
-		if ( ! $this->privacy->tracking_enabled() ) {
+		if ( ! $this->policy->records_visitor() ) {
 			return;
 		}
 
@@ -105,20 +129,44 @@ final class AttemptTracker {
 	/**
 	 * Close the current attempt with an order.
 	 *
+	 * An order paid in a gateway's test mode is not a shopper's checkout: its
+	 * attempt and events are removed instead of placed.
+	 *
 	 * @param WC_Order $order WooCommerce order.
 	 */
 	private function place( WC_Order $order ): void {
-		if ( ! $this->privacy->tracking_enabled() ) {
+		if ( ! $this->policy->records_visitor() ) {
 			return;
 		}
 
 		$hash = $this->session->hash();
+
+		if ( $this->policy->is_test_order( $order ) ) {
+			$this->discard( $hash );
+			return;
+		}
 
 		if ( 0 === $this->attempts->id_for_hash( $hash ) ) {
 			$this->start();
 		}
 
 		$this->attempts->place( $hash, $order->get_id(), $this->facts->for_order( $order ) );
+		$this->session->rotate();
+	}
+
+	/**
+	 * Remove the current attempt and its events, and start the next checkout afresh.
+	 *
+	 * @param string $hash Current attempt token hash.
+	 */
+	private function discard( string $hash ): void {
+		$attempt_id = $this->attempts->id_for_hash( $hash );
+
+		if ( $attempt_id > 0 ) {
+			$this->events->delete_for_attempts( array( $attempt_id ) );
+			$this->attempts->delete_ids( array( $attempt_id ) );
+		}
+
 		$this->session->rotate();
 	}
 }

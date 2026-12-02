@@ -25,12 +25,14 @@ final class RevenueController {
 	/**
 	 * Create the Lite revenue controller.
 	 *
-	 * @param RevenueQuery    $query   Lite aggregate reader.
-	 * @param PrivacySettings $privacy Tracking settings.
+	 * @param RevenueQuery    $query    Lite aggregate reader.
+	 * @param PrivacySettings $privacy  Tracking settings.
+	 * @param FrictionReport  $friction Checkout friction for the same period and currency.
 	 */
 	public function __construct(
 		private RevenueQuery $query,
-		private PrivacySettings $privacy
+		private PrivacySettings $privacy,
+		private FrictionReport $friction
 	) {
 	}
 
@@ -91,6 +93,7 @@ final class RevenueController {
 					'currencies' => $currencies,
 				),
 				'totals'   => $this->query->overview( $filters ),
+				'friction' => $this->friction->for_filters( $filters ),
 			),
 			200
 		);

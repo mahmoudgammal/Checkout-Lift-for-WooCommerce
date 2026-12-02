@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.1.1\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T10:00:02+01:00\n"
+"POT-Creation-Date: 2026-12-02T11:22:17+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: checkout-lift-for-woocommerce\n"
@@ -94,11 +94,13 @@ msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:96
 #: src/Modules/Admin/DefaultCheckoutFields.php:83
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:118
 msgid "Email address"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:97
 #: src/Modules/Admin/DefaultCheckoutFields.php:79
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:117
 msgid "Phone"
 msgstr ""
 
@@ -112,7 +114,7 @@ msgid "Cart total"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:100
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Currency"
 msgstr ""
 
@@ -125,10 +127,13 @@ msgid "Furthest checkout step"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:103
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:146
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:147
 msgid "Payment method"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:104
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:145
 msgid "Shipping method"
 msgstr ""
 
@@ -191,6 +196,7 @@ msgid "WPML and Polylang support"
 msgstr ""
 
 #: src/Modules/Admin/DefaultCheckoutFields.php:28
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:110
 msgid "Order notes"
 msgstr ""
 
@@ -230,11 +236,12 @@ msgid "Postcode / ZIP"
 msgstr ""
 
 #: src/Modules/CartTracking/AbandonmentSchedule.php:33
-#: src/Modules/RevenueAnalytics/RevenueAnalyticsModule.php:81
+#: src/Modules/RevenueAnalytics/RevenueAnalyticsModule.php:82
 msgid "Every fifteen minutes"
 msgstr ""
 
 #: src/Modules/CartTracking/CaptureController.php:87
+#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:80
 msgid "Session expired."
 msgstr ""
 
@@ -254,6 +261,18 @@ msgstr ""
 #: src/Modules/CheckoutFields/ClassicFieldFormatValidation.php:108
 #, php-format
 msgid "%s must be a web address starting with http:// or https://."
+msgstr ""
+
+#. translators: %s: comma-separated checkout field labels.
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:90
+#, php-format
+msgid "This order needs details that can only be entered on the checkout page: %s. Please place the order from the checkout page."
+msgstr ""
+
+#. translators: %s: checkout field label.
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:142
+#, php-format
+msgid "%s is a required field."
 msgstr ""
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:48
@@ -315,12 +334,12 @@ msgstr ""
 msgid "%1$s (offending value: \"%2$s\")"
 msgstr ""
 
-#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:62
-#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:119
+#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:78
+#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:135
 msgid "Additional Information"
 msgstr ""
 
-#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:96
+#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:112
 msgid "Custom Fields"
 msgstr ""
 
@@ -429,9 +448,45 @@ msgstr ""
 msgid "Recovery settings could not be saved completely. Review the current values and try again."
 msgstr ""
 
+#. translators: 1: checkout section, such as Billing; 2: field label.
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:52
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:130
+#: build/dashboard.js:1
+msgid "Billing"
+msgstr ""
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:131
+#: build/dashboard.js:1
+msgid "Shipping"
+msgstr ""
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:132
+msgid "Additional"
+msgstr ""
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:143
+msgid "Other or unknown field"
+msgstr ""
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:144
+msgid "Terms and conditions"
+msgstr ""
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:148
+msgid "Billing address"
+msgstr ""
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:149
+msgid "Shipping address"
+msgstr ""
+
 #: src/Modules/RevenueAnalytics/RevenuePage.php:27
 #: src/Modules/RevenueAnalytics/RevenuePage.php:28
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Revenue Analytics"
 msgstr ""
 
@@ -478,10 +533,12 @@ msgid "Order"
 msgstr ""
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "In progress"
 msgstr ""
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Abandoned"
 msgstr ""
 
@@ -495,14 +552,6 @@ msgstr ""
 
 #: build/dashboard.js:1
 msgid "Contact"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Billing"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Shipping"
 msgstr ""
 
 #: build/dashboard.js:1
@@ -890,7 +939,7 @@ msgid "Ask the customer for permission first"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Nothing is stored unless the customer agrees. Required in the EU and UK. Only turn this off if you are certain your local law allows it."
+msgid "No contact details or cart are saved unless the customer agrees. Required in the EU and UK. Only turn this off if you are certain your local law allows it. Checkout visits are still counted for Revenue Analytics without any personal data."
 msgstr ""
 
 #: build/dashboard.js:1
@@ -990,113 +1039,205 @@ msgid "Everything the plugin can do, and how each part behaves."
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Checkout attempts"
+msgid "Mostly left empty"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Orders placed"
+msgid "Mostly not accepted as entered"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Abandoned attempts"
+msgid "Mostly refused by a field rule"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Checkout funnel"
+msgid "Reason not known"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
+msgid "Edit in Checkout Fields"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Period"
+msgid "Other fields also failed, each in fewer than 30 attempts, so they are not listed."
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Last 7 days"
+msgid "No field errors were recorded in this period."
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Last 30 days"
+msgid "Opened checkout only"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
+msgid "Chose shipping"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Distinct measured sessions"
+msgid "Chose payment"
 msgstr ""
 
 #: build/dashboard.js:1
-msgid "Orders created"
+msgid "Pressed Place order"
 msgstr ""
 
 #: build/dashboard.js:1
+msgid "Fewer than 30"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "No attempts were abandoned in this period."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Checkout health"
+msgstr ""
+
+#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Placement rate"
 msgstr ""
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Placed orders divided by closed attempts"
 msgstr ""
 
 #: build/dashboard.js:1
+msgid "Attempts with a field error"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Place order was stopped at least once because of a field"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Fields that fail most"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Share of checkout attempts with an error on the field."
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "Where abandoned attempts stop"
+msgstr ""
+
+#: build/dashboard.js:1
+msgid "The furthest step each abandoned attempt reached."
+msgstr ""
+
+#. translators: 1: attempts needed, 2: attempts in the period.
+#: build/dashboard.js:2
+#, js-format
+msgid "Checkout health is shown once a period has at least %1$d checkout attempts. This period has %2$d."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "These are signals from checkout behaviour, not proof of why a shopper left."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Checkout attempts"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Orders placed"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Abandoned attempts"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Checkout funnel"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Period"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Last 7 days"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Last 30 days"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Distinct measured sessions"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Orders created"
+msgstr ""
+
+#: build/dashboard.js:2
 msgid "Inactive beyond your threshold"
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Potential abandoned checkout value"
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Captured cart value; not guaranteed lost or recoverable revenue"
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Turn abandoned checkout value into recovered orders"
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "A separate add-on can automate recovery and add deeper reporting."
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Explore recovery add-ons"
 msgstr ""
 
-#: build/dashboard.js:1
-msgid "The dashboard could not load its figures."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Abandoned checkouts"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Still being filled in"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Tracked checkouts that became orders"
-msgstr ""
-
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "You can see the lost value. The add-on helps win it back."
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
+msgid "The dashboard could not load its figures."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Abandoned checkouts"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Still being filled in"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Tracked checkouts that became orders"
+msgstr ""
+
+#: build/dashboard.js:2
 msgid "Checkout Activity"
 msgstr ""
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "See unfinished checkouts and the value currently being left behind."
 msgstr ""

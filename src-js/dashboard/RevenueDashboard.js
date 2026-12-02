@@ -9,6 +9,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
 import { Notice, Spinner } from '@wordpress/components';
 
+import CheckoutHealth from './CheckoutHealth';
 import { formatMoney } from './format';
 
 const PATH = '/scfe/v1/revenue/overview';
@@ -71,6 +72,7 @@ export default function RevenueDashboard() {
 				<Metric lead label={ __( 'Potential abandoned checkout value', 'checkout-lift-for-woocommerce' ) } value={ formatMoney( totals.abandoned_value, data.filters.currency ) } help={ __( 'Captured cart value; not guaranteed lost or recoverable revenue', 'checkout-lift-for-woocommerce' ) } />
 			</div>
 			<Funnel totals={ totals } />
+			<CheckoutHealth friction={ data.friction } placementRate={ totals.placement_rate } />
 			{ AddonAnalytics ? <AddonAnalytics currency={ data.filters.currency } /> : <div className="scfe-card scfe-revenue-upgrade"><div><strong>{ __( 'Turn abandoned checkout value into recovered orders', 'checkout-lift-for-woocommerce' ) }</strong><p>{ __( 'A separate add-on can automate recovery and add deeper reporting.', 'checkout-lift-for-woocommerce' ) }</p></div><a className="button button-primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</a></div> }
 		</> }
 	</div>;

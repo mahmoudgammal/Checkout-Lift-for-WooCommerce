@@ -56,11 +56,27 @@ final class OrderFieldRows {
 	 *
 	 * @param CustomFieldDefinitions $definitions Base custom field definitions.
 	 * @param BlocksCustomFields     $block_fields Block checkout field ids.
+	 * @param OrderFieldLabels       $labels Labels kept with an order.
 	 */
 	public function __construct(
 		private CustomFieldDefinitions $definitions,
-		private BlocksCustomFields $block_fields
+		private BlocksCustomFields $block_fields,
+		private OrderFieldLabels $labels
 	) {
+	}
+
+	/**
+	 * Return the definitions of the configured fields an order answers.
+	 *
+	 * @param WC_Order $order Current order.
+	 * @return array<string, array{label: string, type: string, choices?: array<string, string>}>
+	 */
+	public function answered( WC_Order $order ): array {
+		return array_filter(
+			$this->definitions->all(),
+			fn( string $field_key ): bool => '' !== $this->value( $order, $this->meta_keys( $field_key ) ),
+			ARRAY_FILTER_USE_KEY
+		);
 	}
 
 	/**
@@ -95,20 +111,43 @@ final class OrderFieldRows {
 	 * @return list<array{label: string, value: string}>
 	 */
 	private function rows( WC_Order $order, bool $own_only ): array {
-		$rows = array();
+		$rows    = array();
+		$current = $this->definitions->all();
 
-		foreach ( $this->definitions->all() as $field_key => $definition ) {
-			$value = $this->value( $order, $own_only ? array( '_' . $field_key ) : $this->meta_keys( (string) $field_key ) );
-
-			if ( '' !== $value ) {
-				$rows[] = array(
-					'label' => $definition['label'],
-					'value' => $this->display_value( $value, $definition, (string) $field_key ),
-				);
-			}
+		foreach ( $current as $field_key => $definition ) {
+			$keys   = $own_only ? array( '_' . $field_key ) : $this->meta_keys( (string) $field_key );
+			$rows[] = $this->row( $order, $keys, $definition, (string) $field_key );
 		}
 
-		return $rows;
+		// A field deleted from the settings since the order: WooCommerce no
+		// longer lists its block answer either, so every key is read.
+		foreach ( array_diff_key( $this->labels->of( $order ), $current ) as $field_key => $kept ) {
+			$rows[] = $this->row( $order, $this->meta_keys( $field_key ), $kept, $field_key );
+		}
+
+		return array_values( array_filter( $rows ) );
+	}
+
+	/**
+	 * Build the row of one field, or nothing when the order has no answer to it.
+	 *
+	 * @param WC_Order             $order      Current order.
+	 * @param array<int, string>   $meta_keys  Keys to read, in order.
+	 * @param array<string, mixed> $definition Field definition, with `label` and `type`.
+	 * @param string               $field_key  Field identifier.
+	 * @return array{label: string, value: string}|null
+	 */
+	private function row( WC_Order $order, array $meta_keys, array $definition, string $field_key ): ?array {
+		$value = $this->value( $order, $meta_keys );
+
+		if ( '' === $value ) {
+			return null;
+		}
+
+		return array(
+			'label' => (string) $definition['label'],
+			'value' => $this->display_value( $value, $definition, $field_key ),
+		);
 	}
 
 	/**

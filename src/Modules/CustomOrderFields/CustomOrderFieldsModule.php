@@ -12,7 +12,7 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module;
 
 /**
- * Registers base custom order-field persistence and display.
+ * Registers base custom order-field persistence, display, and label keeping.
  */
 final class CustomOrderFieldsModule implements Module {
 
@@ -21,10 +21,12 @@ final class CustomOrderFieldsModule implements Module {
 	 *
 	 * @param ClassicOrderPersistence $persistence Classic checkout persistence.
 	 * @param OrderFieldsRenderer     $renderer Order display hooks.
+	 * @param OrderFieldLabelRecorder $label_recorder Keeps field labels with new orders.
 	 */
 	public function __construct(
 		private ClassicOrderPersistence $persistence,
-		private OrderFieldsRenderer $renderer
+		private OrderFieldsRenderer $renderer,
+		private OrderFieldLabelRecorder $label_recorder
 	) {
 	}
 
@@ -48,5 +50,6 @@ final class CustomOrderFieldsModule implements Module {
 	public function boot(): void {
 		$this->persistence->register_hooks();
 		$this->renderer->register_hooks();
+		$this->label_recorder->register_hooks();
 	}
 }

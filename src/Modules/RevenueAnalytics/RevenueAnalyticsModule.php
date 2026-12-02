@@ -57,6 +57,7 @@ final class RevenueAnalyticsModule implements Module {
 	 * {@inheritDoc}
 	 */
 	public function boot(): void {
+		add_action( 'template_redirect', array( $this->tracker, 'from_checkout_page' ) );
 		add_action( 'scfe_checkout_activity_captured', array( $this->tracker, 'touch' ) );
 		add_action( 'woocommerce_checkout_order_processed', array( $this->tracker, 'from_classic_checkout' ), 20 );
 		add_action( 'woocommerce_store_api_checkout_order_processed', array( $this->tracker, 'from_store_api' ), 20 );

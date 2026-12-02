@@ -132,7 +132,11 @@ final class Plugin {
 			$this->optional_capability_group( 'recovery.tracking', 'recovery', fn() => $this->cart_tracking_module() ),
 			$this->optional_capability_group( 'recovery.dashboard', 'recovery', fn() => $this->recovery_dashboard_module() ),
 			$this->optional_capability_group( 'recovery.settings', 'recovery', fn() => $this->recovery_settings_module() ),
-			$this->optional_capability_group( 'revenue.analytics', 'recovery', fn() => $this->revenue_analytics_module() ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Providers\OptionalModuleGroup(
+				'revenue.analytics',
+				'recovery',
+				array( fn() => $this->revenue_analytics_module( $checkout_fields ), fn() => $this->checkout_friction_module( $checkout_fields ) )
+			),
 			$this->optional_capability_group( 'conditions.fields', 'conditions', fn() => $this->field_conditions_module( $checkout_fields ) ),
 			$this->optional_module_group( 'phone', fn() => $this->phone_module( $checkout_fields ) ),
 			$this->optional_module_group( 'multilingual', fn() => $this->multilingual_module() ),
@@ -348,19 +352,63 @@ final class Plugin {
 	}
 
 	/**
-	 * Compose privacy-minimized checkout revenue analytics.
+	 * Compose checkout friction capture for the analytics attempts.
 	 *
+	 * @param \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository $checkout_fields Checkout field settings.
 	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
 	 */
-	private function revenue_analytics_module() {
+	private function checkout_friction_module( $checkout_fields ) {
+		$tables   = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames();
+		$policy   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RecordingPolicy(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings()
+		);
+		$recorder = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutEventRecorder(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutEventRepository( $tables ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptRepository( $tables ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptSession(),
+			$policy
+		);
+		$subjects = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutEventSubjects(
+			$checkout_fields,
+			$this->blocks_custom_fields( $checkout_fields )
+		);
+
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutFrictionModule(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\ClassicFrictionCapture( $recorder, $subjects ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\BlockFrictionCapture( $recorder ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutEventsController(
+				$recorder,
+				$subjects,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CartTracking\CaptureRateLimiter( 'events' )
+			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\FrictionAssets(
+				$policy,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
+				$this->plugin_url(),
+				$this->version()
+			)
+		);
+	}
+
+	/**
+	 * Compose privacy-minimized checkout revenue analytics.
+	 *
+	 * @param \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository $checkout_fields Checkout field settings, for friction field names.
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
+	 */
+	private function revenue_analytics_module( $checkout_fields ) {
 		$tables   = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames();
 		$attempts = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptRepository( $tables );
+		$events   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutEventRepository( $tables );
 		$session  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptSession();
 		$tracker  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptTracker(
 			$attempts,
+			$events,
 			$session,
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\PlacedOrderFacts(),
-			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings(),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RecordingPolicy(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings()
+			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
 		);
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenueAnalyticsModule(
@@ -371,7 +419,11 @@ final class Plugin {
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenueController(
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenueQuery( $tables ),
-				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings()
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings(),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\FrictionReport(
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\FrictionQuery( $tables ),
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\FrictionLabels( $checkout_fields )
+				)
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenuePage(),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenueAssets(
@@ -381,6 +433,7 @@ final class Plugin {
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenueRetention(
 				$attempts,
+				$events,
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings()
 			)
 		);
@@ -460,6 +513,13 @@ final class Plugin {
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\FieldOptionsParser()
 		);
 
+		$labels     = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\OrderFieldLabels();
+		$field_rows = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\OrderFieldRows(
+			$definitions,
+			$this->blocks_custom_fields( $checkout_fields ),
+			$labels
+		);
+
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\CustomOrderFieldsModule(
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\ClassicOrderPersistence(
 				$definitions,
@@ -467,12 +527,8 @@ final class Plugin {
 					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\FieldValueSanitizer()
 				)
 			),
-			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\OrderFieldsRenderer(
-				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\OrderFieldRows(
-					$definitions,
-					$this->blocks_custom_fields( $checkout_fields )
-				)
-			)
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\OrderFieldsRenderer( $field_rows ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CustomOrderFields\OrderFieldLabelRecorder( $field_rows, $labels )
 		);
 	}
 
@@ -484,6 +540,9 @@ final class Plugin {
 	 */
 	private function checkout_fields_module( $checkout_fields ) {
 		$shipping_settings = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\ShippingAddressSettings();
+		$phone             = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\PhoneRequirement(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
+		);
 
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\CheckoutFieldsModule(
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\ClassicCheckoutAdapter(
@@ -498,7 +557,8 @@ final class Plugin {
 					$shipping_settings
 				),
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\DefaultAddressFieldsTransformer(),
-				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\DisabledFields( $checkout_fields )
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\DisabledFields( $checkout_fields ),
+				$phone
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\ClassicFieldFormatValidation(
 				$checkout_fields,
@@ -516,6 +576,11 @@ final class Plugin {
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
 				$this->plugin_url(),
 				$this->version()
+			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\StoreApiRequiredFields(
+				$checkout_fields,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
+				$phone
 			)
 		);
 	}
@@ -600,7 +665,9 @@ final class Plugin {
 					),
 					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldConditions\FieldRuleEvaluator()
 				),
-				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\SerializedCheckoutDataParser()
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\SerializedCheckoutDataParser(),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\StoreApiCheckoutValues(),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldConditions\FieldDependencyAssets( $browser_configurations, $this->plugin_url(), $this->version() ),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldConditions\FieldDependencyAttributes( $browser_configurations )

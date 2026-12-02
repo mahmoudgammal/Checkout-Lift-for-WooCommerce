@@ -759,6 +759,55 @@ body.scfe-admin.wp-admin {
 	}
 }
 
+.scfe-health {
+	padding-bottom: 4px;
+
+	h3 {
+		margin: 0 18px;
+		font-size: 14px;
+	}
+}
+
+.scfe-health__stats {
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	padding: 18px 18px 0;
+}
+
+.scfe-health__lists {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 18px;
+	padding-top: 18px;
+
+	.scfe-chart-list {
+		padding-top: 10px;
+	}
+}
+
+.scfe-health__note,
+.scfe-health__empty,
+.scfe-health__caveat {
+	margin: 4px 18px 0;
+	color: var(--scfe-muted);
+	font-size: 12px;
+}
+
+.scfe-health__empty {
+	margin: 18px;
+	font-size: 13px;
+}
+
+.scfe-health__caveat {
+	margin: 12px 18px 14px;
+	font-style: italic;
+}
+
+.scfe-health__detail {
+	margin-top: 5px;
+	color: var(--scfe-muted);
+	font-size: 12px;
+}
+
 .scfe-revenue-upgrade {
 	display: flex;
 	align-items: center;

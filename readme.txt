@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,7 @@ When checkout recording is enabled, the plugin also measures a privacy-minimized
 
 * **Lite overview filters** for 7 or 30 days and currency
 * **Checkout attempts, placed orders, placement rate, abandoned attempts, and potential abandoned checkout value**
+* **Checkout health** on both checkouts: the share of attempts stopped by a field error, the fields that fail most and whether they were left empty or not accepted, and the step where abandoned attempts stopped. Shown once a period has 30 attempts, and a field or step with fewer than 30 attempts behind it gets no number
 * **Pro analytics** adds 90-day and custom ranges, checkout and outcome filters, comparisons, recognized revenue, recovery attribution, and CSV breakdowns
 * **No external analytics service** and no invented historical backfill; reporting starts with measured activity
 
@@ -71,7 +72,8 @@ Recovery is off until you turn it on, and how it behaves is yours to decide:
 * a **retention period**, after which records are deleted automatically
 * full support for WordPress's **personal data export and erasure** tools for recovery/contact records
 * recovery records and analytics stay on your server; Pro's optional Google Places feature sends address-search requests from the shopper's browser to Google when enabled
-* analytics attempts contain a random-token hash and operational/revenue facts only, and use the same retention period as recovery records
+* analytics attempts contain a random-token hash and operational/revenue facts only, and use the same retention period as recovery records; with recording on, every checkout visit by a shopper is counted this way, whether or not they tick the consent box
+* checkout health events record which field failed and why (left empty, not accepted, refused, other), the chosen shipping and payment method ids, and when Place order was pressed; never what the shopper typed. They are deleted with their attempt
 
 = External service: Google Maps Platform =
 
@@ -124,6 +126,8 @@ Yes. The plugin declares compatibility with the WooCommerce Checkout block.
 
 Each of these is **marked in the editor** when your store uses the Checkout block, so you see it while you are configuring rather than afterwards. The classic checkout is unaffected. The Pro add-on's Date, Time, File upload, Fee and Repeater field types and its product-category conditions remain classic-checkout only.
 
+Making Order notes required also applies only to Classic Checkout. The Checkout block offers notes through an optional "Add a note to your order" box, so the setting has no effect there, and the editor marks it.
+
 = Will it work with my theme? =
 
 Yes. The plugin works through WooCommerce's own hooks and filters rather than replacing templates, so anything that renders a normal WooCommerce checkout will render this.
@@ -138,7 +142,7 @@ As long as you choose, and no longer. The default is 60 days. Scheduled bounded 
 
 = Does the customer have to agree before anything is stored? =
 
-That is your decision for recovery/contact data, and the plugin makes it explicit. With the consent box on, no name, email, phone, address, or recoverable cart record is stored until the customer ticks it, and the box is never pre-ticked. When checkout recording is enabled, a separate anonymous analytics row may still record lifecycle and server-confirmed order facts without contact details. The merchant remains responsible for deciding the appropriate legal basis and disclosure for measurement in their jurisdiction.
+That is your decision for recovery/contact data, and the plugin makes it explicit. With the consent box on, no name, email, phone, address, or recoverable cart record is stored until the customer ticks it, and the box is never pre-ticked. When checkout recording is enabled, a separate anonymous analytics row records each checkout visit, its lifecycle and server-confirmed order facts, without contact details, whether or not the box is ticked. Store managers, known bots and orders paid in a gateway's test mode are not recorded. The merchant remains responsible for deciding the appropriate legal basis and disclosure for measurement in their jurisdiction.
 
 = Does Lite send reminder emails? =
 
@@ -175,6 +179,16 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 7. Lite Revenue Analytics, with date and currency filters, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
+
+= 1.2.0 =
+* Security: On a store that uses the classic checkout, an order sent straight to WooCommerce's Store API checkout route is refused when a required custom field applies to it, after the field's display conditions, or when Order notes are required and the order has none. That route cannot carry these fields, so before this such an order was placed without them. Anything else that places orders through that route, such as a payment button that uses it, is refused in the same case. Stores using the Checkout block are unchanged
+* New: Checkout health in Revenue Analytics shows the share of checkout attempts stopped by a field error, the fields that fail most, and where abandoned attempts stopped, on the classic checkout and the Checkout block. It needs checkout recording on and at least 30 attempts in the period, and records no field values
+* Tweak: With checkout recording on, Revenue Analytics counts every checkout visit by a shopper, not only shoppers who agreed to recovery emails and gave a contact detail. Before, a shopper who left without agreeing was not counted while one who bought was, so the placement rate could read too high; new periods show the rate across all checkouts. No personal data is added
+* Tweak: Revenue Analytics no longer records checkouts by store managers, by known bots and crawlers, or orders paid in a payment gateway's test or sandbox mode. Earlier attempts are unchanged; the placement rate of new periods may differ slightly
+* Fix: A custom field's answers stay on the order screens and in emails after the field is deleted from the settings, for orders placed from this version on. A deleted select field shows the stored value
+* Fix: On a store that uses the classic checkout, making the billing phone required no longer makes the shipping phone required too, on the checkout, in My Account address forms and for Store API orders. The shipping phone follows WooCommerce's own phone setting. Stores using the Checkout block keep one phone setting for both addresses, as the FAQ explains
+* Tweak: When the store uses the Checkout block, the editor marks Required on Order notes as not applying there
+* Fix: Uninstalling with data deletion on now also removes Checkout Lift Pro's revenue table version and its recovery email opt-out data, so after a reinstall Pro creates its revenue table again. Before, the table was dropped but Pro still thought it existed
 
 = 1.1.1 =
 * Fix: The Checkout Recovery screen no longer offers the recovery add-on when it is already active
@@ -238,6 +252,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds Checkout health to Revenue Analytics and a new checkout events table. On classic-checkout stores, orders sent to the Store API checkout route are now refused when a required custom field or required order notes are missing. Update Checkout Lift Pro to 1.2.0 at the same time.
 
 = 1.1.1 =
 Shows answers that an add-on saves from its own Checkout block on order screens and in emails. Needed by Checkout Lift Pro 1.1.0 for Time and Date and time fields on the Checkout block.

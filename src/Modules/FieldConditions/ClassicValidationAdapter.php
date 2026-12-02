@@ -1,6 +1,6 @@
 <?php
 /**
- * Classic checkout validation adapter for field conditions.
+ * Classic store validation adapter for field conditions.
  *
  * @package SimpleCheckoutFieldsEditor
  */
@@ -9,12 +9,19 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldConditions;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\SerializedCheckoutDataParser;
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\StoreApiCheckoutValues;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository;
 use WP_Error;
+use WP_REST_Request;
 
 /**
  * Removes validation and persistence authority from browser-hidden field claims.
+ *
+ * On a classic store it also resolves Store API checkouts, so a required
+ * field the rules hide is not demanded there. A block store's fields are
+ * registered with WooCommerce, which applies the rules itself.
  */
 final class ClassicValidationAdapter {
 
@@ -31,11 +38,15 @@ final class ClassicValidationAdapter {
 	 * @param CheckoutFieldsRepository     $checkout_fields Checkout field settings.
 	 * @param FieldVisibilityResolver      $visibility_resolver Dependency graph evaluator.
 	 * @param SerializedCheckoutDataParser $checkout_parser Serialized form parser.
+	 * @param StoreApiCheckoutValues       $store_api_values Store API request reader.
+	 * @param CheckoutBlocks               $blocks Which checkout is configured.
 	 */
 	public function __construct(
 		private CheckoutFieldsRepository $checkout_fields,
 		private FieldVisibilityResolver $visibility_resolver,
-		private SerializedCheckoutDataParser $checkout_parser
+		private SerializedCheckoutDataParser $checkout_parser,
+		private StoreApiCheckoutValues $store_api_values,
+		private CheckoutBlocks $blocks
 	) {
 	}
 
@@ -47,6 +58,23 @@ final class ClassicValidationAdapter {
 		add_filter( 'woocommerce_checkout_posted_data', array( $this, 'cache_visibility' ), 20 );
 		add_action( 'woocommerce_after_checkout_validation', array( $this, 'resolve_validation' ), 10, 2 );
 		add_filter( 'scfe_hidden_checkout_fields', array( $this, 'add_hidden_fields' ) );
+		add_action( 'woocommerce_store_api_checkout_update_order_from_request', array( $this, 'resolve_store_api' ), StoreApiCheckoutValues::RESOLVE_PRIORITY, 2 );
+	}
+
+	/**
+	 * Resolve hidden fields for a Store API checkout on a classic store.
+	 *
+	 * @param object          $order   Order being placed; not read.
+	 * @param WP_REST_Request $request Store API checkout request.
+	 */
+	public function resolve_store_api( $order, WP_REST_Request $request ): void {
+		unset( $order );
+
+		if ( $this->blocks->in_use() ) {
+			return;
+		}
+
+		$this->resolve( $this->store_api_values->from_request( $request ) );
 	}
 
 	/**

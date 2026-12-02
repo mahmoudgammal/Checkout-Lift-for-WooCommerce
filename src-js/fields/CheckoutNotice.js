@@ -146,6 +146,24 @@ export function widthNote( field ) {
  *
  * @return {JSX.Element|null} Note, or nothing on a classic checkout.
  */
+/**
+ * Note for the Required setting of a field the Checkout block cannot require.
+ *
+ * The block offers order notes through an optional "Add a note to your
+ * order" box, so requiring them applies to the classic checkout only.
+ *
+ * @param {Object} field     Field being edited.
+ * @param {string} field.key Field key.
+ * @return {string} Note, or an empty string.
+ */
+export function requiredNote( field ) {
+	if ( ! usesBlockCheckout() || 'order_comments' !== field.key ) {
+		return '';
+	}
+
+	return __( 'not on the Checkout block', 'checkout-lift-for-woocommerce' );
+}
+
 export function ConditionScopeNote() {
 	if ( ! usesBlockCheckout() ) {
 		return null;

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.1.1\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: Design Tich\n"
 "Language-Team: Arabic\n"
@@ -94,11 +94,13 @@ msgstr "الاسم الأخير"
 
 #: src/Core/Privacy/PersonalDataExporter.php:96
 #: src/Modules/Admin/DefaultCheckoutFields.php:83
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:118
 msgid "Email address"
 msgstr "البريد الإلكتروني"
 
 #: src/Core/Privacy/PersonalDataExporter.php:97
 #: src/Modules/Admin/DefaultCheckoutFields.php:79
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:117
 msgid "Phone"
 msgstr "الهاتف"
 
@@ -112,7 +114,7 @@ msgid "Cart total"
 msgstr "إجمالي السلة"
 
 #: src/Core/Privacy/PersonalDataExporter.php:100
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Currency"
 msgstr "العملة"
 
@@ -125,10 +127,13 @@ msgid "Furthest checkout step"
 msgstr "أبعد خطوة وصل إليها"
 
 #: src/Core/Privacy/PersonalDataExporter.php:103
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:146
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:147
 msgid "Payment method"
 msgstr "طريقة الدفع"
 
 #: src/Core/Privacy/PersonalDataExporter.php:104
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:145
 msgid "Shipping method"
 msgstr "طريقة الشحن"
 
@@ -198,6 +203,7 @@ msgid "WPML and Polylang support"
 msgstr "دعم WPML وPolylang"
 
 #: src/Modules/Admin/DefaultCheckoutFields.php:28
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:110
 msgid "Order notes"
 msgstr "ملاحظات الطلب"
 
@@ -237,6 +243,7 @@ msgid "Postcode / ZIP"
 msgstr "الرمز البريدي / ZIP"
 
 #: src/Modules/CartTracking/CaptureController.php:87
+#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:80
 msgid "Session expired."
 msgstr "انتهت صلاحية الجلسة."
 
@@ -299,12 +306,12 @@ msgstr "بيانات الإعدادات ذات بنية غير صحيحة."
 msgid "%1$s (offending value: \"%2$s\")"
 msgstr "%1$s (القيمة المسببة للمشكلة: \"%2$s\")"
 
-#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:96
+#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:112
 msgid "Custom Fields"
 msgstr "حقول مخصصة"
 
-#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:62
-#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:119
+#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:78
+#: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:135
 msgid "Additional Information"
 msgstr "معلومات إضافية"
 
@@ -414,13 +421,13 @@ msgid "Recovery settings could not be saved completely. Review the current value
 msgstr "تعذر حفظ إعدادات الاسترداد بالكامل. راجع القيم الحالية وحاول مرة أخرى."
 
 #: src/Modules/CartTracking/AbandonmentSchedule.php:33
-#: src/Modules/RevenueAnalytics/RevenueAnalyticsModule.php:81
+#: src/Modules/RevenueAnalytics/RevenueAnalyticsModule.php:82
 msgid "Every fifteen minutes"
 msgstr "كل خمس عشرة دقيقة"
 
 #: src/Modules/RevenueAnalytics/RevenuePage.php:27
 #: src/Modules/RevenueAnalytics/RevenuePage.php:28
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Revenue Analytics"
 msgstr "تحليلات الإيرادات"
 
@@ -467,10 +474,12 @@ msgid "Order"
 msgstr "الطلب"
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "In progress"
 msgstr "قيد التنفيذ"
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Abandoned"
 msgstr "متروك"
 
@@ -486,10 +495,12 @@ msgstr "بدون موافقة"
 msgid "Contact"
 msgstr "بيانات التواصل"
 
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:130
 #: build/dashboard.js:1
 msgid "Billing"
 msgstr "الفاتورة"
 
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:131
 #: build/dashboard.js:1
 msgid "Shipping"
 msgstr "الشحن"
@@ -871,10 +882,6 @@ msgid "Ask the customer for permission first"
 msgstr "اطلب موافقة العميل أولًا"
 
 #: build/dashboard.js:1
-msgid "Nothing is stored unless the customer agrees. Required in the EU and UK. Only turn this off if you are certain your local law allows it."
-msgstr "لا يُحفظ أي شيء إلا بموافقة العميل. هذا مطلوب في الاتحاد الأوروبي والمملكة المتحدة. لا توقفه إلا إذا كنت متأكدًا أن القانون المحلي لديك يسمح بذلك."
-
-#: build/dashboard.js:1
 msgid "Permission wording shown at checkout"
 msgstr "نص طلب الموافقة في صفحة إتمام الطلب"
 
@@ -970,115 +977,117 @@ msgstr "إتمام الطلب"
 msgid "Everything the plugin can do, and how each part behaves."
 msgstr "كل ما تستطيع الإضافة فعله، وكيف يعمل كل جزء."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Checkout attempts"
 msgstr "محاولات إتمام الطلب"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Orders placed"
 msgstr "الطلبات المكتملة"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Abandoned attempts"
 msgstr "المحاولات المتروكة"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Checkout funnel"
 msgstr "مسار إتمام الطلب"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
 msgstr "قِس نتائج إتمام الطلب والقيمة المحتملة في عمليات إتمام الطلب المتروكة."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Period"
 msgstr "الفترة"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Last 7 days"
 msgstr "آخر 7 أيام"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Last 30 days"
 msgstr "آخر 30 يومًا"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
 msgstr "قياس إتمام الطلب متوقف. فعّل التسجيل في إعدادات الاسترداد لجمع نشاط جديد."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Distinct measured sessions"
 msgstr "جلسات مختلفة تم قياسها"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Orders created"
 msgstr "الطلبات التي تم إنشاؤها"
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Placement rate"
 msgstr "معدل إتمام الطلبات"
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Placed orders divided by closed attempts"
 msgstr "الطلبات المكتملة مقسومة على المحاولات المنتهية"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Inactive beyond your threshold"
 msgstr "بدون نشاط لمدة أطول من الحد الذي حددته"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Potential abandoned checkout value"
 msgstr "القيمة المحتملة لعمليات إتمام الطلب المتروكة"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Captured cart value; not guaranteed lost or recoverable revenue"
 msgstr "قيمة السلات المسجلة؛ وليست بالضرورة إيرادات ضائعة أو قابلة للاسترداد"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Turn abandoned checkout value into recovered orders"
 msgstr "حوّل قيمة عمليات إتمام الطلب المتروكة إلى طلبات مستردة"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "A separate add-on can automate recovery and add deeper reporting."
 msgstr "يمكن لإضافة منفصلة أتمتة الاسترداد وإضافة تقارير أعمق."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Explore recovery add-ons"
 msgstr "اكتشف إضافات الاسترداد"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "The dashboard could not load its figures."
 msgstr "تعذر على لوحة التحكم تحميل الأرقام."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
 msgstr "تسجيل نشاط إتمام الطلب متوقف، لذلك لا يُسجَّل أي شيء جديد. شغّله من الإعدادات."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Abandoned checkouts"
 msgstr "عمليات إتمام الطلب المتروكة"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Still being filled in"
 msgstr "ما زالت قيد التعبئة"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Tracked checkouts that became orders"
 msgstr "عمليات إتمام طلب مسجلة تحولت إلى طلبات"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "You can see the lost value. The add-on helps win it back."
 msgstr "يمكنك رؤية القيمة الضائعة، والإضافة تساعدك على استعادتها."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
 msgstr "رسائل الاسترداد التلقائية وروابط استكمال السلة الآمنة وتقارير الإيرادات المستردة تقدمها إضافة منفصلة."
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Checkout Activity"
 msgstr "نشاط إتمام الطلب"
 
-#: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "See unfinished checkouts and the value currently being left behind."
 msgstr "شاهد عمليات إتمام الطلب غير المكتملة والقيمة المتروكة حاليًا."
 
@@ -1107,3 +1116,135 @@ msgstr "في صفحة إتمام الطلب هذه يتشارك عنوانا ا�
 #: build/dashboard.js:1
 msgid "Placeholders and default values are not shown on that checkout, and a Textarea field is shown as a single line."
 msgstr "لا تظهر النصوص التوضيحية والقيم الافتراضية في صفحة إتمام الطلب هذه، ويظهر حقل النص الطويل في سطر واحد."
+
+#: build/dashboard.js:1
+msgid "No contact details or cart are saved unless the customer agrees. Required in the EU and UK. Only turn this off if you are certain your local law allows it. Checkout visits are still counted for Revenue Analytics without any personal data."
+msgstr "لا تُحفظ بيانات التواصل ولا السلة إلا بموافقة العميل. هذا مطلوب في الاتحاد الأوروبي والمملكة المتحدة. لا توقفه إلا إذا كنت متأكدًا أن القانون المحلي لديك يسمح بذلك. تظل زيارات صفحة الدفع تُحتسب في تحليلات الإيرادات دون أي بيانات شخصية."
+
+#. translators: 1: checkout section, such as Billing; 2: field label.
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:52
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:132
+msgid "Additional"
+msgstr "إضافي"
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:143
+msgid "Other or unknown field"
+msgstr "حقل آخر أو غير معروف"
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:144
+msgid "Terms and conditions"
+msgstr "الشروط والأحكام"
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:148
+msgid "Billing address"
+msgstr "عنوان الفوترة"
+
+#: src/Modules/RevenueAnalytics/FrictionLabels.php:149
+msgid "Shipping address"
+msgstr "عنوان الشحن"
+
+#: build/dashboard.js:1
+msgid "Mostly left empty"
+msgstr "غالبًا تُركت فارغة"
+
+#: build/dashboard.js:1
+msgid "Mostly not accepted as entered"
+msgstr "غالبًا لم تُقبل كما أُدخلت"
+
+#: build/dashboard.js:1
+msgid "Mostly refused by a field rule"
+msgstr "غالبًا رُفضت بسبب قاعدة الحقل"
+
+#: build/dashboard.js:1
+msgid "Reason not known"
+msgstr "السبب غير معروف"
+
+#: build/dashboard.js:1
+msgid "Edit in Checkout Fields"
+msgstr "التعديل في حقول الدفع"
+
+#: build/dashboard.js:1
+msgid "Other fields also failed, each in fewer than 30 attempts, so they are not listed."
+msgstr "فشلت حقول أخرى أيضًا، كل منها في أقل من 30 محاولة، لذلك لم تُعرض."
+
+#: build/dashboard.js:1
+msgid "No field errors were recorded in this period."
+msgstr "لم تُسجَّل أخطاء في الحقول في هذه الفترة."
+
+#: build/dashboard.js:1
+msgid "Opened checkout only"
+msgstr "فتح صفحة الدفع فقط"
+
+#: build/dashboard.js:1
+msgid "Chose shipping"
+msgstr "اختار طريقة الشحن"
+
+#: build/dashboard.js:1
+msgid "Chose payment"
+msgstr "اختار طريقة الدفع"
+
+#: build/dashboard.js:1
+msgid "Pressed Place order"
+msgstr "ضغط إتمام الطلب"
+
+#: build/dashboard.js:1
+msgid "Fewer than 30"
+msgstr "أقل من 30"
+
+#: build/dashboard.js:1
+msgid "No attempts were abandoned in this period."
+msgstr "لم تُترك أي محاولة في هذه الفترة."
+
+#: build/dashboard.js:1
+msgid "Checkout health"
+msgstr "صحة صفحة الدفع"
+
+#: build/dashboard.js:1
+msgid "Attempts with a field error"
+msgstr "محاولات فيها خطأ في حقل"
+
+#: build/dashboard.js:1
+msgid "Place order was stopped at least once because of a field"
+msgstr "توقف إتمام الطلب مرة واحدة على الأقل بسبب حقل"
+
+#: build/dashboard.js:1
+msgid "Fields that fail most"
+msgstr "الحقول الأكثر فشلًا"
+
+#: build/dashboard.js:1
+msgid "Share of checkout attempts with an error on the field."
+msgstr "نسبة محاولات الدفع التي فيها خطأ في الحقل."
+
+#: build/dashboard.js:1
+msgid "Where abandoned attempts stop"
+msgstr "أين تتوقف المحاولات المتروكة"
+
+#: build/dashboard.js:1
+msgid "The furthest step each abandoned attempt reached."
+msgstr "أبعد خطوة وصلت إليها كل محاولة متروكة."
+
+#. translators: 1: attempts needed, 2: attempts in the period.
+#: build/dashboard.js:2
+#, js-format
+msgid "Checkout health is shown once a period has at least %1$d checkout attempts. This period has %2$d."
+msgstr "تظهر صحة صفحة الدفع عندما تضم الفترة %1$d محاولة دفع على الأقل. هذه الفترة فيها %2$d."
+
+#: build/dashboard.js:2
+msgid "These are signals from checkout behaviour, not proof of why a shopper left."
+msgstr "هذه مؤشرات من سلوك صفحة الدفع، وليست دليلًا على سبب مغادرة العميل."
+
+#. translators: %s: comma-separated checkout field labels.
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:90
+#, php-format
+msgid "This order needs details that can only be entered on the checkout page: %s. Please place the order from the checkout page."
+msgstr "هذا الطلب يحتاج إلى بيانات لا يمكن إدخالها إلا في صفحة إتمام الطلب: %s. يُرجى إتمام الطلب من صفحة إتمام الطلب."
+
+#. translators: %s: checkout field label.
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:142
+#, php-format
+msgid "%s is a required field."
+msgstr "%s حقل مطلوب."

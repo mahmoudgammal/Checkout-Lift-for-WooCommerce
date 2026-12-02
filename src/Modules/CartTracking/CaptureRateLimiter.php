@@ -30,6 +30,16 @@ final class CaptureRateLimiter {
 	private const SITE_LIMIT = 1800;
 
 	/**
+	 * Create the limiter.
+	 *
+	 * @param string $budget Name of the budget the counters belong to. The
+	 *                       capture route keeps `cap`; another public route
+	 *                       gets its own name, so neither uses up the other's.
+	 */
+	public function __construct( private string $budget = 'cap' ) {
+	}
+
+	/**
 	 * Atomically apply the session, address, and site limits.
 	 *
 	 * @param string $session_key Checkout session identifier.
@@ -44,14 +54,15 @@ final class CaptureRateLimiter {
 		}
 
 		try {
+			$prefix  = 'scfe_' . $this->budget . '_';
 			$limits  = array(
-				array( 'scfe_cap_site', self::SITE_LIMIT, HOUR_IN_SECONDS ),
-				array( 'scfe_cap_session_' . md5( $session_key ), 1, self::SESSION_INTERVAL ),
+				array( $prefix . 'site', self::SITE_LIMIT, HOUR_IN_SECONDS ),
+				array( $prefix . 'session_' . md5( $session_key ), 1, self::SESSION_INTERVAL ),
 			);
 			$address = $this->address();
 
 			if ( '' !== $address ) {
-				$limits[] = array( 'scfe_cap_address_' . md5( $address ), self::ADDRESS_LIMIT, HOUR_IN_SECONDS );
+				$limits[] = array( $prefix . 'address_' . md5( $address ), self::ADDRESS_LIMIT, HOUR_IN_SECONDS );
 			}
 
 			foreach ( $limits as $limit ) {
