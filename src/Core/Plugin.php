@@ -477,7 +477,11 @@ final class Plugin {
 				),
 				$checkout_fields,
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFieldsAdmin\FieldSettingsSanitizer(),
-				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldsAdmin\FieldsPayload()
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldsAdmin\FieldsPayload(
+					new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\BlockFieldWidths(
+						new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
+					)
+				)
 			),
 			$this->dashboard_assets(),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldsAdmin\AdvancedController(
@@ -566,7 +570,8 @@ final class Plugin {
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\BlocksLocaleAdapter(
 				$checkout_fields,
-				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
+				$shipping_settings
 			),
 			$this->blocks_custom_fields( $checkout_fields ),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\CheckoutFieldsAssets(
@@ -581,6 +586,10 @@ final class Plugin {
 				$checkout_fields,
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
 				$phone
+			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\BlockWidthMigration(
+				$checkout_fields,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
 			)
 		);
 	}

@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\BlockFieldWidths;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository;
 
 /**
@@ -28,6 +29,12 @@ use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository
  * applies to the billing and shipping forms alike. Where the two sections
  * disagree the wider setting wins: a field wider than intended still reads,
  * while one narrower than intended can cut off what the customer typed.
+ *
+ * A rule is written only where the setting differs from the block's own
+ * layout (BlockFieldWidths). Before the one-time correction in
+ * BlockWidthMigration has run, full width writes no rule, as before 1.2.1,
+ * so a store's checkout does not change between the update and the next
+ * admin page load.
  */
 final class BlocksFieldWidthStyles {
 
@@ -61,22 +68,25 @@ final class BlocksFieldWidthStyles {
 	}
 
 	/**
-	 * Return CSS for every address field narrower than full width.
+	 * Return CSS for every address field whose width differs from the block's own.
 	 *
-	 * Fields left at full width are skipped, that being what the block
+	 * Fields at the block's own width are skipped, that being what the block
 	 * checkout already does with anything it has no rule for.
 	 */
 	public function css(): string {
 		$rules = array();
 
 		foreach ( $this->widths() as $field => $width ) {
-			// Match WooCommerce's flex layout, outrank its three-class selector, and account for its 12px gap.
+			// A field sharing its row leaves room for WooCommerce's 12px gap; a full row has no gap.
+			$basis = self::DEFAULT_WIDTH === $width ? '100%' : sprintf( 'calc(%d%% - 12px)', $width );
+
+			// Match WooCommerce's flex layout and outrank its three-class selector.
 			$rules[] = sprintf(
 				'.wc-block-checkout__form .wc-block-components-address-form-wrapper'
 					. ' .wc-block-components-address-form .wc-block-components-address-form__%1$s'
-					. '{flex-basis:calc(%2$d%% - 12px);max-width:calc(%2$d%% - 12px)}',
+					. '{flex-basis:%2$s;max-width:%2$s}',
 				$field,
-				$width
+				$basis
 			);
 		}
 
@@ -103,17 +113,20 @@ final class BlocksFieldWidthStyles {
 					continue;
 				}
 
-				// Full width participates so a narrower duplicate section cannot win.
-				$widths[ $field ] = max( $widths[ $field ] ?? 0, $this->width( $settings['width'] ?? null ) );
+				// Every section participates so a narrower duplicate section cannot win.
+				$widths[ $field ] = max( $widths[ $field ] ?? 0, $this->width( $settings['width'] ?? null, $field ) );
 			}
 		}
 
-		// Full width needs no generated rule.
+		// The block's own width needs no generated rule.
+		$migrated = BlockWidthMigration::done();
+
 		return array_filter(
 			$widths,
-			static function ( int $width ): bool {
-				return self::DEFAULT_WIDTH !== $width;
-			}
+			static function ( int $width, string $field ) use ( $migrated ): bool {
+				return ( $migrated ? BlockFieldWidths::block_default( $field ) : self::DEFAULT_WIDTH ) !== $width;
+			},
+			ARRAY_FILTER_USE_BOTH
 		);
 	}
 
@@ -138,11 +151,15 @@ final class BlocksFieldWidthStyles {
 	/**
 	 * Normalize the configured percentage to the existing 1-100 range.
 	 *
-	 * @param mixed $stored_width Stored width.
+	 * A field with no stored width keeps the block's own width once the
+	 * one-time correction has run, and full width before, as it always had.
+	 *
+	 * @param mixed  $stored_width Stored width.
+	 * @param string $field        Address field.
 	 */
-	private function width( $stored_width ): int {
+	private function width( $stored_width, string $field ): int {
 		if ( ! is_numeric( $stored_width ) ) {
-			return self::DEFAULT_WIDTH;
+			return BlockWidthMigration::done() ? BlockFieldWidths::block_default( $field ) : self::DEFAULT_WIDTH;
 		}
 
 		return max( 1, min( 100, (int) $stored_width ) );

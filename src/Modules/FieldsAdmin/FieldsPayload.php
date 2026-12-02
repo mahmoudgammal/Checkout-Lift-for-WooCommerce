@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldsAdmin;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\BlockFieldWidths;
+
 /**
  * Converts checkout fields between how they are stored and how they are edited.
  *
@@ -25,6 +27,24 @@ final class FieldsPayload {
 	 * @var list<string>
 	 */
 	private const MANAGED = array( 'enabled', 'required', 'label', 'placeholder', 'width', 'custom' );
+
+	/**
+	 * Create the payload builder.
+	 *
+	 * @param BlockFieldWidths|null $widths The Checkout block's own widths; without it an unset width is full width.
+	 */
+	public function __construct( private ?BlockFieldWidths $widths = null ) {
+	}
+
+	/**
+	 * Width shown for a field with none stored: what the checkout shows.
+	 *
+	 * @param string $key    Field key.
+	 * @param bool   $custom Whether it is a custom field.
+	 */
+	private function unset_width( string $key, bool $custom ): int {
+		return null === $this->widths ? 100 : $this->widths->unset_width( $key, $custom );
+	}
 
 	/**
 	 * Condition groups the editor now owns.
@@ -100,7 +120,7 @@ final class FieldsPayload {
 			'key'         => $key,
 			'label'       => (string) ( $settings['label'] ?? '' ),
 			'placeholder' => (string) ( $settings['placeholder'] ?? '' ),
-			'width'       => (int) ( $settings['width'] ?? 100 ),
+			'width'       => (int) ( $settings['width'] ?? $this->unset_width( $key, ! empty( $settings['custom'] ) ) ),
 			// Missing `enabled` means untouched, not disabled, preserving WooCommerce defaults.
 			'enabled'     => ! isset( $settings['enabled'] ) || (bool) $settings['enabled'],
 			'required'    => ! empty( $settings['required'] ),

@@ -19,7 +19,7 @@ final class CheckoutFieldsModule implements Module {
 	/**
 	 * Create the checkout fields module.
 	 *
-	 * Six parameters, over the four-argument ceiling (clean-code-guard rule 3):
+	 * Seven parameters, over the four-argument ceiling (clean-code-guard rule 3):
 	 * each is an independent hook adapter, and grouping them into one object
 	 * would only rename this list.
 	 *
@@ -29,6 +29,7 @@ final class CheckoutFieldsModule implements Module {
 	 * @param BlocksCustomFields           $block_fields     Block checkout custom fields.
 	 * @param CheckoutFieldsAssets         $assets           Checkout field assets.
 	 * @param StoreApiRequiredFields       $store_api        Required fields on a classic store's Store API route.
+	 * @param BlockWidthMigration          $width_migration  One-time width correction on block stores.
 	 */
 	public function __construct(
 		private ClassicCheckoutAdapter $classic_checkout,
@@ -36,7 +37,8 @@ final class CheckoutFieldsModule implements Module {
 		private BlocksLocaleAdapter $block_checkout,
 		private BlocksCustomFields $block_fields,
 		private CheckoutFieldsAssets $assets,
-		private StoreApiRequiredFields $store_api
+		private StoreApiRequiredFields $store_api,
+		private BlockWidthMigration $width_migration
 	) {
 	}
 
@@ -64,6 +66,9 @@ final class CheckoutFieldsModule implements Module {
 		$this->block_checkout->register_hooks();
 		$this->assets->register_hooks();
 		$this->store_api->register_hooks();
+
+		// Writes settings once, so it runs on an admin page, not a customer request.
+		add_action( 'admin_init', array( $this->width_migration, 'run' ) );
 
 		// Additional fields must register here to enter the Store API schema.
 		add_action( 'woocommerce_init', array( $this->block_fields, 'register' ) );

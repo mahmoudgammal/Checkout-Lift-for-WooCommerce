@@ -19,10 +19,60 @@ import {
 import FieldModal from './FieldModal';
 import { moveField, upsertField, removeField, updateField } from './fieldOperations';
 import Tools from './Tools';
-import CheckoutNotice, { requiredNote, widthNote } from './CheckoutNotice';
+import CheckoutNotice, { requiredNote, usesBlockCheckout, widthNote } from './CheckoutNotice';
+import { asShown, counterpartKey, sharedWidths, withPairWidth } from './blockPairs';
 import { typeLabel } from './fieldTypes';
 
 const PATH = '/scfe/v1/fields';
+
+const ADDRESS_SECTIONS = [ 'billing', 'shipping' ];
+
+/**
+ * On a block store, show address widths the way the Checkout block lays them out.
+ *
+ * @param {Object} data Editor data.
+ * @return {Object} Data with the address sections as the block shows them.
+ */
+function laidOut( data ) {
+	if ( ! usesBlockCheckout() ) {
+		return data;
+	}
+
+	const fieldsOf = ( key ) => data.sections.find( ( section ) => section.key === key )?.fields ?? [];
+	const shared = sharedWidths( fieldsOf( 'billing' ), fieldsOf( 'shipping' ) );
+
+	return {
+		...data,
+		sections: data.sections.map( ( section ) =>
+			ADDRESS_SECTIONS.includes( section.key ) ? { ...section, fields: asShown( shared[ section.key ] ) } : section
+		),
+	};
+}
+
+/**
+ * Apply a width change on a block store to the field, its row partner, and
+ * the same fields in the other address section, which the block shares.
+ *
+ * @param {Array<Object>} sections Editor sections.
+ * @param {string}        key      Changed field.
+ * @param {number}        width    New width.
+ * @return {Array<Object>} Sections with the change applied.
+ */
+function withBlockWidth( sections, key, width ) {
+	const counterpart = counterpartKey( key );
+
+	return sections.map( ( section ) => {
+		if ( ! ADDRESS_SECTIONS.includes( section.key ) ) {
+			return section;
+		}
+
+		const own = section.fields.some( ( field ) => field.key === key ) ? key : counterpart;
+
+		return section.fields.some( ( field ) => field.key === own )
+			? { ...section, fields: withPairWidth( section.fields, own, width ) }
+			: section;
+	} );
+}
 
 /**
  * The checkout field editor.
@@ -46,7 +96,7 @@ function FieldList() {
 	useEffect( () => {
 		apiFetch( { path: PATH } )
 			.then( ( loaded ) => {
-				setData( loaded );
+				setData( laidOut( loaded ) );
 
 				// The settings panel opens on something rather than on a blank
 				// space, so the screen explains itself without a first click.
@@ -87,17 +137,25 @@ function FieldList() {
 
 	const update = ( sectionKey, fieldKey, changes ) => {
 		setDirty( true );
-		setData( { ...data, sections: updateField( data.sections, sectionKey, fieldKey, changes ) } );
+
+		// On the block a width change carries to the field it shares a row with,
+		// in both address sections, since the block draws one form for both.
+		if ( usesBlockCheckout() && 'width' in changes && ADDRESS_SECTIONS.includes( sectionKey ) ) {
+			setData( laidOut( { ...data, sections: withBlockWidth( data.sections, fieldKey, changes.width ) } ) );
+			return;
+		}
+
+		setData( laidOut( { ...data, sections: updateField( data.sections, sectionKey, fieldKey, changes ) } ) );
 	};
 
 	const move = ( sectionKey, from, to ) => {
 		setDirty( true );
-		setData( { ...data, sections: moveField( data.sections, sectionKey, from, to ) } );
+		setData( laidOut( { ...data, sections: moveField( data.sections, sectionKey, from, to ) } ) );
 	};
 
 	const applyField = ( field, target, original ) => {
 		setDirty( true );
-		setData( { ...data, sections: upsertField( data.sections, field, target, original ) } );
+		setData( laidOut( { ...data, sections: upsertField( data.sections, field, target, original ) } ) );
 		setEditing( null );
 	};
 
@@ -127,7 +185,7 @@ function FieldList() {
 
 		apiFetch( { path: PATH, method: 'POST', data } )
 			.then( ( saved ) => {
-				setData( saved );
+				setData( laidOut( saved ) );
 				setDirty( false );
 				setNotice( {
 					status: 'success',

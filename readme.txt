@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,7 +118,7 @@ Yes. The plugin declares compatibility with the WooCommerce Checkout block.
 
 **Differs from Classic Checkout:**
 
-* WooCommerce uses one set of address settings for billing and shipping there, so a built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both
+* WooCommerce uses one set of address settings for billing and shipping there, so a built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both. When the shipping address is switched off, only the billing settings count
 * placeholders and default values are not shown
 * Number, Email and URL fields use a plain text input, although their answers are still checked, and a Textarea field is shown as a single line
 * custom fields are shown at full width
@@ -179,6 +179,10 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 7. Lite Revenue Analytics, with date and currency filters, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
+
+= 1.2.1 =
+* Fix: On the Checkout block, a built-in address field set to 100% wide is now full width. Before, first name, last name, city, state, postcode and phone kept the block's half width whatever the setting said. So that no checkout changes on update, a block store's stored 100% for those six fields is set once to 50%, what the block already shows, on the first admin page after updating; choose 100% again where you want a full row. On a block store the editor now shows widths as the block lays them out: fields the block puts side by side change together (setting first name to 100% sets last name to 100% too), a change applies to the billing and shipping forms alike, and a field left alone in its row shows 100%
+* Fix: On the Checkout block, a built-in address field hidden, required or renamed in billing now follows that setting when the shipping address is switched off in the plugin. Before, the unused shipping settings still counted, so a field hidden only in billing stayed visible
 
 = 1.2.0 =
 * Security: On a store that uses the classic checkout, an order sent straight to WooCommerce's Store API checkout route is refused when a required custom field applies to it, after the field's display conditions, or when Order notes are required and the order has none. That route cannot carry these fields, so before this such an order was placed without them. Anything else that places orders through that route, such as a payment button that uses it, is refused in the same case. Stores using the Checkout block are unchanged
@@ -252,6 +256,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Checkout block fixes: fields hidden in billing now hide when the shipping address is off, and 100% width works. Your current block layout is kept: widths of fields shown side by side are set to 50% once.
 
 = 1.2.0 =
 Adds Checkout health to Revenue Analytics and a new checkout events table. On classic-checkout stores, orders sent to the Store API checkout route are now refused when a required custom field or required order notes are missing. Update Checkout Lift Pro to 1.2.0 at the same time.

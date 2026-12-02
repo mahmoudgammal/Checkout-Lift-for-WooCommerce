@@ -30,7 +30,9 @@ use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository
  * cautious answer rather than picking a winner: a field is hidden only when
  * every section that has it hides it, and required when any section requires
  * it. Neither choice can remove a field a merchant still wanted or drop
- * validation they still had.
+ * validation they still had. When the merchant has switched the shipping
+ * address off, its settings no longer describe anything the shopper fills
+ * in, so only the billing settings count.
  *
  * `OrderController::validate_address_fields()` iterates the `default` entry
  * and merges each country entry over it, so a setting written only into a
@@ -91,10 +93,12 @@ final class BlocksLocaleAdapter {
 	 *
 	 * @param CheckoutFieldsRepository $checkout_fields Stored field settings.
 	 * @param CheckoutBlocks           $blocks          Which checkout is configured.
+	 * @param ShippingAddressSettings  $shipping        Whether the shipping address is switched off.
 	 */
 	public function __construct(
 		private CheckoutFieldsRepository $checkout_fields,
-		private CheckoutBlocks $blocks
+		private CheckoutBlocks $blocks,
+		private ShippingAddressSettings $shipping
 	) {
 	}
 
@@ -195,8 +199,13 @@ final class BlocksLocaleAdapter {
 	 */
 	private function address_decisions(): array {
 		$decisions = array();
+		$stored    = $this->checkout_fields->fields();
 
-		foreach ( $this->decisions( $this->checkout_fields->fields() ) as $field_key => $decision ) {
+		if ( $this->shipping->is_disabled() ) {
+			unset( $stored['shipping'] );
+		}
+
+		foreach ( $this->decisions( $stored ) as $field_key => $decision ) {
 			if ( in_array( $field_key, self::ADDRESS_FIELDS, true ) ) {
 				$decisions[ $field_key ] = $decision;
 			}

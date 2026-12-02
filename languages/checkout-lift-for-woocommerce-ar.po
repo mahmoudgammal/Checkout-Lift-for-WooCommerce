@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.2.0\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: Design Tich\n"
 "Language-Team: Arabic\n"
@@ -1110,10 +1110,6 @@ msgid "%s must be a web address starting with http:// or https://."
 msgstr "يجب أن يكون %s عنوان ويب يبدأ بـ http:// أو https://."
 
 #: build/dashboard.js:1
-msgid "Billing and shipping share one set of address settings on that checkout. A built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both."
-msgstr "في صفحة إتمام الطلب هذه يتشارك عنوانا الفوترة والشحن إعدادات واحدة. أي حقل عنوان أساسي تجعله مطلوبًا أو تغيّر اسمه أو ترتيبه في قسم منهما يتغيّر في القسمين معًا، ولا يُخفى إلا إذا أخفيته في القسمين."
-
-#: build/dashboard.js:1
 msgid "Placeholders and default values are not shown on that checkout, and a Textarea field is shown as a single line."
 msgstr "لا تظهر النصوص التوضيحية والقيم الافتراضية في صفحة إتمام الطلب هذه، ويظهر حقل النص الطويل في سطر واحد."
 
@@ -1248,3 +1244,7 @@ msgstr "هذا الطلب يحتاج إلى بيانات لا يمكن إدخا�
 #, php-format
 msgid "%s is a required field."
 msgstr "%s حقل مطلوب."
+
+#: build/dashboard.js:1
+msgid "Billing and shipping share one set of address settings on that checkout. A built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both. When the shipping address is switched off, only the billing settings count."
+msgstr "في صفحة إتمام الطلب هذه يتشارك عنوانا الفوترة والشحن إعدادات واحدة. أي حقل عنوان أساسي تجعله مطلوبًا أو تغيّر اسمه أو ترتيبه في قسم منهما يتغيّر في القسمين معًا، ولا يُخفى إلا إذا أخفيته في القسمين. وإذا أوقفت عنوان الشحن، تُعتمد إعدادات الفوترة وحدها."

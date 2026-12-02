@@ -205,7 +205,7 @@ export default function CheckoutNotice() {
 			) }
 			<p>
 				{ __(
-					'Billing and shipping share one set of address settings on that checkout. A built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both.',
+					'Billing and shipping share one set of address settings on that checkout. A built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both. When the shipping address is switched off, only the billing settings count.',
 					'checkout-lift-for-woocommerce'
 				) }
 			</p>
