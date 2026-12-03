@@ -134,11 +134,21 @@ export function annotateFieldOperators( operators ) {
  * @return {string} A note, or an empty string when the width applies.
  */
 export function widthNote( field ) {
-	if ( ! usesBlockCheckout() || ! field.custom ) {
+	if ( ! usesBlockCheckout() ) {
 		return '';
 	}
 
-	return __( 'not on the Checkout block', 'checkout-lift-for-woocommerce' );
+	if ( field.custom ) {
+		return __( 'not on the Checkout block', 'checkout-lift-for-woocommerce' );
+	}
+
+	// The block arranges its rows itself; say how, instead of changing the number.
+	return /^(billing|shipping)_/.test( field.key || '' )
+		? __(
+				'On the Checkout block, fields that fit share a row, and a 50% field with nothing beside it fills its row.',
+				'checkout-lift-for-woocommerce'
+		  )
+		: '';
 }
 
 /**

@@ -12,7 +12,7 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\Phone;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module;
 
 /**
- * Registers the Phone module's classic-checkout adapters.
+ * Registers the Phone module's adapters for both checkouts.
  */
 final class PhoneModule implements Module {
 
@@ -21,10 +21,12 @@ final class PhoneModule implements Module {
 	 *
 	 * @param PhoneAssets              $assets Phone asset adapter.
 	 * @param ClassicCheckoutValidator $validator Classic checkout validation adapter.
+	 * @param BlocksCheckoutValidator  $block_validator Checkout block validation adapter.
 	 */
 	public function __construct(
 		private PhoneAssets $assets,
-		private ClassicCheckoutValidator $validator
+		private ClassicCheckoutValidator $validator,
+		private BlocksCheckoutValidator $block_validator
 	) {
 	}
 
@@ -48,5 +50,6 @@ final class PhoneModule implements Module {
 	public function boot(): void {
 		$this->assets->register_hooks();
 		$this->validator->register_hooks();
+		$this->block_validator->register_hooks();
 	}
 }

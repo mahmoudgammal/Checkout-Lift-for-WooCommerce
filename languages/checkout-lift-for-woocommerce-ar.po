@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.2.1\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: Design Tich\n"
 "Language-Team: Arabic\n"
@@ -394,20 +394,20 @@ msgstr "تم اكتشاف %s! سيتم تسجيل عناوين الحقول وا
 msgid "Enter a valid international phone number including the country code."
 msgstr "أدخل رقم هاتف دوليًا صحيحًا يتضمن رمز الدولة."
 
-#: src/Modules/Phone/PhoneAssets.php:101
-#: src/Modules/Phone/PhoneAssets.php:105
+#: src/Modules/Phone/PhoneAssets.php:149
+#: src/Modules/Phone/PhoneAssets.php:153
 msgid "Invalid phone number"
 msgstr "رقم الهاتف غير صحيح"
 
-#: src/Modules/Phone/PhoneAssets.php:102
+#: src/Modules/Phone/PhoneAssets.php:150
 msgid "Invalid country code"
 msgstr "رمز الدولة غير صحيح"
 
-#: src/Modules/Phone/PhoneAssets.php:103
+#: src/Modules/Phone/PhoneAssets.php:151
 msgid "Phone number is too short"
 msgstr "رقم الهاتف قصير جدًا"
 
-#: src/Modules/Phone/PhoneAssets.php:104
+#: src/Modules/Phone/PhoneAssets.php:152
 msgid "Phone number is too long"
 msgstr "رقم الهاتف طويل جدًا"
 
@@ -1248,3 +1248,11 @@ msgstr "%s حقل مطلوب."
 #: build/dashboard.js:1
 msgid "Billing and shipping share one set of address settings on that checkout. A built-in address field that is required, renamed or moved in one section is required, renamed or moved in both, and it is hidden only when it is hidden in both. When the shipping address is switched off, only the billing settings count."
 msgstr "في صفحة إتمام الطلب هذه يتشارك عنوانا الفوترة والشحن إعدادات واحدة. أي حقل عنوان أساسي تجعله مطلوبًا أو تغيّر اسمه أو ترتيبه في قسم منهما يتغيّر في القسمين معًا، ولا يُخفى إلا إذا أخفيته في القسمين. وإذا أوقفت عنوان الشحن، تُعتمد إعدادات الفوترة وحدها."
+
+#: src/Modules/Phone/BlocksCheckoutValidator.php:75
+msgid "Enter a valid phone number."
+msgstr "أدخل رقم هاتف صحيحًا."
+
+#: build/dashboard.js:1
+msgid "On the Checkout block, fields that fit share a row, and a 50% field with nothing beside it fills its row."
+msgstr "في صفحة إتمام الطلب (البلوك): الحقول التي يتّسع لها الصف تتجاور، والحقل بعرض 50% الذي لا يجاوره حقل يملأ صفّه كاملًا."

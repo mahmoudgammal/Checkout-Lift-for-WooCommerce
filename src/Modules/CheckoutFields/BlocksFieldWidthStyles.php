@@ -63,8 +63,12 @@ final class BlocksFieldWidthStyles {
 	 * Create the width style builder.
 	 *
 	 * @param CheckoutFieldsRepository $checkout_fields Checkout field settings.
+	 * @param ShippingAddressSettings  $shipping        Whether the shipping address is switched off.
 	 */
-	public function __construct( private CheckoutFieldsRepository $checkout_fields ) {
+	public function __construct(
+		private CheckoutFieldsRepository $checkout_fields,
+		private ShippingAddressSettings $shipping
+	) {
 	}
 
 	/**
@@ -102,7 +106,8 @@ final class BlocksFieldWidthStyles {
 		$widths = array();
 
 		foreach ( $this->checkout_fields->fields() as $section => $section_fields ) {
-			if ( ! is_array( $section_fields ) ) {
+			// With the shipping address off its widths describe nothing the shopper sees.
+			if ( ! is_array( $section_fields ) || ( 'shipping' === $section && $this->shipping->is_disabled() ) ) {
 				continue;
 			}
 

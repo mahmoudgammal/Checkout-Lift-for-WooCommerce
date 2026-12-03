@@ -577,7 +577,7 @@ final class Plugin {
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\CheckoutFieldsAssets(
 				$checkout_fields,
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\FieldWidthStyles( $checkout_fields ),
-				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\BlocksFieldWidthStyles( $checkout_fields ),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\BlocksFieldWidthStyles( $checkout_fields, $shipping_settings ),
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
 				$this->plugin_url(),
 				$this->version()
@@ -642,12 +642,18 @@ final class Plugin {
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\Phone\PhoneAssets(
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\Phone\CountryResolver(),
 				$settings,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks(),
 				$this->plugin_url(),
 				$this->version()
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\Phone\ClassicCheckoutValidator(
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\Phone\InternationalPhoneValidator(),
 				$settings
+			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\Phone\BlocksCheckoutValidator(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\Phone\InternationalPhoneValidator(),
+				$settings,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
 			)
 		);
 	}

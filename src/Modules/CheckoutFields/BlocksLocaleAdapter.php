@@ -115,6 +115,52 @@ final class BlocksLocaleAdapter {
 		// Run after WooCommerce and merchant filters so this adjusts their final locale data.
 		add_filter( 'woocommerce_get_country_locale', array( $this, 'filter_locale' ), 1000 );
 		add_filter( 'woocommerce_get_country_locale_default', array( $this, 'filter_default_locale' ), 1000 );
+		add_filter( 'pre_option_woocommerce_ship_to_destination', array( $this, 'filter_ship_to_destination' ) );
+	}
+
+	/**
+	 * Have the block draw one address form when the shipping address is off.
+	 *
+	 * The Checkout block chooses between two address forms and a single
+	 * "Billing and shipping address" form by reading this WooCommerce option
+	 * (`forcedBillingAddress` in WooCommerce's `BlockTypes/Checkout.php`), and
+	 * the Store API ships to the billing address on the same answer. The
+	 * classic checkout gets the plugin's setting through
+	 * `woocommerce_cart_needs_shipping_address` instead.
+	 *
+	 * The stored option is not changed. Admin screens and WooCommerce's own
+	 * REST API read its real value, so WooCommerce's shipping settings show
+	 * and save what the merchant chose there.
+	 *
+	 * @param mixed $pre Value that short-circuits the option read; false reads the stored option.
+	 * @return mixed
+	 */
+	public function filter_ship_to_destination( $pre ) {
+		if ( ! $this->serves_shopper() || ! $this->shipping->is_disabled() || ! $this->blocks->in_use() ) {
+			return $pre;
+		}
+
+		return 'billing_only';
+	}
+
+	/**
+	 * Whether this request draws or submits a shopper's checkout.
+	 *
+	 * A page view, an admin-ajax call and the Store API do. An admin screen
+	 * and any other REST request, such as WooCommerce's settings API, do not.
+	 */
+	private function serves_shopper(): bool {
+		if ( is_admin() && ! wp_doing_ajax() ) {
+			return false;
+		}
+
+		$woocommerce = function_exists( 'WC' ) ? WC() : null;
+
+		if ( ! is_object( $woocommerce ) || ! method_exists( $woocommerce, 'is_rest_api_request' ) || ! $woocommerce->is_rest_api_request() ) {
+			return true;
+		}
+
+		return method_exists( $woocommerce, 'is_store_api_request' ) && $woocommerce->is_store_api_request();
 	}
 
 	/**

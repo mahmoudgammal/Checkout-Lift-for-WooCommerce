@@ -20,7 +20,7 @@ import FieldModal from './FieldModal';
 import { moveField, upsertField, removeField, updateField } from './fieldOperations';
 import Tools from './Tools';
 import CheckoutNotice, { requiredNote, usesBlockCheckout, widthNote } from './CheckoutNotice';
-import { asShown, counterpartKey, sharedWidths, withPairWidth } from './blockPairs';
+import { asBlockShows, withBlockWidth } from './blockWidths';
 import { typeLabel } from './fieldTypes';
 
 const PATH = '/scfe/v1/fields';
@@ -28,50 +28,13 @@ const PATH = '/scfe/v1/fields';
 const ADDRESS_SECTIONS = [ 'billing', 'shipping' ];
 
 /**
- * On a block store, show address widths the way the Checkout block lays them out.
+ * On a block store, show address widths as the Checkout block shares them.
  *
  * @param {Object} data Editor data.
- * @return {Object} Data with the address sections as the block shows them.
+ * @return {Object} Data for display.
  */
 function laidOut( data ) {
-	if ( ! usesBlockCheckout() ) {
-		return data;
-	}
-
-	const fieldsOf = ( key ) => data.sections.find( ( section ) => section.key === key )?.fields ?? [];
-	const shared = sharedWidths( fieldsOf( 'billing' ), fieldsOf( 'shipping' ) );
-
-	return {
-		...data,
-		sections: data.sections.map( ( section ) =>
-			ADDRESS_SECTIONS.includes( section.key ) ? { ...section, fields: asShown( shared[ section.key ] ) } : section
-		),
-	};
-}
-
-/**
- * Apply a width change on a block store to the field, its row partner, and
- * the same fields in the other address section, which the block shares.
- *
- * @param {Array<Object>} sections Editor sections.
- * @param {string}        key      Changed field.
- * @param {number}        width    New width.
- * @return {Array<Object>} Sections with the change applied.
- */
-function withBlockWidth( sections, key, width ) {
-	const counterpart = counterpartKey( key );
-
-	return sections.map( ( section ) => {
-		if ( ! ADDRESS_SECTIONS.includes( section.key ) ) {
-			return section;
-		}
-
-		const own = section.fields.some( ( field ) => field.key === key ) ? key : counterpart;
-
-		return section.fields.some( ( field ) => field.key === own )
-			? { ...section, fields: withPairWidth( section.fields, own, width ) }
-			: section;
-	} );
+	return usesBlockCheckout() ? asBlockShows( data ) : data;
 }
 
 /**
@@ -138,24 +101,24 @@ function FieldList() {
 	const update = ( sectionKey, fieldKey, changes ) => {
 		setDirty( true );
 
-		// On the block a width change carries to the field it shares a row with,
-		// in both address sections, since the block draws one form for both.
+		// The block draws one address form for billing and shipping, so there a
+		// width belongs to the field in both sections. Nothing else is changed.
 		if ( usesBlockCheckout() && 'width' in changes && ADDRESS_SECTIONS.includes( sectionKey ) ) {
-			setData( laidOut( { ...data, sections: withBlockWidth( data.sections, fieldKey, changes.width ) } ) );
+			setData( { ...data, sections: withBlockWidth( data, fieldKey, changes.width ) } );
 			return;
 		}
 
-		setData( laidOut( { ...data, sections: updateField( data.sections, sectionKey, fieldKey, changes ) } ) );
+		setData( { ...data, sections: updateField( data.sections, sectionKey, fieldKey, changes ) } );
 	};
 
 	const move = ( sectionKey, from, to ) => {
 		setDirty( true );
-		setData( laidOut( { ...data, sections: moveField( data.sections, sectionKey, from, to ) } ) );
+		setData( { ...data, sections: moveField( data.sections, sectionKey, from, to ) } );
 	};
 
 	const applyField = ( field, target, original ) => {
 		setDirty( true );
-		setData( laidOut( { ...data, sections: upsertField( data.sections, field, target, original ) } ) );
+		setData( { ...data, sections: upsertField( data.sections, field, target, original ) } );
 		setEditing( null );
 	};
 

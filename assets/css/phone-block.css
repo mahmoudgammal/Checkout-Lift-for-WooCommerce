@@ -1,0 +1,66 @@
+/**
+ * Phone field on the Checkout block.
+ *
+ * The block's own input stays in place for React and is hidden; the visible
+ * input sits beside it in the same field wrapper, so it takes the block's
+ * text input styling. Selectors hang off the hidden input's class with a
+ * sibling combinator, because React rewrites the wrapper's class attribute.
+ * That class is doubled where a rule must outrank one of WooCommerce's own
+ * without relying on which stylesheet loads last.
+ *
+ * @package SimpleCheckoutFieldsEditor
+ */
+
+.wc-block-components-text-input .scfe-phone-source {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.wc-block-components-text-input .scfe-phone,
+.wc-block-components-text-input .scfe-phone .iti {
+	display: block;
+	width: 100%;
+}
+
+/*
+ * The flag and dial code are always in the field, so the label always takes
+ * the small place the block gives it above a filled input, instead of lying
+ * over them as a placeholder. The values are WooCommerce's own for
+ * `.is-active`.
+ */
+.wc-block-components-text-input .scfe-phone-source.scfe-phone-source ~ label {
+	top: 6px;
+	transform: scale(0.82);
+	z-index: 1;
+	pointer-events: none;
+}
+
+.wc-block-components-text-input .scfe-phone-source.scfe-phone-source ~ .scfe-phone input[type="tel"] {
+	padding-top: 24px;
+	padding-bottom: 8px;
+}
+
+/*
+ * Bring the flag and dial code down to the line the number is typed on, and
+ * give the dial code the size WooCommerce sets on the block's inputs (16px)
+ * rather than the theme's button size.
+ */
+.wc-block-components-text-input .scfe-phone .iti__selected-country {
+	box-sizing: border-box;
+	padding-top: 16px;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: inherit;
+	color: inherit;
+}
+
+/* The country list reads at the field's size, not the theme's larger one. */
+.wc-block-components-text-input .scfe-phone .iti__dropdown-content {
+	font-size: 16px;
+}

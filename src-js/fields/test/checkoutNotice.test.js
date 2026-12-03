@@ -148,6 +148,14 @@ describe( 'widthNote', () => {
 		expect( widthNote( { custom: false } ) ).toBe( '' );
 	} );
 
+	it( 'tells how the block arranges rows for a built-in address field', () => {
+		window.scfe_admin = { blockCheckout: '1' };
+
+		expect( widthNote( { key: 'billing_phone', custom: false } ) ).toContain( 'fills its row' );
+		expect( widthNote( { key: 'shipping_state' } ) ).toContain( 'share a row' );
+		expect( widthNote( { key: 'order_comments' } ) ).toBe( '' );
+	} );
+
 	it( 'marks a custom field, which the block checkout stacks rather than rows', () => {
 		window.scfe_admin = { blockCheckout: '1' };
 

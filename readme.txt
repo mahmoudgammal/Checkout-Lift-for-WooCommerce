@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,7 +114,7 @@ To turn on Checkout Recovery, go to **Checkout Lift → Settings → Recovery** 
 
 Yes. The plugin declares compatibility with the WooCommerce Checkout block.
 
-**Works on the block checkout:** checkout activity capture; hiding, requiring, renaming, reordering and resizing built-in address fields; custom Text, Select, Number, Email, URL and Textarea fields, with Number, Email and URL answers checked; country conditions and conditions on other fields, with every comparison except "greater than" and "less than"; and the answers on the order screens and in order emails.
+**Works on the block checkout:** checkout activity capture; hiding, requiring, renaming, reordering and resizing built-in address fields; custom Text, Select, Number, Email, URL and Textarea fields, with Number, Email and URL answers checked; country conditions and conditions on other fields, with every comparison except "greater than" and "less than"; the phone field with country flags and per-country validation; one "Billing and shipping address" form when the shipping address is switched off; and the answers on the order screens and in order emails.
 
 **Differs from Classic Checkout:**
 
@@ -122,6 +122,8 @@ Yes. The plugin declares compatibility with the WooCommerce Checkout block.
 * placeholders and default values are not shown
 * Number, Email and URL fields use a plain text input, although their answers are still checked, and a Textarea field is shown as a single line
 * custom fields are shown at full width
+* the block arranges the address form itself: fields that fit share a row, and a 50% field with nothing beside it fills its row. The editor says so next to the width and never changes a width you typed
+* an order that does not pass through the phone field, such as one that a payment button submits itself, may carry a phone number without a country code; the server refuses only a malformed number there, while Classic Checkout requires the country code
 * "greater than" and "less than" conditions do not apply
 
 Each of these is **marked in the editor** when your store uses the Checkout block, so you see it while you are configuring rather than afterwards. The classic checkout is unaffected. The Pro add-on's Date, Time, File upload, Fee and Repeater field types and its product-category conditions remain classic-checkout only.
@@ -179,6 +181,13 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 7. Lite Revenue Analytics, with date and currency filters, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
+
+= 1.2.2 =
+* New: The phone field works on the Checkout block: country flag and dial code, validation for the chosen country shown in the block's own error style, and the number saved with its country code. Before, flags and validation worked on Classic Checkout only
+* Fix: In the field editor on a store that uses the Checkout block, a width you type now stays as typed. 1.2.1 changed widths by itself there: it showed fields as 100% that the checkout showed at 50%, turned a neighbouring field to 100%, and put a typed 50 back to 100, and saving then changed the checkout. If you saved field widths with 1.2.1 on a block store, check them once
+* Fix: With the shipping address switched off, the Checkout block now shows one "Billing and shipping address" form instead of a "Shipping address" form with a "Use same address for billing" box
+* Fix: With the shipping address switched off, widths set in the shipping section no longer affect the Checkout block
+* Tweak: The phone script no longer loads jQuery on the Checkout block
 
 = 1.2.1 =
 * Fix: On the Checkout block, a built-in address field set to 100% wide is now full width. Before, first name, last name, city, state, postcode and phone kept the block's half width whatever the setting said. So that no checkout changes on update, a block store's stored 100% for those six fields is set once to 50%, what the block already shows, on the first admin page after updating; choose 100% again where you want a full row. On a block store the editor now shows widths as the block lays them out: fields the block puts side by side change together (setting first name to 100% sets last name to 100% too), a change applies to the billing and shipping forms alike, and a field left alone in its row shows 100%
@@ -256,6 +265,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Fixes the field editor on Checkout block stores, where 1.2.1 changed field widths by itself: a width you type now stays. Adds the phone field with flags and validation to the Checkout block. If you saved widths with 1.2.1, check them once.
 
 = 1.2.1 =
 Checkout block fixes: fields hidden in billing now hide when the shipping address is off, and 100% width works. Your current block layout is kept: widths of fields shown side by side are set to 50% once.
