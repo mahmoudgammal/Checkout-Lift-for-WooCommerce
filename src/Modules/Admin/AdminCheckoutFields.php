@@ -34,7 +34,7 @@ final class AdminCheckoutFields {
 	 * @return array<string, array<string, array<string, mixed>>>
 	 */
 	public function fields(): array {
-		return $this->merge_saved_fields( $this->defaults->fields(), $this->settings->fields() );
+		return $this->merge_saved_fields( $this->defaults->fields(), $this->settings->display_fields() );
 	}
 
 	/**

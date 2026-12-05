@@ -15,7 +15,8 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Core\Database;
  * The stored version is compared before doing any work, because dbDelta reads
  * the full table description and must never run on an ordinary request. The
  * check runs on load rather than only on activation, so a plugin updated over
- * FTP or by WP-CLI still migrates.
+ * FTP, by WP-CLI or by a background update still migrates, on the first
+ * request of any kind.
  */
 final class Migrator {
 
@@ -24,7 +25,7 @@ final class Migrator {
 	 *
 	 * Raise this when a statement in Schema changes.
 	 */
-	public const VERSION = 4;
+	public const VERSION = 6;
 
 	/**
 	 * Option holding the installed schema version.
@@ -50,26 +51,65 @@ final class Migrator {
 	/**
 	 * Install or upgrade the schema, then record the version.
 	 *
+	 * Requests that arrive together after an update would each alter the
+	 * tables; only the one holding the lock does, and the others leave it to
+	 * that request rather than wait behind an ALTER TABLE.
+	 *
 	 * @return bool Whether any work was performed.
 	 */
 	public function migrate(): bool {
-		if ( ! $this->needs_migration() ) {
+		if ( ! $this->needs_migration() || ! $this->lock() ) {
 			return false;
 		}
 
-		if ( 1 === $this->installed_version() ) {
-			$this->deduplicate_messages();
+		try {
+			if ( 1 === $this->installed_version() ) {
+				$this->deduplicate_messages();
+			}
+
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
+			foreach ( $this->schema->statements() as $statement ) {
+				dbDelta( $statement );
+			}
+
+			update_option( self::VERSION_OPTION, self::VERSION, false );
+		} finally {
+			$this->unlock();
 		}
-
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-
-		foreach ( $this->schema->statements() as $statement ) {
-			dbDelta( $statement );
-		}
-
-		update_option( self::VERSION_OPTION, self::VERSION, false );
 
 		return true;
+	}
+
+	/**
+	 * Take the migration lock if no other request holds it, without waiting.
+	 */
+	private function lock(): bool {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- A connection-scoped advisory lock lets one request migrate; the name is bound.
+		$locked = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $this->lock_name(), 0 ) );
+
+		return 1 === (int) $locked;
+	}
+
+	/**
+	 * Release the migration lock.
+	 */
+	private function unlock(): void {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Releases only the connection-scoped advisory lock acquired above.
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $this->lock_name() ) );
+	}
+
+	/**
+	 * A lock name of this site's tables, so sites sharing a database server do not block each other.
+	 */
+	private function lock_name(): string {
+		global $wpdb;
+
+		return 'scfe_migrate_' . md5( (string) $wpdb->prefix );
 	}
 
 	/**

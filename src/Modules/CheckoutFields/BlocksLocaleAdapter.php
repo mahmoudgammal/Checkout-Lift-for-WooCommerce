@@ -245,7 +245,7 @@ final class BlocksLocaleAdapter {
 	 */
 	private function address_decisions(): array {
 		$decisions = array();
-		$stored    = $this->checkout_fields->fields();
+		$stored    = $this->checkout_fields->display_fields();
 
 		if ( $this->shipping->is_disabled() ) {
 			unset( $stored['shipping'] );

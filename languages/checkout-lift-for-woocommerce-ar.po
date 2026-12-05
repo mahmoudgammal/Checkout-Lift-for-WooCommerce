@@ -77,29 +77,28 @@ msgstr "آخر نشاط"
 
 #: src/Core/Privacy/PersonalDataExporter.php:93
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Status"
 msgstr "الحالة"
 
 #: src/Core/Privacy/PersonalDataExporter.php:94
-#: src/Modules/Admin/DefaultCheckoutFields.php:43
-#: src/Modules/Admin/DefaultCheckoutFields.php:97
+#: src/Core/Settings/DefaultFieldLabels.php:86
 msgid "First name"
 msgstr "الاسم الأول"
 
 #: src/Core/Privacy/PersonalDataExporter.php:95
-#: src/Modules/Admin/DefaultCheckoutFields.php:47
-#: src/Modules/Admin/DefaultCheckoutFields.php:101
+#: src/Core/Settings/DefaultFieldLabels.php:87
 msgid "Last name"
 msgstr "الاسم الأخير"
 
 #: src/Core/Privacy/PersonalDataExporter.php:96
-#: src/Modules/Admin/DefaultCheckoutFields.php:83
+#: src/Core/Settings/DefaultFieldLabels.php:99
 #: src/Modules/RevenueAnalytics/FrictionLabels.php:118
 msgid "Email address"
 msgstr "البريد الإلكتروني"
 
 #: src/Core/Privacy/PersonalDataExporter.php:97
-#: src/Modules/Admin/DefaultCheckoutFields.php:79
+#: src/Core/Settings/DefaultFieldLabels.php:98
 #: src/Modules/CheckoutFields/StoreApiRequiredFields.php:117
 msgid "Phone"
 msgstr "الهاتف"
@@ -202,48 +201,41 @@ msgstr "حقل الهاتف الدولي"
 msgid "WPML and Polylang support"
 msgstr "دعم WPML وPolylang"
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:28
+#: src/Core/Settings/DefaultFieldLabels.php:100
 #: src/Modules/CheckoutFields/StoreApiRequiredFields.php:110
 msgid "Order notes"
 msgstr "ملاحظات الطلب"
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:51
-#: src/Modules/Admin/DefaultCheckoutFields.php:105
+#: src/Core/Settings/DefaultFieldLabels.php:88
 msgid "Company name"
 msgstr "اسم الشركة"
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:55
-#: src/Modules/Admin/DefaultCheckoutFields.php:109
+#: src/Core/Settings/DefaultFieldLabels.php:89
 msgid "Country / Region"
 msgstr "الدولة / المنطقة"
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:59
-#: src/Modules/Admin/DefaultCheckoutFields.php:113
+#: src/Core/Settings/DefaultFieldLabels.php:90
 msgid "Street address"
 msgstr "عنوان الشارع / الحي"
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:63
-#: src/Modules/Admin/DefaultCheckoutFields.php:117
+#: src/Core/Settings/DefaultFieldLabels.php:91
 msgid "Apartment, suite, unit, etc."
 msgstr "رقم الشقة، الجناح، الوحدة، إلخ."
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:67
-#: src/Modules/Admin/DefaultCheckoutFields.php:121
+#: src/Core/Settings/DefaultFieldLabels.php:92
 msgid "Town / City"
 msgstr "المدينة"
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:71
-#: src/Modules/Admin/DefaultCheckoutFields.php:125
+#: src/Core/Settings/DefaultFieldLabels.php:93
 msgid "State / County"
 msgstr "المنطقة"
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:75
-#: src/Modules/Admin/DefaultCheckoutFields.php:129
+#: src/Core/Settings/DefaultFieldLabels.php:94
 msgid "Postcode / ZIP"
 msgstr "الرمز البريدي / ZIP"
 
 #: src/Modules/CartTracking/CaptureController.php:87
-#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:80
+#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:82
 msgid "Session expired."
 msgstr "انتهت صلاحية الجلسة."
 
@@ -253,7 +245,7 @@ msgid "Permission denied."
 msgstr "ليست لديك الصلاحية."
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:58
-#: src/Modules/FieldsAdmin/FieldsController.php:223
+#: src/Modules/FieldsAdmin/FieldsController.php:225
 msgid "Checkout field settings could not be saved."
 msgstr "تعذر حفظ إعدادات حقول إتمام الطلب."
 
@@ -275,12 +267,12 @@ msgid "A checkout section is not one of billing, shipping, or order."
 msgstr "أحد أقسام إتمام الطلب ليس الفاتورة أو الشحن أو الطلب."
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:111
-#: src/Modules/FieldsAdmin/FieldsController.php:273
+#: src/Modules/FieldsAdmin/FieldsController.php:275
 msgid "A field key may only contain lowercase letters, numbers, and underscores."
 msgstr "مفتاح الحقل يمكن أن يحتوي فقط على حروف إنجليزية صغيرة وأرقام وشرطات سفلية."
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:112
-#: src/Modules/FieldsAdmin/FieldsController.php:274
+#: src/Modules/FieldsAdmin/FieldsController.php:276
 msgid "A field carries a setting this version does not recognise."
 msgstr "أحد الحقول يحتوي على إعداد لا يتعرف عليه هذا الإصدار."
 
@@ -319,47 +311,47 @@ msgstr "معلومات إضافية"
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:166
+#: src/Modules/FieldsAdmin/AdvancedController.php:167
 msgid "That file does not look like an export from this plugin."
 msgstr "لا يبدو أن هذا الملف تم تصديره من هذه الإضافة."
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:176
+#: src/Modules/FieldsAdmin/AdvancedController.php:178
 msgid "The file contains checkout fields this version cannot read."
 msgstr "يحتوي الملف على حقول إتمام طلب لا يستطيع هذا الإصدار قراءتها."
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:252
+#: src/Modules/FieldsAdmin/AdvancedController.php:254
 msgid "The settings could not be saved completely. Review the current values and try again."
 msgstr "تعذر حفظ الإعدادات بالكامل. راجع القيم الحالية وحاول مرة أخرى."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:194
+#: src/Modules/FieldsAdmin/FieldsController.php:195
 msgid "No fields were submitted."
 msgstr "لم يتم إرسال أي حقول."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:205
+#: src/Modules/FieldsAdmin/FieldsController.php:206
 msgid "These fields changed somewhere else since this screen loaded. Reload to see the current values, then make your changes again."
 msgstr "تم تغيير هذه الحقول من مكان آخر بعد تحميل هذه الشاشة. أعد التحميل لترى القيم الحالية، ثم أجرِ تعديلاتك مرة أخرى."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:236
+#: src/Modules/FieldsAdmin/FieldsController.php:238
 msgid "The shipping setting could not be saved."
 msgstr "تعذر حفظ إعداد الشحن."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:254
+#: src/Modules/FieldsAdmin/FieldsController.php:256
 msgid "Billing Fields"
 msgstr "حقول الفاتورة"
 
-#: src/Modules/FieldsAdmin/FieldsController.php:255
+#: src/Modules/FieldsAdmin/FieldsController.php:257
 msgid "Shipping Fields"
 msgstr "حقول الشحن"
 
-#: src/Modules/FieldsAdmin/FieldsController.php:256
+#: src/Modules/FieldsAdmin/FieldsController.php:258
 msgid "Additional Fields"
 msgstr "حقول إضافية"
 
-#: src/Modules/FieldsAdmin/FieldsController.php:272
+#: src/Modules/FieldsAdmin/FieldsController.php:274
 msgid "A section is not one of billing, shipping, or order."
 msgstr "أحد الأقسام ليس الفاتورة أو الشحن أو الطلب."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:275
+#: src/Modules/FieldsAdmin/FieldsController.php:277
 msgid "The submitted fields have an invalid structure."
 msgstr "الحقول المرسلة ذات بنية غير صحيحة."
 
@@ -370,6 +362,7 @@ msgid "Checkout Fields"
 msgstr "حقول إتمام الطلب"
 
 #: src/Modules/FieldsAdmin/FieldsPage.php:52
+#: src/Modules/OrderBump/BumpPage.php:42
 #: src/Modules/RecoveryDashboard/DashboardPage.php:54
 #: src/Modules/RevenueAnalytics/RevenuePage.php:42
 #: src/Modules/Settings/SettingsPage.php:54
@@ -718,6 +711,7 @@ msgid "Update field"
 msgstr "تحديث الحقل"
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -790,10 +784,12 @@ msgid "conditional"
 msgstr "مشروط"
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Move up"
 msgstr "تحريك لأعلى"
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Move down"
 msgstr "تحريك لأسفل"
 
@@ -1256,3 +1252,379 @@ msgstr "أدخل رقم هاتف صحيحًا."
 #: build/dashboard.js:1
 msgid "On the Checkout block, fields that fit share a row, and a 50% field with nothing beside it fills its row."
 msgstr "في صفحة إتمام الطلب (البلوك): الحقول التي يتّسع لها الصف تتجاور، والحقل بعرض 50% الذي لا يجاوره حقل يملأ صفّه كاملًا."
+
+#: src/Core/Settings/ModuleSettings.php:59
+#: build/dashboard.js:2
+msgid "Order bump"
+msgstr "العرض الإضافي"
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:121
+msgid "Whether the order bump is in the cart."
+msgstr "هل العرض الإضافي موجود في السلة."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:122
+msgid "Title of the order bump."
+msgstr "عنوان العرض الإضافي."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:123
+msgid "Description of the order bump."
+msgstr "وصف العرض الإضافي."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:124
+msgid "Price of the offered product, as HTML."
+msgstr "سعر المنتج المعروض بصيغة HTML."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:125
+msgid "Image of the order bump, as HTML."
+msgstr "صورة العرض الإضافي بصيغة HTML."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:127
+msgid "Variations of the offered product the shopper may choose from."
+msgstr "أنواع المنتج المعروض التي يمكن للمتسوق الاختيار منها."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:138
+msgid "Attributes this variation leaves open, with the values the shopper may choose."
+msgstr "الخصائص التي يتركها هذا النوع مفتوحة، مع القيم التي يمكن للمتسوق اختيارها."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:165
+msgid "Variation shown selected in the order bump."
+msgstr "النوع الظاهر كمختار في العرض الإضافي."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:169
+msgid "Values shown selected for the attributes the selected variation leaves open, by attribute."
+msgstr "القيم الظاهرة كمختارة للخصائص التي يتركها النوع المختار مفتوحة، لكل خاصية."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:214
+msgid "The offer could not be updated. Please try again."
+msgstr "تعذر تحديث العرض. يرجى المحاولة مرة أخرى."
+
+#: src/Modules/OrderBump/BumpController.php:144
+msgid "The order bump could not be saved. Try again."
+msgstr "تعذر حفظ العرض الإضافي. حاول مرة أخرى."
+
+#: src/Modules/OrderBump/BumpPage.php:27
+#: src/Modules/OrderBump/BumpPage.php:28
+msgid "Order Bump"
+msgstr "العرض الإضافي"
+
+#: build/dashboard.js:2
+msgid "Checkouts shown the offer"
+msgstr "عمليات إتمام الطلب التي ظهر فيها العرض"
+
+#: build/dashboard.js:2
+msgid "Checkout attempts that opened with the offer on the page"
+msgstr "محاولات إتمام الطلب التي فُتحت والعرض ظاهر في الصفحة"
+
+#: build/dashboard.js:2
+msgid "Checkouts that accepted it"
+msgstr "عمليات إتمام الطلب التي قبلته"
+
+#: build/dashboard.js:2
+msgid "Checkout attempts where the shopper added the offer"
+msgstr "محاولات إتمام الطلب التي أضاف فيها المتسوق العرض"
+
+#: build/dashboard.js:2
+msgid "Orders with the offer"
+msgstr "الطلبات التي فيها العرض"
+
+#: build/dashboard.js:2
+msgid "Orders placed in this period with the offer in them"
+msgstr "الطلبات المكتملة في هذه الفترة والعرض ضمنها"
+
+#: build/dashboard.js:2
+msgid "Order bump revenue"
+msgstr "إيرادات العرض الإضافي"
+
+#: build/dashboard.js:2
+msgid "The offer’s line with its tax, after refunds"
+msgstr "سطر العرض مع ضريبته، بعد المبالغ المستردة"
+
+#: build/dashboard.js:2
+msgid "Only measured checkouts are counted. These figures do not show what shoppers would have bought without the offer."
+msgstr "تُحتسب عمليات إتمام الطلب التي تم قياسها فقط. لا توضح هذه الأرقام ما كان المتسوقون سيشترونه بدون العرض."
+
+#: build/dashboard.js:2
+msgid "Find a product"
+msgstr "ابحث عن منتج"
+
+#: build/dashboard.js:2
+msgid "Type a product name. Simple and variable published products; the shopper chooses the variation of a variable product in the offer."
+msgstr "اكتب اسم منتج. المنتجات المنشورة البسيطة ومتعددة الأنواع؛ ويختار المتسوق نوع المنتج متعدد الأنواع داخل العرض."
+
+#: build/dashboard.js:2
+msgid "No products found."
+msgstr "لم يتم العثور على منتجات."
+
+#: build/dashboard.js:2
+msgid "Product to offer"
+msgstr "المنتج المعروض"
+
+#: build/dashboard.js:2
+msgid "Remove product"
+msgstr "إزالة المنتج"
+
+#: build/dashboard.js:2
+msgid "No product chosen."
+msgstr "لم يتم اختيار منتج."
+
+#: build/dashboard.js:2
+msgid "Image"
+msgstr "الصورة"
+
+#: build/dashboard.js:2
+msgid "The product image"
+msgstr "صورة المنتج"
+
+#: build/dashboard.js:2
+msgid "No image"
+msgstr "بدون صورة"
+
+#: build/dashboard.js:2
+msgid "An image from the media library"
+msgstr "صورة من مكتبة الوسائط"
+
+#: build/dashboard.js:2
+msgid "Choose the offer image"
+msgstr "اختر صورة العرض"
+
+#: build/dashboard.js:2
+msgid "Choose image"
+msgstr "اختيار صورة"
+
+#: build/dashboard.js:2
+msgid "The chosen product no longer exists. Choose another product."
+msgstr "المنتج المختار لم يعد موجودًا. اختر منتجًا آخر."
+
+#: build/dashboard.js:2
+msgid "The chosen product is not a simple or variable product, so it is not offered. Choose a simple or variable product."
+msgstr "المنتج المختار ليس منتجًا بسيطًا أو متعدد الأنواع، لذلك لا يُعرض. اختر منتجًا بسيطًا أو متعدد الأنواع."
+
+#: build/dashboard.js:2
+msgid "The chosen product cannot be bought right now (not published, out of stock or on backorder; for a variable product, none of its variations can be bought), so it is not offered until it can be."
+msgstr "لا يمكن شراء المنتج المختار حاليًا (غير منشور، أو غير متوفر في المخزون، أو متاح بالطلب المسبق؛ وفي المنتج متعدد الأنواع لا يمكن شراء أي من أنواعه)، لذلك لن يُعرض حتى يصبح متاحًا للشراء."
+
+#: build/dashboard.js:2
+msgid "Choose a product to offer."
+msgstr "اختر منتجًا لعرضه."
+
+#: build/dashboard.js:2
+msgid "What the shopper sees"
+msgstr "ما يراه المتسوق"
+
+#: build/dashboard.js:2
+msgid "Title"
+msgstr "العنوان"
+
+#: build/dashboard.js:2
+msgid "Leave empty to use the product name."
+msgstr "اتركه فارغًا لاستخدام اسم المنتج."
+
+#: build/dashboard.js:2
+msgid "Description"
+msgstr "الوصف"
+
+#: build/dashboard.js:2
+msgid "Order bump saved."
+msgstr "تم حفظ العرض الإضافي."
+
+#: build/dashboard.js:2
+msgid "Save order bump"
+msgstr "حفظ العرض الإضافي"
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:120
+msgid "Id of the order bump."
+msgstr "معرّف العرض الإضافي."
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:179
+msgid "Order bumps shown to this cart, in the merchant's order."
+msgstr "العروض الإضافية المعروضة لهذه السلة، بالترتيب الذي حدّده التاجر."
+
+#: src/Modules/OrderBump/BumpController.php:128
+msgid "Another order bump already offers this product. Choose another product."
+msgstr "يوجد عرض إضافي آخر يقدّم هذا المنتج بالفعل. اختر منتجًا آخر."
+
+#: src/Modules/OrderBump/BumpLines.php:169
+msgid "An offer from checkout is added once. To buy more, add the product from its page."
+msgstr "يُضاف العرض من صفحة الدفع مرة واحدة. لشراء كمية أكبر، أضف المنتج من صفحته."
+
+#. translators: %s: names of the values left out, separated by commas.
+#: src/Modules/OrderBump/BumpController.php:111
+#, php-format
+msgid "The order bump was sent without these values: %s. Reload the page and try again."
+msgstr "أُرسل العرض الإضافي بدون هذه القيم: %s. أعد تحميل الصفحة وحاول مرة أخرى."
+
+#: build/dashboard.js:2
+msgid "Untitled order bump"
+msgstr "عرض إضافي بدون عنوان"
+
+#: build/dashboard.js:2
+msgid "Product"
+msgstr "المنتج"
+
+#: build/dashboard.js:2
+msgid "More order bumps come with Checkout Lift Pro"
+msgstr "عروض إضافية أكثر مع Checkout Lift Pro"
+
+#: build/dashboard.js:2
+msgid "Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them."
+msgstr "تضيف نسخة Pro حتى تسعة عروض إضافية أخرى، لكل منها خصمه وشروط السلة الخاصة به، وتتيح عرض أكثر من عرض واحد في صفحة إتمام الطلب نفسها."
+
+#: build/dashboard.js:2
+msgid "See Checkout Lift Pro"
+msgstr "تعرّف على Checkout Lift Pro"
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "“%s” is now shown on checkout."
+msgstr "أصبح «%s» ظاهرًا في صفحة إتمام الطلب."
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "“%s” is no longer shown on checkout."
+msgstr "لم يعد «%s» ظاهرًا في صفحة إتمام الطلب."
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "Delete “%s”?"
+msgstr "حذف «%s»؟"
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "Show “%s” on checkout"
+msgstr "إظهار «%s» في صفحة إتمام الطلب"
+
+#: build/dashboard.js:2
+msgid "Order bumps"
+msgstr "العروض الإضافية"
+
+#: build/dashboard.js:2
+msgid "Add order bump"
+msgstr "إضافة عرض إضافي"
+
+#: build/dashboard.js:2
+msgid "Offer extra products above the Place order button. The shopper adds one with one tick; it is never ticked for them."
+msgstr "اعرض منتجات إضافية فوق زر تأكيد الطلب. يضيف المتسوق العرض بعلامة واحدة، ولا تُوضع العلامة بالنيابة عنه أبدًا."
+
+#: build/dashboard.js:2
+msgid "This store has ten order bumps, the most it can have. Delete one to add another."
+msgstr "في هذا المتجر عشرة عروض إضافية، وهو الحد الأقصى. احذف عرضًا لتضيف غيره."
+
+#: build/dashboard.js:2
+msgid "Saved."
+msgstr "تم الحفظ."
+
+#: build/dashboard.js:2
+msgid "Name"
+msgstr "الاسم"
+
+#: build/dashboard.js:2
+msgid "Shown"
+msgstr "ظاهر"
+
+#: build/dashboard.js:2
+msgid "Created"
+msgstr "تاريخ الإنشاء"
+
+#: build/dashboard.js:2
+msgid "Last modified"
+msgstr "آخر تعديل"
+
+#: build/dashboard.js:2
+msgid "Actions"
+msgstr "الإجراءات"
+
+#: build/dashboard.js:2
+msgid "Not offered"
+msgstr "لا يُعرض"
+
+#: build/dashboard.js:2
+msgid "The new order is saved."
+msgstr "تم حفظ الترتيب الجديد."
+
+#: build/dashboard.js:2
+msgid "Delete"
+msgstr "حذف"
+
+#: build/dashboard.js:2
+msgid "The order bump and its settings are removed. This cannot be undone."
+msgstr "سيُحذف العرض الإضافي وإعداداته. لا يمكن التراجع عن ذلك."
+
+#: build/dashboard.js:2
+msgid "Delete order bump"
+msgstr "حذف العرض الإضافي"
+
+#: build/dashboard.js:2
+msgid "Order bump deleted."
+msgstr "تم حذف العرض الإضافي."
+
+#: build/dashboard.js:2
+msgid "Choose a product to see the offer."
+msgstr "اختر منتجًا لترى العرض."
+
+#: build/dashboard.js:2
+msgid "A guide to the offer. On checkout it takes your theme’s look."
+msgstr "معاينة تقريبية للعرض. في صفحة إتمام الطلب يأخذ شكل القالب الخاص بك."
+
+#: build/dashboard.js:2
+msgid "The price shows once the order bump is saved."
+msgstr "يظهر السعر بعد حفظ العرض الإضافي."
+
+#: build/dashboard.js:2
+msgid "Shown on checkout"
+msgstr "ظاهر في صفحة إتمام الطلب"
+
+#: build/dashboard.js:2
+msgid "Not shown"
+msgstr "غير ظاهر"
+
+#: build/dashboard.js:2
+msgid "← All order bumps"
+msgstr "→ كل العروض الإضافية"
+
+#: build/dashboard.js:2
+msgid "This order bump does not exist. It may have been deleted."
+msgstr "هذا العرض الإضافي غير موجود. ربما تم حذفه."
+
+#: build/dashboard.js:2
+msgid "New order bump"
+msgstr "عرض إضافي جديد"
+
+#: build/dashboard.js:2
+msgid "Preview"
+msgstr "معاينة"
+
+#: build/dashboard.js:2
+msgid "Switch the order bump on in the list of order bumps."
+msgstr "فعّل العرض الإضافي من قائمة العروض الإضافية."
+
+#: build/dashboard.js:2
+msgid "You have unsaved changes."
+msgstr "لديك تغييرات غير محفوظة."
+
+#: build/dashboard.js:2
+msgid "Leave without saving?"
+msgstr "المغادرة بدون حفظ؟"
+
+#: build/dashboard.js:2
+msgid "Your changes to this order bump are not saved and will be lost."
+msgstr "تغييراتك على هذا العرض الإضافي غير محفوظة وستضيع."
+
+#: build/dashboard.js:2
+msgid "Leave without saving"
+msgstr "المغادرة بدون حفظ"
+
+#: src/Modules/OrderBump/BumpController.php:168
+msgid "This order bump cannot be deleted. Switch it off to stop offering it."
+msgstr "لا يمكن حذف هذا العرض الإضافي. أوقفه لتتوقف عن عرضه."
+
+#: src/Modules/OrderBump/BumpController.php:176
+msgid "The order bump could not be deleted. Try again."
+msgstr "تعذّر حذف العرض الإضافي. حاول مرة أخرى."
+
+#: build/dashboard.js:2
+msgid "No order bumps yet. Add one to offer it on checkout."
+msgstr "لا توجد عروض إضافية بعد. أضف عرضًا ليظهر في صفحة الدفع."

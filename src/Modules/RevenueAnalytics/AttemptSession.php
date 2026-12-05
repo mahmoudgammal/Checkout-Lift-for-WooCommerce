@@ -46,6 +46,17 @@ final class AttemptSession {
 	}
 
 	/**
+	 * The hash of the token the session already holds, or an empty string;
+	 * never creates one, so the session is not changed.
+	 */
+	public function existing_hash(): string {
+		$session = $this->session();
+		$token   = null === $session ? '' : $session->get( self::SESSION_KEY, '' );
+
+		return is_string( $token ) && 64 === strlen( $token ) ? hash( 'sha256', $token ) : '';
+	}
+
+	/**
 	 * End the current attempt.
 	 */
 	public function rotate(): void {

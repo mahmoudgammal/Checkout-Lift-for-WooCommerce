@@ -18,8 +18,10 @@ use WP_REST_Server;
 
 /**
  * Accepts the events only the browser sees on the Checkout block: the
- * payment method chosen, and Place order pressed with the field errors that
- * stopped it before any request reached the server.
+ * payment method chosen, the shipping rate shown as chosen (the pre-selected
+ * one never passes through the Store API's select-rate route), and Place
+ * order pressed with the field errors that stopped it before any request
+ * reached the server.
  *
  * Who may write: any shopper, signed in or not, which is why the route is
  * public. What stops abuse: the REST nonce, a WooCommerce session that is
@@ -127,6 +129,8 @@ final class CheckoutEventsController {
 				return CheckoutEvent::place_pressed();
 			case CheckoutEvent::PAYMENT_CHOSEN:
 				return $this->subjects->is_gateway( $subject ) ? CheckoutEvent::payment_chosen( $subject ) : null;
+			case CheckoutEvent::SHIPPING_CHOSEN:
+				return $this->subjects->is_chosen_rate( $subject ) ? CheckoutEvent::shipping_chosen( $subject ) : null;
 			case CheckoutEvent::VALIDATION_FAILED:
 				return CheckoutEvent::validation_failed( $this->subjects->field( $subject ), is_string( $item['reason'] ?? null ) ? $item['reason'] : '' );
 			default:
@@ -175,7 +179,7 @@ final class CheckoutEventsController {
 					'properties'           => array(
 						'event'   => array(
 							'type' => 'string',
-							'enum' => array( CheckoutEvent::PAYMENT_CHOSEN, CheckoutEvent::VALIDATION_FAILED, CheckoutEvent::PLACE_PRESSED ),
+							'enum' => array( CheckoutEvent::PAYMENT_CHOSEN, CheckoutEvent::SHIPPING_CHOSEN, CheckoutEvent::VALIDATION_FAILED, CheckoutEvent::PLACE_PRESSED ),
 						),
 						'subject' => array(
 							'type'      => 'string',

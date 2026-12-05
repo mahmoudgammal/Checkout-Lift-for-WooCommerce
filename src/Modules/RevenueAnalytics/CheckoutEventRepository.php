@@ -52,7 +52,7 @@ final class CheckoutEventRepository {
 		}
 
 		$table      = $this->tables->name( TableNames::EVENTS );
-		$same_limit = CheckoutEvent::VALIDATION_FAILED === $event->event() ? self::MAX_SAME_FAILURE : self::MAX_PER_ATTEMPT;
+		$same_limit = $this->same_limit( $event->event() );
 		$sql        = 'INSERT INTO %i (attempt_id,event,subject,reason,created_at) SELECT %d,%s,%s,%s,%s FROM DUAL WHERE (SELECT COUNT(*) FROM %i WHERE attempt_id=%d) < %d AND (SELECT COUNT(*) FROM %i WHERE attempt_id=%d AND event=%s AND subject=%s AND reason=%s) < %d';
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Module-owned indexed table; identifiers and values are bound.
@@ -79,6 +79,54 @@ final class CheckoutEventRepository {
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 		return 1 === $stored;
+	}
+
+	/**
+	 * The subject of the attempt's latest stored event of this name, or
+	 * null when it has none.
+	 *
+	 * @param int    $attempt_id Attempt.
+	 * @param string $event      Event name.
+	 */
+	public function last_subject( int $attempt_id, string $event ): ?string {
+		global $wpdb;
+
+		$sql = 'SELECT subject FROM %i WHERE attempt_id=%d AND event=%s ORDER BY id DESC LIMIT 1';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Indexed read on a module-owned table; identifier and values are bound.
+		$subject = $wpdb->get_var( $wpdb->prepare( $sql, $this->tables->name( TableNames::EVENTS ), $attempt_id, $event ) );
+
+		return is_string( $subject ) ? $subject : null;
+	}
+
+	/**
+	 * Whether the attempt stored this same event, subject and reason after
+	 * the given time.
+	 *
+	 * @param int           $attempt_id Attempt.
+	 * @param CheckoutEvent $event      Event.
+	 * @param string        $after      UTC time, `Y-m-d H:i:s`.
+	 */
+	public function stored_after( int $attempt_id, CheckoutEvent $event, string $after ): bool {
+		global $wpdb;
+
+		$sql = 'SELECT COUNT(*) FROM %i WHERE attempt_id=%d AND event=%s AND subject=%s AND reason=%s AND created_at>%s';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Indexed read on a module-owned table; identifier and values are bound.
+		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $this->tables->name( TableNames::EVENTS ), $attempt_id, $event->event(), $event->subject(), $event->reason(), $after ) ) > 0;
+	}
+
+	/**
+	 * How many times an attempt keeps the same event, subject and reason.
+	 *
+	 * @param string $event Event name.
+	 */
+	private function same_limit( string $event ): int {
+		if ( in_array( $event, CheckoutEvent::ONCE, true ) ) {
+			return 1;
+		}
+
+		return CheckoutEvent::VALIDATION_FAILED === $event ? self::MAX_SAME_FAILURE : self::MAX_PER_ATTEMPT;
 	}
 
 	/**

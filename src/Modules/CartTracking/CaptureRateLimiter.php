@@ -42,6 +42,11 @@ final class CaptureRateLimiter {
 	/**
 	 * Atomically apply the session, address, and site limits.
 	 *
+	 * The session gap is measured from the time the last write was allowed.
+	 * A transient alone cannot measure it: WordPress keeps one until the
+	 * clock passes its whole expiry second, so a two-second transient lasts
+	 * up to three seconds.
+	 *
 	 * @param string $session_key Checkout session identifier.
 	 */
 	public function allow( string $session_key ): bool {
@@ -55,11 +60,17 @@ final class CaptureRateLimiter {
 
 		try {
 			$prefix  = 'scfe_' . $this->budget . '_';
+			$session = $prefix . 'session_' . md5( $session_key );
+			$now     = microtime( true );
+			$last    = get_transient( $session );
 			$limits  = array(
 				array( $prefix . 'site', self::SITE_LIMIT, HOUR_IN_SECONDS ),
-				array( $prefix . 'session_' . md5( $session_key ), 1, self::SESSION_INTERVAL ),
 			);
 			$address = $this->address();
+
+			if ( is_numeric( $last ) && $now - (float) $last < self::SESSION_INTERVAL ) {
+				return false;
+			}
 
 			if ( '' !== $address ) {
 				$limits[] = array( $prefix . 'address_' . md5( $address ), self::ADDRESS_LIMIT, HOUR_IN_SECONDS );
@@ -74,6 +85,9 @@ final class CaptureRateLimiter {
 			foreach ( $limits as $limit ) {
 				set_transient( $limit[0], $this->count( $limit[0] ) + 1, $limit[2] );
 			}
+
+			// Kept one second longer than the gap, so it is still there to compare.
+			set_transient( $session, sprintf( '%.3F', $now ), self::SESSION_INTERVAL + 1 );
 
 			return true;
 		} finally {

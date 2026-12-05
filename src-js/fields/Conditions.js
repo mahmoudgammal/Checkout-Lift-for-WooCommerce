@@ -55,9 +55,10 @@ const EFFECTS = [
  * @param {Array}    props.operators  Options for the operator column.
  * @param {string}   props.subjectKey Property the first column writes.
  * @param {boolean}  props.withEffect Whether to offer a transition.
+ * @param {boolean}  props.withAction Whether to offer show or hide; without it the rules only show.
  * @return {JSX.Element} Builder.
  */
-export function RuleGroup( { title, group, onChange, subjects, operators, subjectKey, withEffect = false } ) {
+export function RuleGroup( { title, group, onChange, subjects, operators, subjectKey, withEffect = false, withAction = true } ) {
 	const enabled = !! group;
 	const rules = group?.rules || [];
 
@@ -82,13 +83,15 @@ export function RuleGroup( { title, group, onChange, subjects, operators, subjec
 			{ enabled && (
 				<div className="scfe-group__body">
 					<div className="scfe-group__head">
-						<SelectControl
-							__nextHasNoMarginBottom
-							__next40pxDefaultSize
-							value={ group.action || 'show' }
-							options={ ACTIONS }
-							onChange={ ( action ) => emit( { action } ) }
-						/>
+						{ withAction && (
+							<SelectControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								value={ group.action || 'show' }
+								options={ ACTIONS }
+								onChange={ ( action ) => emit( { action } ) }
+							/>
+						) }
 						<SelectControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize

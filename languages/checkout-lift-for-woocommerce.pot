@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.2.2\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T12:30:30+01:00\n"
+"POT-Creation-Date: 2026-12-05T22:59:56+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: checkout-lift-for-woocommerce\n"
@@ -77,29 +77,28 @@ msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:93
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Status"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:94
-#: src/Modules/Admin/DefaultCheckoutFields.php:43
-#: src/Modules/Admin/DefaultCheckoutFields.php:97
+#: src/Core/Settings/DefaultFieldLabels.php:86
 msgid "First name"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:95
-#: src/Modules/Admin/DefaultCheckoutFields.php:47
-#: src/Modules/Admin/DefaultCheckoutFields.php:101
+#: src/Core/Settings/DefaultFieldLabels.php:87
 msgid "Last name"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:96
-#: src/Modules/Admin/DefaultCheckoutFields.php:83
+#: src/Core/Settings/DefaultFieldLabels.php:99
 #: src/Modules/RevenueAnalytics/FrictionLabels.php:118
 msgid "Email address"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:97
-#: src/Modules/Admin/DefaultCheckoutFields.php:79
+#: src/Core/Settings/DefaultFieldLabels.php:98
 #: src/Modules/CheckoutFields/StoreApiRequiredFields.php:117
 msgid "Phone"
 msgstr ""
@@ -178,6 +177,39 @@ msgid ""
 "If you have already ordered, or did not mean to start one, you can ignore this message."
 msgstr ""
 
+#: src/Core/Settings/DefaultFieldLabels.php:88
+msgid "Company name"
+msgstr ""
+
+#: src/Core/Settings/DefaultFieldLabels.php:89
+msgid "Country / Region"
+msgstr ""
+
+#: src/Core/Settings/DefaultFieldLabels.php:90
+msgid "Street address"
+msgstr ""
+
+#: src/Core/Settings/DefaultFieldLabels.php:91
+msgid "Apartment, suite, unit, etc."
+msgstr ""
+
+#: src/Core/Settings/DefaultFieldLabels.php:92
+msgid "Town / City"
+msgstr ""
+
+#: src/Core/Settings/DefaultFieldLabels.php:93
+msgid "State / County"
+msgstr ""
+
+#: src/Core/Settings/DefaultFieldLabels.php:94
+msgid "Postcode / ZIP"
+msgstr ""
+
+#: src/Core/Settings/DefaultFieldLabels.php:100
+#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:110
+msgid "Order notes"
+msgstr ""
+
 #: src/Core/Settings/ModuleSettings.php:55
 #: build/dashboard.js:1
 msgid "Checkout Recovery"
@@ -195,44 +227,9 @@ msgstr ""
 msgid "WPML and Polylang support"
 msgstr ""
 
-#: src/Modules/Admin/DefaultCheckoutFields.php:28
-#: src/Modules/CheckoutFields/StoreApiRequiredFields.php:110
-msgid "Order notes"
-msgstr ""
-
-#: src/Modules/Admin/DefaultCheckoutFields.php:51
-#: src/Modules/Admin/DefaultCheckoutFields.php:105
-msgid "Company name"
-msgstr ""
-
-#: src/Modules/Admin/DefaultCheckoutFields.php:55
-#: src/Modules/Admin/DefaultCheckoutFields.php:109
-msgid "Country / Region"
-msgstr ""
-
-#: src/Modules/Admin/DefaultCheckoutFields.php:59
-#: src/Modules/Admin/DefaultCheckoutFields.php:113
-msgid "Street address"
-msgstr ""
-
-#: src/Modules/Admin/DefaultCheckoutFields.php:63
-#: src/Modules/Admin/DefaultCheckoutFields.php:117
-msgid "Apartment, suite, unit, etc."
-msgstr ""
-
-#: src/Modules/Admin/DefaultCheckoutFields.php:67
-#: src/Modules/Admin/DefaultCheckoutFields.php:121
-msgid "Town / City"
-msgstr ""
-
-#: src/Modules/Admin/DefaultCheckoutFields.php:71
-#: src/Modules/Admin/DefaultCheckoutFields.php:125
-msgid "State / County"
-msgstr ""
-
-#: src/Modules/Admin/DefaultCheckoutFields.php:75
-#: src/Modules/Admin/DefaultCheckoutFields.php:129
-msgid "Postcode / ZIP"
+#: src/Core/Settings/ModuleSettings.php:59
+#: build/dashboard.js:2
+msgid "Order bump"
 msgstr ""
 
 #: src/Modules/CartTracking/AbandonmentSchedule.php:33
@@ -241,7 +238,7 @@ msgid "Every fifteen minutes"
 msgstr ""
 
 #: src/Modules/CartTracking/CaptureController.php:87
-#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:80
+#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:82
 msgid "Session expired."
 msgstr ""
 
@@ -281,7 +278,7 @@ msgid "Permission denied."
 msgstr ""
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:58
-#: src/Modules/FieldsAdmin/FieldsController.php:223
+#: src/Modules/FieldsAdmin/FieldsController.php:225
 msgid "Checkout field settings could not be saved."
 msgstr ""
 
@@ -303,12 +300,12 @@ msgid "A checkout section is not one of billing, shipping, or order."
 msgstr ""
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:111
-#: src/Modules/FieldsAdmin/FieldsController.php:273
+#: src/Modules/FieldsAdmin/FieldsController.php:275
 msgid "A field key may only contain lowercase letters, numbers, and underscores."
 msgstr ""
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:112
-#: src/Modules/FieldsAdmin/FieldsController.php:274
+#: src/Modules/FieldsAdmin/FieldsController.php:276
 msgid "A field carries a setting this version does not recognise."
 msgstr ""
 
@@ -347,47 +344,47 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:166
+#: src/Modules/FieldsAdmin/AdvancedController.php:167
 msgid "That file does not look like an export from this plugin."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:176
+#: src/Modules/FieldsAdmin/AdvancedController.php:178
 msgid "The file contains checkout fields this version cannot read."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:252
+#: src/Modules/FieldsAdmin/AdvancedController.php:254
 msgid "The settings could not be saved completely. Review the current values and try again."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:194
+#: src/Modules/FieldsAdmin/FieldsController.php:195
 msgid "No fields were submitted."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:205
+#: src/Modules/FieldsAdmin/FieldsController.php:206
 msgid "These fields changed somewhere else since this screen loaded. Reload to see the current values, then make your changes again."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:236
+#: src/Modules/FieldsAdmin/FieldsController.php:238
 msgid "The shipping setting could not be saved."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:254
+#: src/Modules/FieldsAdmin/FieldsController.php:256
 msgid "Billing Fields"
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:255
+#: src/Modules/FieldsAdmin/FieldsController.php:257
 msgid "Shipping Fields"
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:256
+#: src/Modules/FieldsAdmin/FieldsController.php:258
 msgid "Additional Fields"
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:272
+#: src/Modules/FieldsAdmin/FieldsController.php:274
 msgid "A section is not one of billing, shipping, or order."
 msgstr ""
 
-#: src/Modules/FieldsAdmin/FieldsController.php:275
+#: src/Modules/FieldsAdmin/FieldsController.php:277
 msgid "The submitted fields have an invalid structure."
 msgstr ""
 
@@ -398,6 +395,7 @@ msgid "Checkout Fields"
 msgstr ""
 
 #: src/Modules/FieldsAdmin/FieldsPage.php:52
+#: src/Modules/OrderBump/BumpPage.php:42
 #: src/Modules/RecoveryDashboard/DashboardPage.php:54
 #: src/Modules/RevenueAnalytics/RevenuePage.php:42
 #: src/Modules/Settings/SettingsPage.php:54
@@ -416,6 +414,85 @@ msgstr ""
 #: src/Modules/Multilingual/MultilingualAdminNotice.php:79
 #, php-format
 msgid "%s detected! Field labels, placeholders, and options will be automatically registered for translation. Visit your translation settings to translate checkout field strings."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:120
+msgid "Id of the order bump."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:121
+msgid "Whether the order bump is in the cart."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:122
+msgid "Title of the order bump."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:123
+msgid "Description of the order bump."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:124
+msgid "Price of the offered product, as HTML."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:125
+msgid "Image of the order bump, as HTML."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:127
+msgid "Variations of the offered product the shopper may choose from."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:138
+msgid "Attributes this variation leaves open, with the values the shopper may choose."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:165
+msgid "Variation shown selected in the order bump."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:169
+msgid "Values shown selected for the attributes the selected variation leaves open, by attribute."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:179
+msgid "Order bumps shown to this cart, in the merchant's order."
+msgstr ""
+
+#: src/Modules/OrderBump/BlocksBumpCart.php:214
+msgid "The offer could not be updated. Please try again."
+msgstr ""
+
+#. translators: %s: names of the values left out, separated by commas.
+#: src/Modules/OrderBump/BumpController.php:111
+#, php-format
+msgid "The order bump was sent without these values: %s. Reload the page and try again."
+msgstr ""
+
+#: src/Modules/OrderBump/BumpController.php:128
+msgid "Another order bump already offers this product. Choose another product."
+msgstr ""
+
+#: src/Modules/OrderBump/BumpController.php:144
+msgid "The order bump could not be saved. Try again."
+msgstr ""
+
+#: src/Modules/OrderBump/BumpController.php:168
+msgid "This order bump cannot be deleted. Switch it off to stop offering it."
+msgstr ""
+
+#: src/Modules/OrderBump/BumpController.php:176
+msgid "The order bump could not be deleted. Try again."
+msgstr ""
+
+#: src/Modules/OrderBump/BumpLines.php:169
+msgid "An offer from checkout is added once. To buy more, add the product from its page."
+msgstr ""
+
+#: src/Modules/OrderBump/BumpPage.php:27
+#: src/Modules/OrderBump/BumpPage.php:28
+msgid "Order Bump"
 msgstr ""
 
 #: src/Modules/Phone/BlocksCheckoutValidator.php:75
@@ -783,6 +860,7 @@ msgid "Update field"
 msgstr ""
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Cancel"
 msgstr ""
 
@@ -855,10 +933,12 @@ msgid "conditional"
 msgstr ""
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Move up"
 msgstr ""
 
 #: build/dashboard.js:1
+#: build/dashboard.js:2
 msgid "Move down"
 msgstr ""
 
@@ -1147,6 +1227,42 @@ msgid "These are signals from checkout behaviour, not proof of why a shopper lef
 msgstr ""
 
 #: build/dashboard.js:2
+msgid "Checkouts shown the offer"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Checkout attempts that opened with the offer on the page"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Checkouts that accepted it"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Checkout attempts where the shopper added the offer"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Orders with the offer"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Orders placed in this period with the offer in them"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Order bump revenue"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The offer’s line with its tax, after refunds"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Only measured checkouts are counted. These figures do not show what shoppers would have bought without the offer."
+msgstr ""
+
+#: build/dashboard.js:2
 msgid "Checkout attempts"
 msgstr ""
 
@@ -1220,6 +1336,262 @@ msgstr ""
 
 #: build/dashboard.js:2
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Untitled order bump"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The chosen product no longer exists. Choose another product."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The chosen product is not a simple or variable product, so it is not offered. Choose a simple or variable product."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The chosen product cannot be bought right now (not published, out of stock or on backorder; for a variable product, none of its variations can be bought), so it is not offered until it can be."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Choose a product to offer."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Find a product"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Type a product name. Simple and variable published products; the shopper chooses the variation of a variable product in the offer."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "No products found."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Product to offer"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Remove product"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "No product chosen."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Image"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The product image"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "No image"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "An image from the media library"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Choose the offer image"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Choose image"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Product"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "What the shopper sees"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Title"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Leave empty to use the product name."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Description"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "More order bumps come with Checkout Lift Pro"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "See Checkout Lift Pro"
+msgstr ""
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "“%s” is now shown on checkout."
+msgstr ""
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "“%s” is no longer shown on checkout."
+msgstr ""
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "Delete “%s”?"
+msgstr ""
+
+#. translators: %s: name of the order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "Show “%s” on checkout"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Order bumps"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Add order bump"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Offer extra products above the Place order button. The shopper adds one with one tick; it is never ticked for them."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "This store has ten order bumps, the most it can have. Delete one to add another."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Saved."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Name"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Shown"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Created"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Last modified"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Actions"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "No order bumps yet. Add one to offer it on checkout."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Not offered"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The new order is saved."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Delete"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The order bump and its settings are removed. This cannot be undone."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Delete order bump"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Order bump deleted."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Choose a product to see the offer."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "A guide to the offer. On checkout it takes your theme’s look."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The price shows once the order bump is saved."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Shown on checkout"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Not shown"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "← All order bumps"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "This order bump does not exist. It may have been deleted."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "New order bump"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Preview"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Switch the order bump on in the list of order bumps."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Order bump saved."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Save order bump"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "You have unsaved changes."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Leave without saving?"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Your changes to this order bump are not saved and will be lost."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Leave without saving"
 msgstr ""
 
 #: build/dashboard.js:2

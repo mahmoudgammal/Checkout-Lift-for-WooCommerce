@@ -73,7 +73,7 @@ final class FrictionLabels {
 	 * @param string $subject Field key.
 	 */
 	private function field_label( string $section, string $subject ): string {
-		$stored = $this->checkout_fields->fields()[ $section ][ $subject ]['label'] ?? null;
+		$stored = $this->checkout_fields->display_fields()[ $section ][ $subject ]['label'] ?? null;
 
 		if ( is_string( $stored ) && '' !== trim( $stored ) ) {
 			return wp_strip_all_tags( $stored );

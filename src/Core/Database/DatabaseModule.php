@@ -42,12 +42,17 @@ final class DatabaseModule implements Module {
 	 * {@inheritDoc}
 	 */
 	public function boot(): void {
-		// Run schema changes only on admin requests; frontend checks read the cached version option.
+		// An up-to-date store only reads the version option here.
 		if ( ! $this->migrator->needs_migration() ) {
 			return;
 		}
 
-		add_action( 'admin_init', array( $this, 'run_migration' ) );
+		// On whichever request first loads a newer build, shopper requests
+		// included: a store updated without an admin visit would otherwise
+		// run checkout against the old tables and fail its writes (owner
+		// decision P7, 2026-12-03). Early, so the tables are ready before
+		// anything on the request writes to them.
+		add_action( 'init', array( $this, 'run_migration' ), 0 );
 	}
 
 	/**

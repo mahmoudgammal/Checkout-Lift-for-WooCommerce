@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics;
 
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings;
+use DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpFigures;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -28,11 +29,13 @@ final class RevenueController {
 	 * @param RevenueQuery    $query    Lite aggregate reader.
 	 * @param PrivacySettings $privacy  Tracking settings.
 	 * @param FrictionReport  $friction Checkout friction for the same period and currency.
+	 * @param BumpFigures     $bump     Order bump figures for the same period and currency.
 	 */
 	public function __construct(
 		private RevenueQuery $query,
 		private PrivacySettings $privacy,
-		private FrictionReport $friction
+		private FrictionReport $friction,
+		private BumpFigures $bump
 	) {
 	}
 
@@ -94,6 +97,7 @@ final class RevenueController {
 				),
 				'totals'   => $this->query->overview( $filters ),
 				'friction' => $this->friction->for_filters( $filters ),
+				'bump'     => $this->bump->for_filters( $filters ),
 			),
 			200
 		);

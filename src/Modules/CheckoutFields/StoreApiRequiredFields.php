@@ -103,7 +103,7 @@ final class StoreApiRequiredFields {
 	 * @throws RouteException When one of them is required and empty.
 	 */
 	private function check_core_fields( WP_REST_Request $request, array $hidden ): void {
-		$fields = $this->checkout_fields->fields();
+		$fields = $this->checkout_fields->display_fields();
 		$notes  = $fields['order'][ self::ORDER_NOTES ] ?? array();
 
 		if ( false !== ( $notes['enabled'] ?? true ) && ! empty( $notes['required'] ) && ! in_array( self::ORDER_NOTES, $hidden, true ) && ! $this->filled( $request->get_param( 'customer_note' ) ) ) {

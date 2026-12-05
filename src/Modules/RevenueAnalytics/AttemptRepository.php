@@ -27,12 +27,16 @@ final class AttemptRepository {
 	/**
 	 * Start an attempt idempotently.
 	 *
+	 * The origin is written once, when the row is inserted: the request that
+	 * starts the attempt decides its groups, and later activity keeps them.
+	 *
 	 * @param string $token_hash Hashed attempt token.
-	 * @param string $runtime    Checkout runtime.
+	 * @param array  $origin     Checkout runtime, device class and country of the starting request.
 	 * @param string $currency   Order currency.
 	 * @param string $cart_value Current cart total, normalized by wc_format_decimal().
+	 * @phpstan-param array{runtime: string, device: string, country: string} $origin
 	 */
-	public function start( string $token_hash, string $runtime, string $currency, string $cart_value ): int {
+	public function start( string $token_hash, array $origin, string $currency, string $cart_value ): int {
 		global $wpdb;
 
 		if ( ! preg_match( '/^[a-f0-9]{64}$/', $token_hash ) ) {
@@ -41,10 +45,10 @@ final class AttemptRepository {
 
 		$now   = gmdate( 'Y-m-d H:i:s' );
 		$table = $this->tables->name( TableNames::ATTEMPTS );
-		$sql   = 'INSERT INTO %i (token_hash,status,runtime,currency,order_total,first_seen_at,last_seen_at,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE order_total=IF(status=%s,VALUES(order_total),order_total), last_seen_at=VALUES(last_seen_at), updated_at=VALUES(updated_at)';
+		$sql   = 'INSERT INTO %i (token_hash,status,runtime,device,country,currency,order_total,first_seen_at,last_seen_at,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE order_total=IF(status=%s,VALUES(order_total),order_total), last_seen_at=VALUES(last_seen_at), updated_at=VALUES(updated_at)';
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Module-owned indexed fact table; identifier and values are bound.
-		$wpdb->query( $wpdb->prepare( $sql, $table, $token_hash, 'open', $runtime, $currency, $cart_value, $now, $now, $now, $now, 'open' ) );
+		$wpdb->query( $wpdb->prepare( $sql, $table, $token_hash, 'open', $origin['runtime'], $origin['device'], $origin['country'], $currency, $cart_value, $now, $now, $now, $now, 'open' ) );
 
 		return $this->id_for_hash( $token_hash );
 	}
@@ -99,6 +103,25 @@ final class AttemptRepository {
 		$wpdb->query( $wpdb->prepare( $sql, $table, 'placed', $order_id, $facts['total'], $facts['currency'], $now, $now, $now, $attempt_id ) );
 
 		return $attempt_id;
+	}
+
+	/**
+	 * Find the attempt that placed an order; 0 when no recorded attempt did.
+	 *
+	 * @param int $order_id Order id.
+	 */
+	public function id_for_order( int $order_id ): int {
+		global $wpdb;
+
+		if ( $order_id < 1 ) {
+			return 0;
+		}
+
+		$table = $this->tables->name( TableNames::ATTEMPTS );
+		$sql   = 'SELECT id FROM %i WHERE order_id=%d LIMIT 1';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Indexed lookup in a module-owned table; identifier and value are bound.
+		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $table, $order_id ) );
 	}
 
 	/**

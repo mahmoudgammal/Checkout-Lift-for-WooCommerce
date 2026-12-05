@@ -27,6 +27,21 @@ final class CheckoutEvent {
 
 	public const PLACE_PRESSED = 'place_pressed';
 
+	/**
+	 * The order bump was drawn for the shopper; the subject is the bump's id.
+	 */
+	public const BUMP_SHOWN = 'bump_shown';
+
+	/**
+	 * The shopper's yes put the order bump in the cart; the subject is the bump's id.
+	 */
+	public const BUMP_ACCEPTED = 'bump_accepted';
+
+	/**
+	 * Events an attempt keeps at most once per subject.
+	 */
+	public const ONCE = array( self::BUMP_SHOWN, self::BUMP_ACCEPTED );
+
 	public const REASON_REQUIRED = 'required';
 
 	public const REASON_INVALID = 'invalid';
@@ -94,6 +109,24 @@ final class CheckoutEvent {
 	 */
 	public static function payment_chosen( string $method_id ): ?self {
 		return self::is_subject( $method_id ) ? new self( self::PAYMENT_CHOSEN, $method_id, '' ) : null;
+	}
+
+	/**
+	 * The order bump was drawn for the shopper.
+	 *
+	 * @param string $bump_id Bump id.
+	 */
+	public static function bump_shown( string $bump_id ): ?self {
+		return self::is_subject( $bump_id ) ? new self( self::BUMP_SHOWN, $bump_id, '' ) : null;
+	}
+
+	/**
+	 * The shopper's yes put the order bump in the cart.
+	 *
+	 * @param string $bump_id Bump id.
+	 */
+	public static function bump_accepted( string $bump_id ): ?self {
+		return self::is_subject( $bump_id ) ? new self( self::BUMP_ACCEPTED, $bump_id, '' ) : null;
 	}
 
 	/**

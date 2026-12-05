@@ -768,6 +768,10 @@ body.scfe-admin.wp-admin {
 	}
 }
 
+.scfe-bump-figures__stats {
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
 .scfe-health__stats {
 	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 	padding: 18px 18px 0;
@@ -833,4 +837,268 @@ body.scfe-admin.wp-admin {
 		align-items: flex-start;
 		flex-direction: column;
 	}
+}
+
+.scfe-bump-results {
+	margin: 0;
+	border: 1px solid var(--scfe-line);
+	border-radius: 4px;
+	max-height: 240px;
+	overflow-y: auto;
+
+	li {
+		margin: 0;
+		border-bottom: 1px solid var(--scfe-line);
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	.components-button {
+		width: 100%;
+		justify-content: flex-start;
+		text-align: start;
+	}
+}
+
+.scfe-bump-results__none {
+	margin: 0;
+	color: var(--scfe-muted);
+}
+
+.scfe-bump-product {
+	border: 1px solid var(--scfe-line);
+	border-radius: 4px;
+
+	td {
+		vertical-align: middle;
+	}
+
+	.scfe-bump-product__remove {
+		width: 1%;
+		text-align: end;
+	}
+}
+
+.scfe-bump-image {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+
+	img {
+		width: 64px;
+		height: 64px;
+		object-fit: cover;
+		border-radius: 4px;
+	}
+}
+
+// Order bumps: a list page, and an edit page with the fields beside a
+// preview that stays in view while the fields scroll.
+
+.scfe-bump-list__head {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+
+	h1 {
+		margin-inline-end: auto;
+	}
+}
+
+.scfe-bump-list__note {
+	color: var(--scfe-muted);
+}
+
+.scfe-bump-shown {
+	margin-bottom: var(--scfe-gap);
+	padding: 14px 18px;
+	background: #fff;
+	border: 1px solid var(--scfe-line);
+	border-radius: var(--scfe-radius-lg);
+}
+
+.scfe-bump-upgrade {
+	border-color: var(--scfe-brand-line);
+	background: var(--scfe-brand-soft);
+}
+
+.scfe-bump-table {
+	background: #fff;
+	border: 1px solid var(--scfe-line);
+	border-radius: var(--scfe-radius-lg);
+	border-collapse: separate;
+	border-spacing: 0;
+
+	td {
+		vertical-align: middle;
+	}
+
+	.row-title {
+		font-weight: 600;
+		font-size: 14px;
+	}
+}
+
+.scfe-bump-table__actions {
+	width: 1%;
+	white-space: nowrap;
+	text-align: end;
+}
+
+.scfe-bump-flag {
+	display: inline-block;
+	margin-inline-start: 8px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #8a5300;
+	background: #fcf0d9;
+}
+
+.scfe-bump-edit__back {
+	display: inline-block;
+	margin-top: 12px;
+	text-decoration: none;
+}
+
+.scfe-bump-edit__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: var(--scfe-gap);
+	align-items: start;
+}
+
+.scfe-bump-edit__side {
+	position: sticky;
+	top: 48px;
+}
+
+.scfe-bump-edit__save {
+	width: 100%;
+	justify-content: center;
+}
+
+@media (max-width: 1100px) {
+	.scfe-bump-edit__layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.scfe-bump-edit__side {
+		position: static;
+	}
+}
+
+.scfe-bump-preview {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px;
+	border: 2px dashed var(--scfe-brand-line);
+	border-radius: var(--scfe-radius-lg);
+	background: var(--scfe-brand-soft);
+}
+
+.scfe-bump-preview__tick {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+	border: 2px solid var(--scfe-muted);
+	border-radius: 3px;
+	background: #fff;
+}
+
+.scfe-bump-preview__image {
+	flex: none;
+	width: 56px;
+	height: 56px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.scfe-bump-preview__text {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.scfe-bump-preview__title {
+	font-size: 14px;
+}
+
+.scfe-bump-preview__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+}
+
+.scfe-bump-preview__note {
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	color: var(--scfe-accent-deep);
+	background: var(--scfe-accent-soft);
+}
+
+.scfe-bump-preview__description {
+	color: var(--scfe-muted);
+	white-space: pre-line;
+}
+
+.scfe-bump-preview__help,
+.scfe-bump-preview__empty,
+.scfe-bump-status__hint {
+	margin: 0;
+	color: var(--scfe-muted);
+	font-size: 12px;
+}
+
+.scfe-bump-status {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 8px 12px;
+	margin: 0;
+
+	dt {
+		color: var(--scfe-muted);
+	}
+
+	dd {
+		margin: 0;
+		text-align: end;
+	}
+}
+
+.scfe-bump-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--scfe-muted);
+	background: var(--scfe-surface);
+
+	&.is-on {
+		color: var(--scfe-accent-deep);
+		background: var(--scfe-accent-soft);
+	}
+}
+
+.scfe-bump-status__unsaved {
+	margin: 0;
+	color: var(--scfe-danger);
+	font-size: 12px;
+}
+
+.scfe-bump-confirm__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
 }

@@ -24,6 +24,13 @@ final class CheckoutFieldsRepository {
 	private ?array $cached_fields = null;
 
 	/**
+	 * Fields as the checkout shows them, cached for this request.
+	 *
+	 * @var array<string, array<string, array<string, mixed>>>|null
+	 */
+	private ?array $display_fields = null;
+
+	/**
 	 * Return the stored checkout fields or an empty array for malformed data.
 	 *
 	 * @return array<string, array<string, array<string, mixed>>>
@@ -37,6 +44,22 @@ final class CheckoutFieldsRepository {
 		$this->cached_fields = $this->is_valid_fields( $stored_fields ) ? $stored_fields : array();
 
 		return $this->cached_fields;
+	}
+
+	/**
+	 * The stored fields as the checkout and the field editor show them: a
+	 * core field's label left as the editor's default is left out, so
+	 * WooCommerce's own label, in the site's language, shows instead (owner
+	 * decision, 2026-12-05). Read only; never written back.
+	 *
+	 * @return array<string, array<string, array<string, mixed>>>
+	 */
+	public function display_fields(): array {
+		if ( null === $this->display_fields ) {
+			$this->display_fields = ( new DefaultFieldLabels() )->without_defaults( $this->fields() );
+		}
+
+		return $this->display_fields;
 	}
 
 	/**
@@ -57,7 +80,8 @@ final class CheckoutFieldsRepository {
 			return false;
 		}
 
-		$this->cached_fields = $checkout_fields;
+		$this->cached_fields  = $checkout_fields;
+		$this->display_fields = null;
 
 		return true;
 	}

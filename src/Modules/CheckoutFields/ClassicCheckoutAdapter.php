@@ -58,7 +58,7 @@ final class ClassicCheckoutAdapter {
 	 * @return array<string, array<string, array<string, mixed>>>
 	 */
 	public function filter_checkout_fields( array $checkout_fields ): array {
-		return $this->checkout_transformer->transform( $checkout_fields, $this->checkout_fields->fields() );
+		return $this->checkout_transformer->transform( $checkout_fields, $this->checkout_fields->display_fields() );
 	}
 
 	/**
@@ -68,7 +68,7 @@ final class ClassicCheckoutAdapter {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public function filter_default_address_fields( array $address_fields ): array {
-		$billing_settings = $this->checkout_fields->fields()['billing'] ?? array();
+		$billing_settings = $this->checkout_fields->display_fields()['billing'] ?? array();
 
 		return $this->address_transformer->transform( $address_fields, $this->phone->shared_settings( $billing_settings ) );
 	}

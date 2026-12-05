@@ -14,11 +14,14 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics;
  * deduplication rules say: a step only when its choice changes, and the same
  * event at most once in two seconds (double clicks, repeated requests).
  *
+ * Both rules are read from the attempt's stored events, never kept in the
+ * WooCommerce session: the events route runs beside the Store API checkout,
+ * and WooCommerce refuses an order whose session another request changed
+ * meanwhile ("Your cart changed during checkout").
+ *
  * The 50-per-attempt and 3-per-failure limits are enforced by the repository.
  */
 final class CheckoutEventRecorder {
-
-	private const STATE_KEY = 'scfe_friction_state';
 
 	/**
 	 * Seconds within which the same event counts once.
@@ -57,106 +60,27 @@ final class CheckoutEventRecorder {
 			return;
 		}
 
-		$attempt_id = $this->attempts->id_for_hash( $this->session->hash() );
+		$attempt_id = $this->attempts->id_for_hash( $this->session->existing_hash() );
 
-		if ( $attempt_id < 1 ) {
+		if ( $attempt_id < 1 || $this->repeats( $attempt_id, $event ) ) {
 			return;
 		}
 
-		$now   = time();
-		$state = $this->state( $attempt_id, $now );
-
-		if ( $this->repeats( $state, $event, $now ) || ! $this->events->record( $attempt_id, $event ) ) {
-			return;
-		}
-
-		$this->remember( $state, $event, $now );
+		$this->events->record( $attempt_id, $event );
 	}
 
 	/**
-	 * Whether the event repeats a step choice, or the same event within the window.
+	 * Whether the event repeats the attempt's last choice of its step, or
+	 * the same event stored within the window.
 	 *
-	 * @param array{attempt: int, steps: array<string, string>, seen: array<string, int>} $state Recorder state.
-	 * @param CheckoutEvent                                                               $event Candidate event.
-	 * @param int                                                                         $now   Current time.
+	 * @param int           $attempt_id Attempt.
+	 * @param CheckoutEvent $event      Candidate event.
 	 */
-	private function repeats( array $state, CheckoutEvent $event, int $now ): bool {
-		if ( in_array( $event->event(), self::STEPS, true ) && ( $state['steps'][ $event->event() ] ?? null ) === $event->subject() ) {
+	private function repeats( int $attempt_id, CheckoutEvent $event ): bool {
+		if ( in_array( $event->event(), self::STEPS, true ) && $this->events->last_subject( $attempt_id, $event->event() ) === $event->subject() ) {
 			return true;
 		}
 
-		return ( $state['seen'][ $this->key( $event ) ] ?? 0 ) > $now - self::REPEAT_WINDOW;
-	}
-
-	/**
-	 * Keep what was just stored.
-	 *
-	 * @param array{attempt: int, steps: array<string, string>, seen: array<string, int>} $state Recorder state.
-	 * @param CheckoutEvent                                                               $event Stored event.
-	 * @param int                                                                         $now   Current time.
-	 */
-	private function remember( array $state, CheckoutEvent $event, int $now ): void {
-		if ( in_array( $event->event(), self::STEPS, true ) ) {
-			$state['steps'][ $event->event() ] = $event->subject();
-		}
-
-		$state['seen'][ $this->key( $event ) ] = $now;
-
-		$session = $this->wc_session();
-
-		if ( null !== $session ) {
-			$session->set( self::STATE_KEY, $state );
-		}
-	}
-
-	/**
-	 * Read the state of this attempt, starting afresh for a new attempt and
-	 * dropping times older than the window.
-	 *
-	 * Session data is read back as untrusted: anything not in the kept shape is ignored.
-	 *
-	 * @param int $attempt_id Current attempt.
-	 * @param int $now        Current time.
-	 * @return array{attempt: int, steps: array<string, string>, seen: array<string, int>}
-	 */
-	private function state( int $attempt_id, int $now ): array {
-		$session = $this->wc_session();
-		$stored  = null === $session ? null : $session->get( self::STATE_KEY );
-		$fresh   = array(
-			'attempt' => $attempt_id,
-			'steps'   => array(),
-			'seen'    => array(),
-		);
-
-		$stored_attempt = is_array( $stored ) ? ( $stored['attempt'] ?? null ) : null;
-
-		if ( ! is_array( $stored ) || $stored_attempt !== $attempt_id ) {
-			return $fresh;
-		}
-
-		$steps = is_array( $stored['steps'] ?? null ) ? array_filter( $stored['steps'], 'is_string' ) : array();
-		$seen  = is_array( $stored['seen'] ?? null ) ? array_filter( $stored['seen'], static fn( $time ): bool => is_int( $time ) && $time > $now - self::REPEAT_WINDOW ) : array();
-
-		return array(
-			'attempt' => $attempt_id,
-			'steps'   => $steps,
-			'seen'    => $seen,
-		);
-	}
-
-	/**
-	 * The identity of an event for the repeat window.
-	 *
-	 * @param CheckoutEvent $event Event.
-	 */
-	private function key( CheckoutEvent $event ): string {
-		return $event->event() . '|' . $event->subject() . '|' . $event->reason();
-	}
-
-	/**
-	 * The WooCommerce session, when one is loaded.
-	 */
-	private function wc_session(): ?object {
-		return function_exists( 'WC' ) && is_object( WC()->session ) ? WC()->session : null;
+		return $this->events->stored_after( $attempt_id, $event, gmdate( 'Y-m-d H:i:s', time() - self::REPEAT_WINDOW ) );
 	}
 }

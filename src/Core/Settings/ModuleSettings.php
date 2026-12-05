@@ -36,7 +36,7 @@ final class ModuleSettings {
 	 *
 	 * @var list<string>
 	 */
-	private const OPTIONAL = array( 'recovery', 'conditions', 'phone', 'multilingual' );
+	private const OPTIONAL = array( 'recovery', 'conditions', 'phone', 'multilingual', 'bumps' );
 
 	/**
 	 * Settings cached for this request.
@@ -56,6 +56,7 @@ final class ModuleSettings {
 			'conditions'   => __( 'Conditional fields', 'checkout-lift-for-woocommerce' ),
 			'phone'        => __( 'International phone field', 'checkout-lift-for-woocommerce' ),
 			'multilingual' => __( 'WPML and Polylang support', 'checkout-lift-for-woocommerce' ),
+			'bumps'        => __( 'Order bump', 'checkout-lift-for-woocommerce' ),
 		);
 
 		return array_intersect_key( $labels, array_flip( self::OPTIONAL ) );

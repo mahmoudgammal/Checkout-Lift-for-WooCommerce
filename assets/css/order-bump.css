@@ -1,0 +1,77 @@
+/**
+ * Order bump at checkout, classic and block.
+ *
+ * The offer sits above the Place order button: inside WooCommerce's payment
+ * section on the classic checkout, in front of the Place order block on the
+ * Checkout block. Spacing uses logical properties so the same rules serve
+ * right-to-left stores. The label's class is doubled so its layout outranks
+ * WooCommerce's `.woocommerce form .form-row label` without relying on which
+ * stylesheet loads last.
+ *
+ * @package SimpleCheckoutFieldsEditor
+ */
+
+.scfe-order-bump {
+	margin-block-end: 1em;
+	padding: 0.75em 1em;
+	border: 1px dashed currentColor;
+	border-radius: 4px;
+}
+
+.scfe-order-bump .scfe-order-bump__label.scfe-order-bump__label {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75em;
+	margin: 0;
+	cursor: pointer;
+}
+
+.scfe-order-bump .scfe-order-bump__input {
+	flex: none;
+	margin-block-start: 0.3em;
+}
+
+.scfe-order-bump .scfe-order-bump__image {
+	flex: none;
+}
+
+.scfe-order-bump .scfe-order-bump__image img {
+	display: block;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.scfe-order-bump .scfe-order-bump__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+	min-width: 0;
+}
+
+.scfe-order-bump .scfe-order-bump__title {
+	font-weight: 600;
+}
+
+.scfe-order-bump .scfe-order-bump__description {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+/* The list of a variable product's variations, under the offer's text. */
+.scfe-order-bump .scfe-order-bump__choice {
+	display: block;
+	max-width: 100%;
+	margin-block-start: 0.6em;
+}
+
+/* The block prints the description as text, so its line breaks are kept here. */
+.scfe-order-bump--block .scfe-order-bump__description {
+	white-space: pre-line;
+}
+
+.scfe-order-bump--block {
+	margin-block-start: 1em;
+}

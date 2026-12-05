@@ -45,6 +45,16 @@ const CheckboxControl = ( { label, checked, onChange } ) =>
 		label
 	);
 
+// A switch: the real one is a checkbox the props are spread on.
+const FormToggle = ( { checked, disabled, onChange, ...props } ) =>
+	createElement( 'input', {
+		type: 'checkbox',
+		checked: !! checked,
+		disabled,
+		onChange,
+		'aria-label': props[ 'aria-label' ],
+	} );
+
 const TextControl = ( { label, value, onChange, type } ) =>
 	createElement(
 		'label',
@@ -77,6 +87,26 @@ const SelectControl = ( { label, value, options = [], onChange } ) =>
 			'select',
 			{ value: value ?? '', onChange: ( e ) => onChange && onChange( e.target.value ) },
 			options.map( ( o ) => createElement( 'option', { key: o.value, value: o.value }, o.label ) )
+		)
+	);
+
+const RadioControl = ( { label, selected, options = [], onChange } ) =>
+	createElement(
+		'fieldset',
+		null,
+		createElement( 'legend', null, label ),
+		options.map( ( o ) =>
+			createElement(
+				'label',
+				{ key: o.value },
+				createElement( 'input', {
+					type: 'radio',
+					value: o.value,
+					checked: o.value === selected,
+					onChange: () => onChange && onChange( o.value ),
+				} ),
+				o.label
+			)
 		)
 	);
 
@@ -113,8 +143,10 @@ module.exports = {
 	CheckboxControl,
 	Flex,
 	FlexItem,
+	FormToggle,
 	Modal,
 	Notice,
+	RadioControl,
 	SelectControl,
 	Spinner,
 	TabPanel,

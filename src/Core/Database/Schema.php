@@ -33,7 +33,7 @@ final class Schema {
 	 * @return list<string>
 	 */
 	public function statements(): array {
-		return array( $this->carts(), $this->messages(), $this->attempts(), $this->events() );
+		return array( $this->carts(), $this->messages(), $this->attempts(), $this->events(), $this->bump_orders() );
 	}
 
 	/**
@@ -109,6 +109,10 @@ final class Schema {
 
 	/**
 	 * Privacy-minimized checkout attempt lifecycle.
+	 *
+	 * `device` and `country` are groups, not identifiers: phone or computer,
+	 * and a country code. Both are empty on attempts stored before schema 5,
+	 * and `country` is empty when the store cannot tell.
 	 */
 	private function attempts(): string {
 		$table = $this->tables->name( TableNames::ATTEMPTS );
@@ -118,6 +122,8 @@ final class Schema {
 			token_hash char(64) NOT NULL,
 			status varchar(20) NOT NULL DEFAULT 'open',
 			runtime varchar(16) NOT NULL DEFAULT 'classic',
+			device varchar(8) NOT NULL DEFAULT '',
+			country char(2) NOT NULL DEFAULT '',
 			currency char(3) NOT NULL DEFAULT '',
 			order_id bigint(20) unsigned NOT NULL DEFAULT 0,
 			order_total decimal(19,4) NOT NULL DEFAULT 0.0000,
@@ -155,6 +161,32 @@ final class Schema {
 			PRIMARY KEY  (id),
 			KEY attempt_id (attempt_id),
 			KEY event_created (event,created_at)
+		) {$this->charset_collate()};";
+	}
+
+	/**
+	 * Return the bump orders table.
+	 *
+	 * One row per order and bump: what the bump brought in and what was
+	 * refunded of it. No personal data; the row is tied to its checkout
+	 * attempt and goes with it.
+	 */
+	private function bump_orders(): string {
+		$table = $this->tables->name( TableNames::BUMP_ORDERS );
+
+		return "CREATE TABLE {$table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			order_id bigint(20) unsigned NOT NULL,
+			bump_id varchar(64) NOT NULL,
+			attempt_id bigint(20) unsigned NOT NULL,
+			currency char(3) NOT NULL DEFAULT '',
+			amount decimal(19,4) NOT NULL DEFAULT 0.0000,
+			refunded_amount decimal(19,4) NOT NULL DEFAULT 0.0000,
+			created_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY order_bump (order_id,bump_id),
+			KEY attempt_id (attempt_id),
+			KEY currency_created (currency,created_at)
 		) {$this->charset_collate()};";
 	}
 

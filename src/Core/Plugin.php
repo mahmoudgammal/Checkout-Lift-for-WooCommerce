@@ -117,6 +117,7 @@ final class Plugin {
 			$this->custom_order_fields_module( $checkout_fields ),
 			$this->checkout_fields_admin_module( $checkout_fields ),
 			$this->settings_module(),
+			$this->order_bump_records_module(),
 		);
 	}
 
@@ -140,6 +141,7 @@ final class Plugin {
 			$this->optional_capability_group( 'conditions.fields', 'conditions', fn() => $this->field_conditions_module( $checkout_fields ) ),
 			$this->optional_module_group( 'phone', fn() => $this->phone_module( $checkout_fields ) ),
 			$this->optional_module_group( 'multilingual', fn() => $this->multilingual_module() ),
+			$this->optional_module_group( 'bumps', fn() => $this->order_bump_module() ),
 		);
 
 		/**
@@ -409,7 +411,9 @@ final class Plugin {
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RecordingPolicy(
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings()
 			),
-			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptOrigin(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks()
+			)
 		);
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenueAnalyticsModule(
 			$tracker,
@@ -423,6 +427,10 @@ final class Plugin {
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\FrictionReport(
 					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\FrictionQuery( $tables ),
 					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\FrictionLabels( $checkout_fields )
+				),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpFigures(
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpFiguresQuery( $tables ),
+					new \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleSettings()
 				)
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RevenuePage(),
@@ -487,6 +495,113 @@ final class Plugin {
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldsAdmin\AdvancedController(
 				$checkout_fields,
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFieldsAdmin\FieldSettingsSanitizer()
+			)
+		);
+	}
+
+	/**
+	 * Compose the Order Bump screen, its endpoint and the offer on both
+	 * checkouts.
+	 *
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
+	 */
+	private function order_bump_module() {
+		$settings = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpSettings();
+		$products = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpProduct();
+		$blocks   = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks();
+		$cart     = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpCart();
+		$bumps    = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpList( $settings );
+		$offers   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOffers( $bumps, $products, $cart );
+		$price    = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpPrice();
+		$content  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpContent( $products, $price );
+		$styles   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpStyles( $offers, $this->plugin_url(), $this->version() );
+
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\OrderBumpModule(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpPage(),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RecoveryDashboard\DashboardAssets(
+				$blocks,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleSettings(),
+				$this->plugin_dir(),
+				$this->plugin_url(),
+				$this->version(),
+				array( \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpPage::SLUG )
+			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpController( $settings, new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpFormat( $products ), $bumps ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpField( $offers, $content ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpChoice(
+				$offers,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\SerializedCheckoutDataParser()
+			),
+			$styles,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBump(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBumpCart( $offers, $content ),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBumpIntegration( $offers, $this->plugin_url(), $this->version() ),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBumpPlacement( $offers, $styles )
+			),
+			$this->order_bump_tracking( $bumps, $cart ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpLines( $bumps, $price )
+		);
+	}
+
+	/**
+	 * Compose the order bump's order line marker, stored revenue and events.
+	 *
+	 * @param \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpList $bumps The store's bumps.
+	 * @param \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpCart $cart  Bumps as cart lines.
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpTracking
+	 */
+	private function order_bump_tracking( $bumps, $cart ) {
+		$tables   = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames();
+		$attempts = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptRepository( $tables );
+		$line     = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderLine( $bumps, $cart );
+
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpTracking(
+			$line,
+			$this->order_bump_recorder( $line ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpEvents(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutEventRecorder(
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\CheckoutEventRepository( $tables ),
+					$attempts,
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptSession(),
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RecordingPolicy(
+						new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings()
+					)
+				)
+			)
+		);
+	}
+
+	/**
+	 * Compose what stores an order's bump revenue.
+	 *
+	 * @param \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderLine $line The bump on an order's lines.
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderRecorder
+	 */
+	private function order_bump_recorder( $line ) {
+		$tables = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames();
+
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderRecorder(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderAmounts( $line ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderRepository( $tables ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\AttemptRepository( $tables )
+		);
+	}
+
+	/**
+	 * Compose the upkeep of stored bump revenue, which runs whether or not
+	 * the order bump is switched on.
+	 *
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
+	 */
+	private function order_bump_records_module() {
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpRecordsModule(
+			$this->order_bump_recorder(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderLine(
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpList(
+						new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpSettings()
+					),
+					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpCart()
+				)
 			)
 		);
 	}

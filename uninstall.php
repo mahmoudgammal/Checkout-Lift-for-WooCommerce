@@ -39,6 +39,7 @@ delete_option( 'scfe_db_version' );
 delete_option( 'scfe_privacy' );
 delete_option( 'scfe_recovery' );
 delete_option( 'scfe_modules' );
+delete_option( 'scfe_order_bump' );
 delete_option( 'scfe_block_width_migration' );
 // Checkout Lift Pro: the version of its revenue table (dropped below), so a
 // reinstall creates the table again, and the recovery email opt-out list.
@@ -48,6 +49,6 @@ delete_option( 'scfe_pro_suppression_key' );
 
 global $wpdb;
 
-foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_attributions', 'scfe_email_suppressions' ) as $scfe_table ) {
+foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_attributions', 'scfe_email_suppressions' ) as $scfe_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $scfe_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifiers cannot be bound, and the name is built from a hardcoded suffix plus the site prefix.
 }

@@ -9,7 +9,6 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics;
 
-use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\CheckoutBlocks;
 use WC_Order;
 
 /**
@@ -29,7 +28,7 @@ final class AttemptTracker {
 	 * @param AttemptSession          $session  Session token.
 	 * @param PlacedOrderFacts        $facts    Placed-order fact calculator.
 	 * @param RecordingPolicy         $policy   Who and what is recorded.
-	 * @param CheckoutBlocks          $blocks   Runtime detector.
+	 * @param AttemptOrigin           $origin   Checkout, device and country of the request.
 	 */
 	public function __construct(
 		private AttemptRepository $attempts,
@@ -37,7 +36,7 @@ final class AttemptTracker {
 		private AttemptSession $session,
 		private PlacedOrderFacts $facts,
 		private RecordingPolicy $policy,
-		private CheckoutBlocks $blocks
+		private AttemptOrigin $origin
 	) {
 	}
 
@@ -106,7 +105,7 @@ final class AttemptTracker {
 	private function start(): void {
 		$this->attempts->start(
 			$this->session->hash(),
-			$this->blocks->in_use() ? 'blocks' : 'classic',
+			$this->origin->of_request(),
 			function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : '',
 			$this->cart_value()
 		);

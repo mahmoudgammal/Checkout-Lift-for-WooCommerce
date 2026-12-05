@@ -17,6 +17,7 @@ import SettingsScreen from '../settings';
 import { formatMoney } from './format';
 import RevenueDashboard from './RevenueDashboard';
 import RecoveryUpgrade from './RecoveryUpgrade';
+import OrderBump from './OrderBump';
 
 function Overview() {
 	const [ data, setData ] = useState( null );
@@ -68,6 +69,7 @@ const roots = [
 	[ 'scfe-checkout-fields', <FieldsEditor key="fields" /> ],
 	[ 'scfe-settings', <SettingsScreen key="settings" enabled={ window.scfe_admin?.modules || {} } /> ],
 	[ 'scfe-revenue-analytics', <RevenueDashboard key="revenue" /> ],
+	[ 'scfe-order-bump', <OrderBump key="bump" /> ],
 ];
 
 roots.forEach( ( [ id, element ] ) => {

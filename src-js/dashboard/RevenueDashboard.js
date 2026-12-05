@@ -10,6 +10,7 @@ import { __ } from '@wordpress/i18n';
 import { Notice, Spinner } from '@wordpress/components';
 
 import CheckoutHealth from './CheckoutHealth';
+import OrderBumpFigures from './OrderBumpFigures';
 import { formatMoney } from './format';
 
 const PATH = '/scfe/v1/revenue/overview';
@@ -73,7 +74,8 @@ export default function RevenueDashboard() {
 			</div>
 			<Funnel totals={ totals } />
 			<CheckoutHealth friction={ data.friction } placementRate={ totals.placement_rate } />
-			{ AddonAnalytics ? <AddonAnalytics currency={ data.filters.currency } /> : <div className="scfe-card scfe-revenue-upgrade"><div><strong>{ __( 'Turn abandoned checkout value into recovered orders', 'checkout-lift-for-woocommerce' ) }</strong><p>{ __( 'A separate add-on can automate recovery and add deeper reporting.', 'checkout-lift-for-woocommerce' ) }</p></div><a className="button button-primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</a></div> }
+			<OrderBumpFigures bump={ data.bump } currency={ data.filters.currency } />
+			{ AddonAnalytics ? <AddonAnalytics currency={ data.filters.currency } bumpsOn={ !! data.bump } /> : <div className="scfe-card scfe-revenue-upgrade"><div><strong>{ __( 'Turn abandoned checkout value into recovered orders', 'checkout-lift-for-woocommerce' ) }</strong><p>{ __( 'A separate add-on can automate recovery and add deeper reporting.', 'checkout-lift-for-woocommerce' ) }</p></div><a className="button button-primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</a></div> }
 		</> }
 	</div>;
 }

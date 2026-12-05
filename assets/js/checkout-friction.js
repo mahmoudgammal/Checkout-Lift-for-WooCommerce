@@ -5,6 +5,10 @@
  * never sends the order. This script reports, to the plugin's own route:
  *
  * - the payment method chosen, when it changes;
+ * - the shipping rate shown as chosen for the first package, when it changes.
+ *   The server records a rate the shopper picks; the one already selected
+ *   when checkout opens reaches it only from here, as the classic checkout
+ *   posts it with its first refresh;
  * - Place order pressed when the block stopped it, with the field ids that
  *   showed an error, and whether each field was empty (`required`) or not
  *   (`invalid`). Field values are never read beyond being empty or not, and
@@ -32,6 +36,7 @@
 	var timer = null;
 	var lastSent = 0;
 	var lastPayment = '';
+	var lastShipping = '';
 	var lastStatus = '';
 	var stopped = false;
 
@@ -121,6 +126,26 @@
 		}
 	}
 
+	function chosenRate() {
+		var cart = store( 'wc/store/cart' );
+		var packages = cart && cart.getShippingRates ? cart.getShippingRates() || [] : [];
+		var rates = packages[ 0 ] && packages[ 0 ].shipping_rates ? packages[ 0 ].shipping_rates : [];
+		var chosen = rates.filter( function ( rate ) {
+			return rate && rate.selected;
+		} )[ 0 ];
+
+		return chosen && 'string' === typeof chosen.rate_id ? chosen.rate_id : '';
+	}
+
+	function watchShipping() {
+		var rate = chosenRate();
+
+		if ( '' !== rate && rate.length <= 64 && rate !== lastShipping ) {
+			lastShipping = rate;
+			add( { event: 'shipping_chosen', subject: rate, reason: '' } );
+		}
+	}
+
 	// The block goes from `before_processing` straight back to `idle` when it
 	// stops Place order itself; when it lets the order through it goes on to
 	// `processing`. The errors become visible in a later store update than the
@@ -156,6 +181,7 @@
 
 	window.wp.data.subscribe( function () {
 		watchPayment();
+		watchShipping();
 		watchPlaceOrder();
 	} );
 }() );

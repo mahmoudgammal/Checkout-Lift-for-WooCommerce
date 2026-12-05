@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,7 +61,20 @@ When checkout recording is enabled, the plugin also measures a privacy-minimized
 * **Pro analytics** adds 90-day and custom ranges, checkout and outcome filters, comparisons, recognized revenue, recovery attribution, and CSV breakdowns
 * **No external analytics service** and no invented historical backfill; reporting starts with measured activity
 
-The separately installed **Pro add-on** adds Google Places Address Autocomplete, Date, Time, DateTime, File Upload, Fee, and Repeater fields; cart/payment/shipping conditions; a four-email recovery sequence; secure cart resume; and advanced revenue analytics. Lite does not ship or load those implementations, and its settings show one contextual upgrade prompt instead of locked controls.
+The separately installed **Pro add-on** adds Google Places Address Autocomplete, Date, Time, DateTime, File Upload, Fee, and Repeater fields; cart/payment/shipping conditions; up to ten order bumps with discounts and cart rules; a four-email recovery sequence; secure cart resume; and advanced revenue analytics. Lite does not ship or load those implementations, and its settings show one contextual upgrade prompt instead of locked controls.
+
+= Order bump =
+
+Offer one more product just above the Place order button. The shopper adds it with one tick, without leaving the checkout. Works on Classic Checkout and the Checkout block.
+
+* **One product**, simple or with variations; the shopper picks the variation in the offer
+* **Your title, description and image**
+* **Not offered** when the product is already in the cart, cannot be bought, is out of stock or on backorder
+* **An ordinary order line**: stock, tax, coupons, refunds and emails are WooCommerce's own
+* **Revenue Analytics** shows checkouts that saw the offer, acceptances, orders with the bump and bump revenue after refunds, tax included
+* **Off switch** under Checkout Lift → Settings removes the offer and its assets
+
+A Checkout block placed on a page other than the store's checkout page still shows the offer, but records no figures for it.
 
 = Built for privacy =
 
@@ -73,6 +86,7 @@ Recovery is off until you turn it on, and how it behaves is yours to decide:
 * full support for WordPress's **personal data export and erasure** tools for recovery/contact records
 * recovery records and analytics stay on your server; Pro's optional Google Places feature sends address-search requests from the shopper's browser to Google when enabled
 * analytics attempts contain a random-token hash and operational/revenue facts only, and use the same retention period as recovery records; with recording on, every checkout visit by a shopper is counted this way, whether or not they tick the consent box
+* for each checkout attempt the plugin also stores a device class (mobile or desktop) and, when the store's own WooCommerce geolocation can tell, a two-letter country code. The IP address and user-agent are read on the store's server to work these out and are not stored. No lookup is sent to an outside service
 * checkout health events record which field failed and why (left empty, not accepted, refused, other), the chosen shipping and payment method ids, and when Place order was pressed; never what the shopper typed. They are deleted with their attempt
 
 = External service: Google Maps Platform =
@@ -95,6 +109,7 @@ After activating, look for **Checkout Lift** in the admin menu:
 
 * **Checkout Lift → Checkout Fields** — the field editor and import/export/reset tools
 * **Checkout Lift → Recovery** — captured checkouts and recovery results
+* **Checkout Lift → Order Bump** — the list of order bumps and each bump's page: product, text, image and preview
 * **Checkout Lift → Revenue Analytics** — Lite checkout funnel and potential abandoned value; Pro adds recognized revenue, recovery attribution, comparisons, and detailed filters
 * **Checkout Lift → Settings** — module switches, checkout experience, recovery, and privacy settings
 
@@ -136,7 +151,7 @@ Yes. The plugin works through WooCommerce's own hooks and filters rather than re
 
 = Where does the data go? =
 
-Recovery records and privacy-minimized revenue analytics stay in your own database. Lite does not send recovery emails. When the separately installed Pro add-on is active, recovery emails are sent by the merchant's WordPress installation. Analytics does not copy contact details, addresses, cart contents, IP addresses, or user-agent strings. If Pro Address Autocomplete is enabled, the shopper's browser loads Google Maps Platform and sends address or location requests to Google under Google's terms and privacy policy. The plugin does not include its own external analytics service.
+Recovery records and privacy-minimized revenue analytics stay in your own database. Lite does not send recovery emails. When the separately installed Pro add-on is active, recovery emails are sent by the merchant's WordPress installation. Analytics does not copy contact details, addresses, cart contents, IP addresses, or user-agent strings. For each checkout attempt the plugin also stores a device class (mobile or desktop) and, when the store's own WooCommerce geolocation can tell, a two-letter country code. The IP address and user-agent are read on the store's server to work these out and are not stored. No lookup is sent to an outside service. If Pro Address Autocomplete is enabled, the shopper's browser loads Google Maps Platform and sends address or location requests to Google under Google's terms and privacy policy. The plugin does not include its own external analytics service.
 
 = How long is a captured checkout kept? =
 
@@ -149,6 +164,10 @@ That is your decision for recovery/contact data, and the plugin makes it explici
 = Does Lite send reminder emails? =
 
 No. Lite records eligible unfinished checkouts and shows their potential cart value. Automated recovery emails and protected cart-resume links require the separately installed Pro add-on.
+
+= Do coupons apply to an order bump? =
+
+Yes, as to any product. A Pro discount is applied first, then the coupon.
 
 = Can a customer's browser fake an order total? =
 
@@ -181,6 +200,15 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 7. Lite Revenue Analytics, with date and currency filters, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
+
+= 1.3.0 =
+* New: Order bump. Offer one product above the Place order button on Classic Checkout and the Checkout block; the shopper adds it with one tick. Simple and variable products, your own title, description and image, and its figures on Revenue Analytics
+* New: The Order Bump screen lists your order bumps with their product, an on/off switch and their dates; each bump opens on its own page with a live preview
+* New: For each checkout attempt Revenue Analytics also stores a device class (mobile or desktop) and, when WooCommerce's own geolocation can tell, a two-letter country code. The IP address and user-agent are not stored, and no outside lookup is made
+* Fix: On WooCommerce 11.3 the Checkout block could refuse an order with "Your cart changed during checkout" while checkout events were being recorded. Recording no longer writes to the shopper's session
+* Fix: Checkout events sent about two seconds apart were sometimes refused (HTTP 429)
+* Fix: Core field labels you never changed now follow the site language. Before, a store saved in English kept English labels after switching language
+* Fix: After an update, the database tables are brought up to date on the first request of any kind, not only on the first admin page
 
 = 1.2.2 =
 * New: The phone field works on the Checkout block: country flag and dial code, validation for the chosen country shown in the block's own error style, and the number saved with its country code. Before, flags and validation worked on Classic Checkout only
@@ -265,6 +293,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds the order bump on both checkouts, and fixes "Your cart changed during checkout" on the Checkout block with WooCommerce 11.3. Revenue Analytics now also stores a device class and country per checkout attempt, never the IP address.
 
 = 1.2.2 =
 Fixes the field editor on Checkout block stores, where 1.2.1 changed field widths by itself: a width you type now stays. Adds the phone field with flags and validation to the Checkout block. If you saved widths with 1.2.1, check them once.

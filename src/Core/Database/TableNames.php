@@ -39,12 +39,17 @@ final class TableNames {
 	public const EVENTS = 'scfe_checkout_events';
 
 	/**
+	 * Revenue of accepted order bumps, one row per order and bump.
+	 */
+	public const BUMP_ORDERS = 'scfe_bump_orders';
+
+	/**
 	 * Return every table this plugin owns.
 	 *
 	 * @return list<string> Unprefixed table names.
 	 */
 	public static function all(): array {
-		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS, self::EVENTS );
+		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS, self::EVENTS, self::BUMP_ORDERS );
 	}
 
 	/**

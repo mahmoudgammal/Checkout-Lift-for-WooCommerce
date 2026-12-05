@@ -11,6 +11,7 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldsAdmin;
 
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Admin\AdminMenu;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository;
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\DefaultFieldLabels;
 use DesignTich\SimpleCheckoutFieldsEditor\Modules\Admin\AdminCheckoutFields;
 use DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFieldsAdmin\FieldSettingsSanitizer;
 use UnexpectedValueException;
@@ -208,7 +209,8 @@ final class FieldsController {
 		}
 
 		try {
-			$settings = $this->sanitizer->sanitize( $this->payload->to_storage( $submitted ) );
+			// A core field's label left as offered is not stored, so it keeps following the site's language.
+			$settings = ( new DefaultFieldLabels() )->without_defaults( $this->sanitizer->sanitize( $this->payload->to_storage( $submitted ) ) );
 		} catch ( UnexpectedValueException $exception ) {
 			return new WP_Error(
 				'scfe_invalid_fields',

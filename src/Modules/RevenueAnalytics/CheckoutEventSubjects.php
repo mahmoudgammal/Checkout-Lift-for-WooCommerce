@@ -13,11 +13,12 @@ use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository
 use DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFields\BlocksCustomFields;
 
 /**
- * Turns the field or payment method an event names into a stored subject,
- * and refuses what it cannot vouch for.
+ * Turns the field, payment method or shipping rate an event names into a
+ * stored subject, and refuses what it cannot vouch for.
  *
  * Posted forms and the browser are untrusted: a field must be one of the
- * checkout's fields and a payment method one of the store's gateways. The block names a field by
+ * checkout's fields, a payment method one of the store's gateways, and a
+ * shipping rate the one the session holds as chosen. The block names a field by
  * its address group and field id (`shipping_first_name`, or
  * `shipping_scfe/custom-amv1sv9sh` for this plugin's fields); this plugin's
  * fields are stored under their settings key, as the classic checkout stores
@@ -68,6 +69,21 @@ final class CheckoutEventSubjects {
 		}
 
 		return in_array( $method, array_map( 'strval', array_keys( WC()->payment_gateways()->payment_gateways() ) ), true );
+	}
+
+	/**
+	 * Whether a shipping rate is the one WooCommerce holds as chosen for the
+	 * first package of this session's cart, the package the classic checkout
+	 * is read for.
+	 *
+	 * @param string $rate_id Rate id, such as `flat_rate:1`.
+	 */
+	public function is_chosen_rate( string $rate_id ): bool {
+		$session = function_exists( 'WC' ) ? WC()->session : null;
+		$chosen  = is_object( $session ) ? $session->get( 'chosen_shipping_methods', array() ) : array();
+		$first   = is_array( $chosen ) ? reset( $chosen ) : false;
+
+		return '' !== $rate_id && is_string( $first ) && $first === $rate_id;
 	}
 
 	/**
