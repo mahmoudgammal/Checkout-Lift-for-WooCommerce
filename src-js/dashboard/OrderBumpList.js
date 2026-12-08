@@ -50,24 +50,22 @@ function OpenLink( { id, onOpen, children } ) {
 
 /**
  * The order bumps in the order checkout offers them. Switching a bump on or
- * off, moving or deleting one, and the choice of how many are shown are
- * saved at once; a failed save puts the list back as it was. A bump is
- * deleted only once the merchant confirms. With Pro every bump, Lite's
+ * off, moving or deleting one are saved at once; a failed save puts the
+ * list back as it was. A bump is deleted only once the merchant confirms. With Pro every bump, Lite's
  * included, can be deleted; Lite alone keeps its one bump. While Lite's bump
  * is not saved, adding a bump fills it first, with or without Pro.
  *
  * @param {Object}      props          Component props.
  * @param {Object[]}    props.rows     Bumps, Lite's first.
  * @param {Object|null} props.more     Pro's list API, or null without Pro.
- * @param {string}      props.show     How many bumps one checkout shows (Pro).
  * @param {Function}    props.onOpen   Opens a bump's edit page, or NEW.
  * @param {Function}    props.onToggle Saves a bump switched on or off.
  * @param {Function}    props.onMove   Saves one of Pro's bumps moved by -1 or 1.
  * @param {Function}    props.onRemove Deletes a bump.
- * @param {Function}    props.onShow   Saves how many bumps one checkout shows.
+ * @param {Object}      props.children Shown under the list: the archive of deleted bumps.
  * @return {JSX.Element} List page.
  */
-export default function BumpList( { rows, more, show, onOpen, onToggle, onMove, onRemove, onShow } ) {
+export default function BumpList( { rows, more, onOpen, onToggle, onMove, onRemove, children } ) {
 	const [ busy, setBusy ] = useState( false );
 	const [ notice, setNotice ] = useState( null );
 	const [ upgrade, setUpgrade ] = useState( false );
@@ -117,7 +115,6 @@ export default function BumpList( { rows, more, show, onOpen, onToggle, onMove, 
 
 			{ upgrade && <MoreBumpsUpgrade /> }
 			{ full && <p className="scfe-bump-list__note">{ __( 'This store has ten order bumps, the most it can have. Delete one to add another.', 'checkout-lift-for-woocommerce' ) }</p> }
-			{ more && <more.ShowChoice show={ show } disabled={ busy } onChange={ ( choice ) => saving( () => onShow( choice ), __( 'Saved.', 'checkout-lift-for-woocommerce' ) ) } /> }
 			{ notice && <Notice status={ notice.status } onRemove={ () => setNotice( null ) }>{ notice.text }</Notice> }
 
 			<table className="scfe-table scfe-bump-table">
@@ -175,13 +172,15 @@ export default function BumpList( { rows, more, show, onOpen, onToggle, onMove, 
 			{ deleting && (
 				<BumpConfirm
 					title={ sprintf( deleteTitle, bumpName( deleting ) ) }
-					text={ __( 'The order bump and its settings are removed. This cannot be undone.', 'checkout-lift-for-woocommerce' ) }
+					text={ __( 'The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below.', 'checkout-lift-for-woocommerce' ) }
 					confirmLabel={ __( 'Delete order bump', 'checkout-lift-for-woocommerce' ) }
 					isDestructive
 					onConfirm={ () => remove( deleting ) }
 					onCancel={ () => setDeleting( null ) }
 				/>
 			) }
+
+			{ children }
 		</div>
 	);
 }

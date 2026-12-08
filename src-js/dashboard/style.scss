@@ -947,6 +947,10 @@ body.scfe-admin.wp-admin {
 	text-align: end;
 }
 
+.scfe-bump-archive {
+	margin-top: calc(var(--scfe-gap) * 2);
+}
+
 .scfe-bump-flag {
 	display: inline-block;
 	margin-inline-start: 8px;

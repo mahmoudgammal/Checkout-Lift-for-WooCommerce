@@ -45,11 +45,15 @@ final class BumpController {
 	 * @param BumpSettings $settings Stored bump.
 	 * @param BumpFormat   $format   A bump as the screen sends and receives it.
 	 * @param BumpList     $bumps    The store's bumps, to find a product another offers.
+	 * @param BumpArchive  $archive  Deleted bumps, kept for their figures.
+	 * @param BumpRecords  $records  Stored figures, moved to the archived bump.
 	 */
 	public function __construct(
 		private BumpSettings $settings,
 		private BumpFormat $format,
-		private BumpList $bumps
+		private BumpList $bumps,
+		private BumpArchive $archive,
+		private BumpRecords $records
 	) {
 	}
 
@@ -170,7 +174,11 @@ final class BumpController {
 			);
 		}
 
-		if ( ! $this->settings->delete() || ! $this->extra_deleted() ) {
+		// Off first, then the add-on's fields, then its figures to the archive,
+		// then the bump: a step that fails leaves the bump saved and off, so
+		// checkout never offers it half removed and deleting it again finishes
+		// the job.
+		if ( ! $this->settings->switch_off() || ! $this->extra_deleted() || ! $this->archived() || ! $this->settings->delete() || ! $this->archive->finish() ) {
 			return new WP_Error(
 				'scfe_delete_failed',
 				__( 'The order bump could not be deleted. Try again.', 'checkout-lift-for-woocommerce' ),
@@ -179,6 +187,21 @@ final class BumpController {
 		}
 
 		return $this->response();
+	}
+
+	/**
+	 * Keep the saved bump in the archive and move its figures to the id it
+	 * is kept under, so a bump saved later starts its own (owner decision,
+	 * 2026-12-06). A bump never saved has nothing to keep.
+	 */
+	private function archived(): bool {
+		if ( ! $this->settings->saved() ) {
+			return true;
+		}
+
+		$id = $this->archive->begin( $this->settings->bump() );
+
+		return '' !== $id && $this->records->move( BumpSettings::BUMP_ID, $id );
 	}
 
 	/**

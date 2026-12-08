@@ -13,9 +13,11 @@ import { Notice, Spinner } from '@wordpress/components';
 
 import BumpList from './OrderBumpList';
 import BumpEditor from './OrderBumpEditor';
+import BumpArchive from './OrderBumpArchive';
 import { MAIN, NEW, address, openBump, storedValues } from './orderBumpData';
 
 const PATH = '/scfe/v1/order-bump';
+const ARCHIVE_PATH = '/scfe/v1/order-bump/archive';
 
 /**
  * Move one entry of a list by one place.
@@ -53,9 +55,11 @@ function fresh( main, more ) {
 /**
  * Order Bump screen. Lite stores the first bump; Pro, when active, adds a
  * list of further bumps through `window.scfe_admin_extensions.OrderBumps`
- * (`MOST`, `load()`, `save( bumps, show )`, `blank()` and `ShowChoice`).
+ * (`MOST`, `load()`, `save( bumps, show )` and `blank()`). How many bumps one
+ * checkout shows is chosen on the Settings screen.
  * Lite's bump is listed once saved; with Pro it can be deleted, and the next
- * bump added takes its place first.
+ * bump added takes its place first. A deleted bump is kept in the archive
+ * under the list, its figures with it, until it is deleted for good.
  *
  * @return {JSX.Element} Screen.
  */
@@ -64,16 +68,19 @@ export default function OrderBump() {
 	const [ main, setMain ] = useState( null );
 	// Pro's bumps and how many one checkout shows; null without Pro.
 	const [ list, setList ] = useState( null );
+	// Deleted bumps, kept for their figures.
+	const [ archive, setArchive ] = useState( [] );
 	const [ error, setError ] = useState( '' );
 	const [ open, setOpen ] = useState( openBump );
 	// Changes when another page opens, so an edit page starts afresh.
 	const [ visit, setVisit ] = useState( 0 );
 
 	useEffect( () => {
-		Promise.all( [ apiFetch( { path: PATH } ), more ? more.load() : null ] )
-			.then( ( [ first, further ] ) => {
+		Promise.all( [ apiFetch( { path: PATH } ), more ? more.load() : null, apiFetch( { path: ARCHIVE_PATH } ) ] )
+			.then( ( [ first, further, archived ] ) => {
 				setMain( first );
 				setList( further );
+				setArchive( archived );
 			} )
 			.catch( ( failed ) => setError( failed.message ) );
 
@@ -114,7 +121,19 @@ export default function OrderBump() {
 		return saved;
 	} );
 
-	const deleteMain = () => apiFetch( { path: PATH, method: 'DELETE' } ).then( setMain );
+	// A delete that fails can leave the bump switched off: the row is read again
+	// to show it as kept, and the error still reaches the list.
+	// A deleted bump joins the archive; a failed read leaves the archive as
+	// shown, since the delete itself went through.
+	const archived = ( result ) => apiFetch( { path: ARCHIVE_PATH } ).then( setArchive, () => {} ).then( () => result );
+
+	const purge = ( id ) => apiFetch( { path: `${ ARCHIVE_PATH }/${ id }`, method: 'DELETE' } ).then( setArchive );
+
+	const deleteMain = () => apiFetch( { path: PATH, method: 'DELETE' } ).then( setMain, ( failed ) =>
+		apiFetch( { path: PATH } ).then( setMain, () => {} ).then( () => {
+			throw failed;
+		} )
+	);
 
 	const toggle = ( id, enabled ) => {
 		if ( MAIN === id ) {
@@ -179,12 +198,12 @@ export default function OrderBump() {
 		<BumpList
 			rows={ rows }
 			more={ more }
-			show={ list?.show }
 			onOpen={ go }
 			onToggle={ toggle }
 			onMove={ ( id, by ) => saveList( moved( list.bumps, at( id ), by ) ) }
-			onRemove={ ( id ) => ( MAIN === id ? deleteMain() : saveList( list.bumps.filter( ( bump ) => bump.id !== id ) ) ) }
-			onShow={ ( show ) => saveList( list.bumps, show ) }
-		/>
+			onRemove={ ( id ) => ( MAIN === id ? deleteMain() : saveList( list.bumps.filter( ( bump ) => bump.id !== id ) ) ).then( archived ) }
+		>
+			<BumpArchive entries={ archive } onPurge={ purge } />
+		</BumpList>
 	);
 }

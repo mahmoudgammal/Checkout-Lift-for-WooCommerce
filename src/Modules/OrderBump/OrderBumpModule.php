@@ -26,20 +26,22 @@ final class OrderBumpModule implements Module {
 	/**
 	 * Create the module.
 	 *
-	 * @param BumpPage          $page       Order Bump screen.
-	 * @param DashboardAssets   $assets     Admin bundle, on that screen only.
-	 * @param BumpController    $controller Protected settings endpoint.
-	 * @param ClassicBumpField  $field      The offer on the classic checkout.
-	 * @param ClassicBumpChoice $choice     The shopper's answer on the classic checkout.
-	 * @param BumpStyles        $styles     Stylesheet, on the checkout page only.
-	 * @param BlocksBump        $blocks     The offer on the Checkout block.
-	 * @param BumpTracking      $tracking   Order line marker, stored revenue and events.
-	 * @param BumpLines         $lines      Bump lines at their offer price, one unit each.
+	 * @param BumpPage              $page       Order Bump screen.
+	 * @param DashboardAssets       $assets     Admin bundle, on that screen only.
+	 * @param BumpController        $controller Protected settings endpoint.
+	 * @param BumpArchiveController $archive    Protected endpoint of deleted bumps.
+	 * @param ClassicBumpField      $field      The offer on the classic checkout.
+	 * @param ClassicBumpChoice     $choice     The shopper's answer on the classic checkout.
+	 * @param BumpStyles            $styles     Stylesheet, on the checkout page only.
+	 * @param BlocksBump            $blocks     The offer on the Checkout block.
+	 * @param BumpTracking          $tracking   Order line marker, stored revenue and events.
+	 * @param BumpLines             $lines      Bump lines at their offer price, one unit each.
 	 */
 	public function __construct(
 		private BumpPage $page,
 		private DashboardAssets $assets,
 		private BumpController $controller,
+		private BumpArchiveController $archive,
 		private ClassicBumpField $field,
 		private ClassicBumpChoice $choice,
 		private BumpStyles $styles,
@@ -67,6 +69,7 @@ final class OrderBumpModule implements Module {
 		add_action( 'admin_enqueue_scripts', array( $this->page, 'enqueue_media' ) );
 		add_action( 'admin_enqueue_scripts', array( $this->assets, 'enqueue' ) );
 		add_action( 'rest_api_init', array( $this->controller, 'register_routes' ) );
+		add_action( 'rest_api_init', array( $this->archive, 'register_routes' ) );
 
 		add_action( 'wp_enqueue_scripts', array( $this->styles, 'enqueue_on_checkout' ) );
 		add_action( 'woocommerce_review_order_before_submit', array( $this->field, 'render' ) );

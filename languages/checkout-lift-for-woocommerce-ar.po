@@ -1298,7 +1298,7 @@ msgstr "القيم الظاهرة كمختارة للخصائص التي يتر�
 msgid "The offer could not be updated. Please try again."
 msgstr "تعذر تحديث العرض. يرجى المحاولة مرة أخرى."
 
-#: src/Modules/OrderBump/BumpController.php:144
+#: src/Modules/OrderBump/BumpController.php:148
 msgid "The order bump could not be saved. Try again."
 msgstr "تعذر حفظ العرض الإضافي. حاول مرة أخرى."
 
@@ -1439,7 +1439,7 @@ msgstr "معرّف العرض الإضافي."
 msgid "Order bumps shown to this cart, in the merchant's order."
 msgstr "العروض الإضافية المعروضة لهذه السلة، بالترتيب الذي حدّده التاجر."
 
-#: src/Modules/OrderBump/BumpController.php:128
+#: src/Modules/OrderBump/BumpController.php:132
 msgid "Another order bump already offers this product. Choose another product."
 msgstr "يوجد عرض إضافي آخر يقدّم هذا المنتج بالفعل. اختر منتجًا آخر."
 
@@ -1448,7 +1448,7 @@ msgid "An offer from checkout is added once. To buy more, add the product from i
 msgstr "يُضاف العرض من صفحة الدفع مرة واحدة. لشراء كمية أكبر، أضف المنتج من صفحته."
 
 #. translators: %s: names of the values left out, separated by commas.
-#: src/Modules/OrderBump/BumpController.php:111
+#: src/Modules/OrderBump/BumpController.php:115
 #, php-format
 msgid "The order bump was sent without these values: %s. Reload the page and try again."
 msgstr "أُرسل العرض الإضافي بدون هذه القيم: %s. أعد تحميل الصفحة وحاول مرة أخرى."
@@ -1497,6 +1497,7 @@ msgstr "حذف «%s»؟"
 msgid "Show “%s” on checkout"
 msgstr "إظهار «%s» في صفحة إتمام الطلب"
 
+#: build/dashboard.js:1
 #: build/dashboard.js:2
 msgid "Order bumps"
 msgstr "العروض الإضافية"
@@ -1513,7 +1514,7 @@ msgstr "اعرض منتجات إضافية فوق زر تأكيد الطلب. ي
 msgid "This store has ten order bumps, the most it can have. Delete one to add another."
 msgstr "في هذا المتجر عشرة عروض إضافية، وهو الحد الأقصى. احذف عرضًا لتضيف غيره."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:1
 msgid "Saved."
 msgstr "تم الحفظ."
 
@@ -1548,10 +1549,6 @@ msgstr "تم حفظ الترتيب الجديد."
 #: build/dashboard.js:2
 msgid "Delete"
 msgstr "حذف"
-
-#: build/dashboard.js:2
-msgid "The order bump and its settings are removed. This cannot be undone."
-msgstr "سيُحذف العرض الإضافي وإعداداته. لا يمكن التراجع عن ذلك."
 
 #: build/dashboard.js:2
 msgid "Delete order bump"
@@ -1617,14 +1614,56 @@ msgstr "تغييراتك على هذا العرض الإضافي غير محفو
 msgid "Leave without saving"
 msgstr "المغادرة بدون حفظ"
 
-#: src/Modules/OrderBump/BumpController.php:168
+#: src/Modules/OrderBump/BumpController.php:172
 msgid "This order bump cannot be deleted. Switch it off to stop offering it."
 msgstr "لا يمكن حذف هذا العرض الإضافي. أوقفه لتتوقف عن عرضه."
 
-#: src/Modules/OrderBump/BumpController.php:176
+#: src/Modules/OrderBump/BumpController.php:184
 msgid "The order bump could not be deleted. Try again."
 msgstr "تعذّر حذف العرض الإضافي. حاول مرة أخرى."
 
 #: build/dashboard.js:2
 msgid "No order bumps yet. Add one to offer it on checkout."
 msgstr "لا توجد عروض إضافية بعد. أضف عرضًا ليظهر في صفحة الدفع."
+
+#: src/Modules/OrderBump/BumpArchiveController.php:102
+msgid "This order bump is not in the archive. Reload the page."
+msgstr "هذا العرض الإضافي غير موجود في الأرشيف. أعد تحميل الصفحة."
+
+#: src/Modules/OrderBump/BumpArchiveController.php:112
+msgid "The order bump’s figures could not be deleted. Try again."
+msgstr "تعذّر حذف أرقام العرض الإضافي. حاول مرة أخرى."
+
+#: build/dashboard.js:2
+msgid "The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below."
+msgstr "سيُزال العرض الإضافي من هذه القائمة ولن يُعرض بعد الآن. ستبقى أرقامه في تحليلات الإيرادات، وسيُحفظ في الأرشيف بالأسفل."
+
+#. translators: %s: name of the deleted order bump.
+#: build/dashboard.js:2
+#, js-format
+msgid "Delete “%s” for good?"
+msgstr "حذف «%s» نهائيًا؟"
+
+#: build/dashboard.js:2
+msgid "Archive"
+msgstr "الأرشيف"
+
+#: build/dashboard.js:2
+msgid "Deleted order bumps. Their figures stay in Revenue Analytics until you delete them for good."
+msgstr "العروض الإضافية المحذوفة. تبقى أرقامها في تحليلات الإيرادات حتى تحذفها نهائيًا."
+
+#: build/dashboard.js:2
+msgid "Deleted"
+msgstr "تاريخ الحذف"
+
+#: build/dashboard.js:2
+msgid "Delete permanently"
+msgstr "حذف نهائي"
+
+#: build/dashboard.js:2
+msgid "Its figures are removed from Revenue Analytics. Orders are not changed. This cannot be undone."
+msgstr "ستُحذف أرقامه من تحليلات الإيرادات. الطلبات لن تتغير. لا يمكن التراجع عن ذلك."
+
+#: build/dashboard.js:2
+msgid "The order bump and its figures are deleted."
+msgstr "تم حذف العرض الإضافي وأرقامه."

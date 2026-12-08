@@ -123,6 +123,28 @@ final class BumpSettings {
 	}
 
 	/**
+	 * Stop offering the bump at checkout, recorded as a change now. A bump
+	 * already off, or never saved, is left as it is.
+	 */
+	public function switch_off(): bool {
+		$bump = $this->bump();
+
+		if ( ! $bump['enabled'] ) {
+			return true;
+		}
+
+		return $this->store(
+			array_merge(
+				$bump,
+				array(
+					'enabled'     => false,
+					'modified_at' => BumpDates::now(),
+				)
+			)
+		);
+	}
+
+	/**
 	 * Remove the stored bump, so the store has it switched off and empty as
 	 * if it never saved one. A store with nothing stored has nothing to remove.
 	 */

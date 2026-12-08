@@ -515,6 +515,8 @@ final class Plugin {
 		$price    = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpPrice();
 		$content  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpContent( $products, $price );
 		$styles   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpStyles( $offers, $this->plugin_url(), $this->version() );
+		$archive  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpArchive();
+		$records  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpRecords( new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames() );
 
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\OrderBumpModule(
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpPage(),
@@ -526,7 +528,8 @@ final class Plugin {
 				$this->version(),
 				array( \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpPage::SLUG )
 			),
-			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpController( $settings, new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpFormat( $products ), $bumps ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpController( $settings, new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpFormat( $products ), $bumps, $archive, $records ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpArchiveController( $archive, $records, $bumps ),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpField( $offers, $content ),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpChoice(
 				$offers,

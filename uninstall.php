@@ -40,6 +40,7 @@ delete_option( 'scfe_privacy' );
 delete_option( 'scfe_recovery' );
 delete_option( 'scfe_modules' );
 delete_option( 'scfe_order_bump' );
+delete_option( 'scfe_order_bump_archive' );
 delete_option( 'scfe_block_width_migration' );
 // Checkout Lift Pro: the version of its revenue table (dropped below), so a
 // reinstall creates the table again, and the recovery email opt-out list.

@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -201,6 +201,11 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.3.1 =
+* New: With the Pro add-on, a deleted order bump moves to an Archive under the list on the Order Bump screen. Its figures stay in Revenue Analytics until you delete it permanently from the Archive, which removes its figures too. Orders are not changed
+* Change: With the Pro add-on, the choice of how many order bumps one checkout shows is now under Checkout Lift → Settings → Order bumps
+* Fix: When deleting the first order bump failed part-way, it could leave its discount and rules behind for the next bump. The bump now stays saved and switched off until a delete succeeds
+
 = 1.3.0 =
 * New: Order bump. Offer one product above the Place order button on Classic Checkout and the Checkout block; the shopper adds it with one tick. Simple and variable products, your own title, description and image, and its figures on Revenue Analytics
 * New: The Order Bump screen lists your order bumps with their product, an on/off switch and their dates; each bump opens on its own page with a live preview
@@ -293,6 +298,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+With the Pro add-on, deleted order bumps keep their figures in an Archive until you delete them permanently. Also fixes a failed delete of the first order bump.
 
 = 1.3.0 =
 Adds the order bump on both checkouts, and fixes "Your cart changed during checkout" on the Checkout block with WooCommerce 11.3. Revenue Analytics now also stores a device class and country per checkout attempt, never the IP address.

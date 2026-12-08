@@ -12,6 +12,13 @@ import OrderBump from '../OrderBump';
 jest.mock( '@wordpress/api-fetch', () => jest.fn() );
 
 const LIST = '/wp-admin/admin.php?page=scfe-order-bump';
+const ARCHIVE = '/scfe/v1/order-bump/archive';
+
+const archivedMug = { id: 'a0123456789', name: 'Add a mug', archived: 'December 6, 2026 12:00' };
+const oldMug = { ...archivedMug, name: 'Old mug' };
+
+// The confirmation's button, which the dialog shows after the row's own.
+const confirmPurge = () => screen.getAllByRole( 'button', { name: 'Delete permanently' } ).pop();
 
 const stored = {
 	id: 'main',
@@ -37,12 +44,20 @@ const none = { ...stored, enabled: false, product_id: 0, title: '', description:
 const savedValues = { enabled: true, product_id: 12, title: 'Add a mug', description: 'Ships with your order.', image: 'product', image_id: 0 };
 
 /**
- * Answer the bump route: the stored bump, and a save with what was sent.
+ * Answer the bump route: the stored bump, and a save with what was sent;
+ * and the archive route: these deleted bumps.
  *
- * @param {Object} bump Stored bump.
+ * @param {Object}   bump    Stored bump.
+ * @param {Object[]} archive Deleted bumps.
  */
-function serve( bump = stored ) {
-	apiFetch.mockImplementation( ( request ) => Promise.resolve( 'POST' === request.method ? { ...bump, ...request.data } : bump ) );
+function serve( bump = stored, archive = [] ) {
+	apiFetch.mockImplementation( ( request ) => {
+		if ( request.path.startsWith( ARCHIVE ) ) {
+			return Promise.resolve( archive );
+		}
+
+		return Promise.resolve( 'POST' === request.method ? { ...bump, ...request.data } : bump );
+	} );
 }
 
 /**
@@ -87,6 +102,52 @@ describe( 'Order Bump screen', () => {
 
 	afterEach( () => {
 		delete window.scfe_admin_extensions;
+	} );
+
+	describe( 'the archive', () => {
+		it( 'is not shown while no bump was deleted', async () => {
+			render( <OrderBump /> );
+
+			await screen.findByRole( 'link', { name: 'Add a mug' } );
+			expect( screen.queryByRole( 'heading', { name: 'Archive' } ) ).toBeNull();
+		} );
+
+		it( 'lists deleted bumps and deletes one for good only once the merchant confirms', async () => {
+			serve( stored, [ oldMug ] );
+			render( <OrderBump /> );
+
+			const row = ( await screen.findByRole( 'cell', { name: 'Old mug' } ) ).closest( 'tr' );
+
+			within( row ).getByText( 'December 6, 2026 12:00' );
+			fireEvent.click( within( row ).getByRole( 'button', { name: 'Delete permanently' } ) );
+			screen.getByText( 'Delete “Old mug” for good?' );
+			screen.getByText( 'Its figures are removed from Revenue Analytics. Orders are not changed. This cannot be undone.' );
+			fireEvent.click( screen.getByRole( 'button', { name: 'Cancel' } ) );
+
+			expect( apiFetch ).not.toHaveBeenCalledWith( expect.objectContaining( { method: 'DELETE' } ) );
+
+			serve( stored, [] );
+			fireEvent.click( within( row ).getByRole( 'button', { name: 'Delete permanently' } ) );
+			fireEvent.click( confirmPurge() );
+
+			await screen.findByText( 'The order bump and its figures are deleted.' );
+			expect( lastCall() ).toEqual( { path: `${ ARCHIVE }/a0123456789`, method: 'DELETE' } );
+			expect( screen.queryByRole( 'cell', { name: 'Old mug' } ) ).toBeNull();
+		} );
+
+		it( 'keeps a deleted bump listed when deleting it for good fails', async () => {
+			serve( none, [ oldMug ] );
+			render( <OrderBump /> );
+
+			const row = ( await screen.findByRole( 'cell', { name: 'Old mug' } ) ).closest( 'tr' );
+
+			apiFetch.mockImplementation( () => Promise.reject( new Error( 'The order bump’s figures could not be deleted. Try again.' ) ) );
+			fireEvent.click( within( row ).getByRole( 'button', { name: 'Delete permanently' } ) );
+			fireEvent.click( confirmPurge() );
+
+			await screen.findByText( 'The order bump’s figures could not be deleted. Try again.' );
+			expect( screen.getByRole( 'cell', { name: 'Old mug' } ) ).toBeTruthy();
+		} );
 	} );
 
 	describe( 'the list', () => {
@@ -466,7 +527,14 @@ describe( 'Order Bump screen', () => {
 		it( 'deletes Lite’s bump too, and the next bump added takes its place', async () => {
 			const more = proList( [ further( 'pens', 13 ) ] );
 			window.scfe_admin_extensions = { OrderBumps: more };
+			let deleted = false;
 			apiFetch.mockImplementation( ( request ) => {
+				if ( request.path.startsWith( ARCHIVE ) ) {
+					return Promise.resolve( deleted ? [ archivedMug ] : [] );
+				}
+
+				deleted = deleted || 'DELETE' === request.method;
+
 				const answers = { DELETE: none, POST: { ...none, ...request.data, saved: true } };
 
 				return Promise.resolve( answers[ request.method ] || stored );
@@ -479,8 +547,10 @@ describe( 'Order Bump screen', () => {
 			fireEvent.click( screen.getByRole( 'button', { name: 'Delete order bump' } ) );
 
 			await screen.findByText( 'Order bump deleted.' );
-			expect( lastCall() ).toEqual( { path: '/scfe/v1/order-bump', method: 'DELETE' } );
+			expect( apiFetch ).toHaveBeenCalledWith( { path: '/scfe/v1/order-bump', method: 'DELETE' } );
 			expect( screen.queryByRole( 'link', { name: 'Add a mug' } ) ).toBeNull();
+			expect( await screen.findByRole( 'heading', { name: 'Archive' } ) ).toBeTruthy();
+			expect( screen.getByRole( 'cell', { name: 'Add a mug' } ) ).toBeTruthy();
 			expect( screen.getByRole( 'button', { name: 'Move up' } ).disabled ).toBe( true );
 			expect( more.save ).not.toHaveBeenCalled();
 
@@ -494,14 +564,61 @@ describe( 'Order Bump screen', () => {
 			expect( window.location.search ).toBe( '?page=scfe-order-bump&bump=main' );
 		} );
 
-		it( 'saves the choice of how many bumps are shown', async () => {
-			const more = proList( [ further( 'pens', 13 ) ] );
+		it( 'shows Lite’s bump as the store keeps it when its delete fails', async () => {
+			window.scfe_admin_extensions = { OrderBumps: proList( [ further( 'pens', 13 ) ] ) };
+			let deleteTried = false;
+			apiFetch.mockImplementation( ( request ) => {
+				if ( request.path.startsWith( ARCHIVE ) ) {
+					return Promise.resolve( [] );
+				}
+
+				if ( 'DELETE' === request.method ) {
+					deleteTried = true;
+
+					return Promise.reject( new Error( 'The order bump could not be deleted. Try again.' ) );
+				}
+
+				return Promise.resolve( deleteTried ? { ...stored, enabled: false } : stored );
+			} );
+			render( <OrderBump /> );
+
+			const row = ( await screen.findByRole( 'link', { name: 'Add a mug' } ) ).closest( 'tr' );
+
+			fireEvent.click( within( row ).getByRole( 'button', { name: 'Delete' } ) );
+			fireEvent.click( screen.getByRole( 'button', { name: 'Delete order bump' } ) );
+
+			await screen.findByText( 'The order bump could not be deleted. Try again.' );
+			expect( within( row ).getByRole( 'checkbox', { name: 'Show “Add a mug” on checkout' } ).checked ).toBe( false );
+		} );
+
+		it( 'keeps one of Pro’s bumps deleted in the archive', async () => {
+			const more = proList( [ further( 'pens', 13, { title: 'Pens' } ) ] );
+			window.scfe_admin_extensions = { OrderBumps: more };
+			render( <OrderBump /> );
+			await screen.findByRole( 'link', { name: 'Pens' } );
+			serve( stored, [ { id: 'pens', name: 'Pens', archived: 'December 6, 2026 12:00' } ] );
+
+			fireEvent.click( within( screen.getByRole( 'link', { name: 'Pens' } ).closest( 'tr' ) ).getByRole( 'button', { name: 'Delete' } ) );
+			screen.getByText( 'The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below.' );
+			fireEvent.click( screen.getByRole( 'button', { name: 'Delete order bump' } ) );
+
+			await screen.findByText( 'Order bump deleted.' );
+			expect( more.save.mock.calls[ 0 ][ 0 ] ).toEqual( [] );
+			expect( lastCall() ).toEqual( { path: ARCHIVE } );
+			expect( await screen.findByRole( 'cell', { name: 'Pens' } ) ).toBeTruthy();
+		} );
+
+		it( 'leaves the choice of how many bumps are shown to the Settings screen, and keeps it on save', async () => {
+			const more = proList( [ further( 'pens', 13 ) ], 'all' );
 			window.scfe_admin_extensions = { OrderBumps: more };
 			render( <OrderBump /> );
 
-			fireEvent.change( await screen.findByLabelText( 'Shown on one checkout' ), { target: { value: 'all' } } );
+			const row = ( await screen.findByRole( 'link', { name: 'Product 13' } ) ).closest( 'tr' );
 
-			await screen.findByText( 'Saved.' );
+			expect( screen.queryByLabelText( 'Shown on one checkout' ) ).toBeNull();
+			fireEvent.click( within( row ).getByRole( 'checkbox' ) );
+
+			await waitFor( () => expect( more.save ).toHaveBeenCalled() );
 			expect( more.save.mock.calls[ 0 ][ 1 ] ).toBe( 'all' );
 		} );
 
