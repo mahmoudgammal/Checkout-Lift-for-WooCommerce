@@ -77,7 +77,7 @@ msgstr "آخر نشاط"
 
 #: src/Core/Privacy/PersonalDataExporter.php:93
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Status"
 msgstr "الحالة"
 
@@ -113,7 +113,7 @@ msgid "Cart total"
 msgstr "إجمالي السلة"
 
 #: src/Core/Privacy/PersonalDataExporter.php:100
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Currency"
 msgstr "العملة"
 
@@ -420,7 +420,7 @@ msgstr "كل خمس عشرة دقيقة"
 
 #: src/Modules/RevenueAnalytics/RevenuePage.php:27
 #: src/Modules/RevenueAnalytics/RevenuePage.php:28
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Revenue Analytics"
 msgstr "تحليلات الإيرادات"
 
@@ -467,12 +467,12 @@ msgid "Order"
 msgstr "الطلب"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "In progress"
 msgstr "قيد التنفيذ"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Abandoned"
 msgstr "متروك"
 
@@ -711,7 +711,7 @@ msgid "Update field"
 msgstr "تحديث الحقل"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -784,12 +784,12 @@ msgid "conditional"
 msgstr "مشروط"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Move up"
 msgstr "تحريك لأعلى"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Move down"
 msgstr "تحريك لأسفل"
 
@@ -974,10 +974,12 @@ msgid "Everything the plugin can do, and how each part behaves."
 msgstr "كل ما تستطيع الإضافة فعله، وكيف يعمل كل جزء."
 
 #: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Checkout attempts"
 msgstr "محاولات إتمام الطلب"
 
 #: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Orders placed"
 msgstr "الطلبات المكتملة"
 
@@ -989,101 +991,101 @@ msgstr "المحاولات المتروكة"
 msgid "Checkout funnel"
 msgstr "مسار إتمام الطلب"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
 msgstr "قِس نتائج إتمام الطلب والقيمة المحتملة في عمليات إتمام الطلب المتروكة."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Period"
 msgstr "الفترة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Last 7 days"
 msgstr "آخر 7 أيام"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Last 30 days"
 msgstr "آخر 30 يومًا"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
 msgstr "قياس إتمام الطلب متوقف. فعّل التسجيل في إعدادات الاسترداد لجمع نشاط جديد."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Distinct measured sessions"
 msgstr "جلسات مختلفة تم قياسها"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Orders created"
 msgstr "الطلبات التي تم إنشاؤها"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Placement rate"
 msgstr "معدل إتمام الطلبات"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Placed orders divided by closed attempts"
 msgstr "الطلبات المكتملة مقسومة على المحاولات المنتهية"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Inactive beyond your threshold"
 msgstr "بدون نشاط لمدة أطول من الحد الذي حددته"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Potential abandoned checkout value"
 msgstr "القيمة المحتملة لعمليات إتمام الطلب المتروكة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Captured cart value; not guaranteed lost or recoverable revenue"
 msgstr "قيمة السلات المسجلة؛ وليست بالضرورة إيرادات ضائعة أو قابلة للاسترداد"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Turn abandoned checkout value into recovered orders"
 msgstr "حوّل قيمة عمليات إتمام الطلب المتروكة إلى طلبات مستردة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "A separate add-on can automate recovery and add deeper reporting."
 msgstr "يمكن لإضافة منفصلة أتمتة الاسترداد وإضافة تقارير أعمق."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Explore recovery add-ons"
 msgstr "اكتشف إضافات الاسترداد"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The dashboard could not load its figures."
 msgstr "تعذر على لوحة التحكم تحميل الأرقام."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
 msgstr "تسجيل نشاط إتمام الطلب متوقف، لذلك لا يُسجَّل أي شيء جديد. شغّله من الإعدادات."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Abandoned checkouts"
 msgstr "عمليات إتمام الطلب المتروكة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Still being filled in"
 msgstr "ما زالت قيد التعبئة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Tracked checkouts that became orders"
 msgstr "عمليات إتمام طلب مسجلة تحولت إلى طلبات"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "You can see the lost value. The add-on helps win it back."
 msgstr "يمكنك رؤية القيمة الضائعة، والإضافة تساعدك على استعادتها."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
 msgstr "رسائل الاسترداد التلقائية وروابط استكمال السلة الآمنة وتقارير الإيرادات المستردة تقدمها إضافة منفصلة."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Checkout Activity"
 msgstr "نشاط إتمام الطلب"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "See unfinished checkouts and the value currently being left behind."
 msgstr "شاهد عمليات إتمام الطلب غير المكتملة والقيمة المتروكة حاليًا."
 
@@ -1343,91 +1345,91 @@ msgstr "سطر العرض مع ضريبته، بعد المبالغ المستر
 msgid "Only measured checkouts are counted. These figures do not show what shoppers would have bought without the offer."
 msgstr "تُحتسب عمليات إتمام الطلب التي تم قياسها فقط. لا توضح هذه الأرقام ما كان المتسوقون سيشترونه بدون العرض."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Find a product"
 msgstr "ابحث عن منتج"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Type a product name. Simple and variable published products; the shopper chooses the variation of a variable product in the offer."
 msgstr "اكتب اسم منتج. المنتجات المنشورة البسيطة ومتعددة الأنواع؛ ويختار المتسوق نوع المنتج متعدد الأنواع داخل العرض."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "No products found."
 msgstr "لم يتم العثور على منتجات."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Product to offer"
 msgstr "المنتج المعروض"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Remove product"
 msgstr "إزالة المنتج"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "No product chosen."
 msgstr "لم يتم اختيار منتج."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Image"
 msgstr "الصورة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The product image"
 msgstr "صورة المنتج"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "No image"
 msgstr "بدون صورة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "An image from the media library"
 msgstr "صورة من مكتبة الوسائط"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Choose the offer image"
 msgstr "اختر صورة العرض"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Choose image"
 msgstr "اختيار صورة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The chosen product no longer exists. Choose another product."
 msgstr "المنتج المختار لم يعد موجودًا. اختر منتجًا آخر."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The chosen product is not a simple or variable product, so it is not offered. Choose a simple or variable product."
 msgstr "المنتج المختار ليس منتجًا بسيطًا أو متعدد الأنواع، لذلك لا يُعرض. اختر منتجًا بسيطًا أو متعدد الأنواع."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The chosen product cannot be bought right now (not published, out of stock or on backorder; for a variable product, none of its variations can be bought), so it is not offered until it can be."
 msgstr "لا يمكن شراء المنتج المختار حاليًا (غير منشور، أو غير متوفر في المخزون، أو متاح بالطلب المسبق؛ وفي المنتج متعدد الأنواع لا يمكن شراء أي من أنواعه)، لذلك لن يُعرض حتى يصبح متاحًا للشراء."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Choose a product to offer."
 msgstr "اختر منتجًا لعرضه."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "What the shopper sees"
 msgstr "ما يراه المتسوق"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Title"
 msgstr "العنوان"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Leave empty to use the product name."
 msgstr "اتركه فارغًا لاستخدام اسم المنتج."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Description"
 msgstr "الوصف"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Order bump saved."
 msgstr "تم حفظ العرض الإضافي."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Save order bump"
 msgstr "حفظ العرض الإضافي"
 
@@ -1453,64 +1455,64 @@ msgstr "يُضاف العرض من صفحة الدفع مرة واحدة. لشر
 msgid "The order bump was sent without these values: %s. Reload the page and try again."
 msgstr "أُرسل العرض الإضافي بدون هذه القيم: %s. أعد تحميل الصفحة وحاول مرة أخرى."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Untitled order bump"
 msgstr "عرض إضافي بدون عنوان"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Product"
 msgstr "المنتج"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "More order bumps come with Checkout Lift Pro"
 msgstr "عروض إضافية أكثر مع Checkout Lift Pro"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them."
 msgstr "تضيف نسخة Pro حتى تسعة عروض إضافية أخرى، لكل منها خصمه وشروط السلة الخاصة به، وتتيح عرض أكثر من عرض واحد في صفحة إتمام الطلب نفسها."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "See Checkout Lift Pro"
 msgstr "تعرّف على Checkout Lift Pro"
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 #, js-format
 msgid "“%s” is now shown on checkout."
 msgstr "أصبح «%s» ظاهرًا في صفحة إتمام الطلب."
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 #, js-format
 msgid "“%s” is no longer shown on checkout."
 msgstr "لم يعد «%s» ظاهرًا في صفحة إتمام الطلب."
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 #, js-format
 msgid "Delete “%s”?"
 msgstr "حذف «%s»؟"
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 #, js-format
 msgid "Show “%s” on checkout"
 msgstr "إظهار «%s» في صفحة إتمام الطلب"
 
 #: build/dashboard.js:1
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Order bumps"
 msgstr "العروض الإضافية"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Add order bump"
 msgstr "إضافة عرض إضافي"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Offer extra products above the Place order button. The shopper adds one with one tick; it is never ticked for them."
 msgstr "اعرض منتجات إضافية فوق زر تأكيد الطلب. يضيف المتسوق العرض بعلامة واحدة، ولا تُوضع العلامة بالنيابة عنه أبدًا."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "This store has ten order bumps, the most it can have. Delete one to add another."
 msgstr "في هذا المتجر عشرة عروض إضافية، وهو الحد الأقصى. احذف عرضًا لتضيف غيره."
 
@@ -1518,99 +1520,99 @@ msgstr "في هذا المتجر عشرة عروض إضافية، وهو الح�
 msgid "Saved."
 msgstr "تم الحفظ."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Name"
 msgstr "الاسم"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Shown"
 msgstr "ظاهر"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Created"
 msgstr "تاريخ الإنشاء"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Last modified"
 msgstr "آخر تعديل"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Actions"
 msgstr "الإجراءات"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Not offered"
 msgstr "لا يُعرض"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The new order is saved."
 msgstr "تم حفظ الترتيب الجديد."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Delete"
 msgstr "حذف"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Delete order bump"
 msgstr "حذف العرض الإضافي"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Order bump deleted."
 msgstr "تم حذف العرض الإضافي."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Choose a product to see the offer."
 msgstr "اختر منتجًا لترى العرض."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "A guide to the offer. On checkout it takes your theme’s look."
 msgstr "معاينة تقريبية للعرض. في صفحة إتمام الطلب يأخذ شكل القالب الخاص بك."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The price shows once the order bump is saved."
 msgstr "يظهر السعر بعد حفظ العرض الإضافي."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Shown on checkout"
 msgstr "ظاهر في صفحة إتمام الطلب"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Not shown"
 msgstr "غير ظاهر"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "← All order bumps"
 msgstr "→ كل العروض الإضافية"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "This order bump does not exist. It may have been deleted."
 msgstr "هذا العرض الإضافي غير موجود. ربما تم حذفه."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "New order bump"
 msgstr "عرض إضافي جديد"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Preview"
 msgstr "معاينة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Switch the order bump on in the list of order bumps."
 msgstr "فعّل العرض الإضافي من قائمة العروض الإضافية."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "You have unsaved changes."
 msgstr "لديك تغييرات غير محفوظة."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Leave without saving?"
 msgstr "المغادرة بدون حفظ؟"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Your changes to this order bump are not saved and will be lost."
 msgstr "تغييراتك على هذا العرض الإضافي غير محفوظة وستضيع."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Leave without saving"
 msgstr "المغادرة بدون حفظ"
 
@@ -1622,7 +1624,7 @@ msgstr "لا يمكن حذف هذا العرض الإضافي. أوقفه لتت
 msgid "The order bump could not be deleted. Try again."
 msgstr "تعذّر حذف العرض الإضافي. حاول مرة أخرى."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "No order bumps yet. Add one to offer it on checkout."
 msgstr "لا توجد عروض إضافية بعد. أضف عرضًا ليظهر في صفحة الدفع."
 
@@ -1634,36 +1636,46 @@ msgstr "هذا العرض الإضافي غير موجود في الأرشيف. 
 msgid "The order bump’s figures could not be deleted. Try again."
 msgstr "تعذّر حذف أرقام العرض الإضافي. حاول مرة أخرى."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below."
 msgstr "سيُزال العرض الإضافي من هذه القائمة ولن يُعرض بعد الآن. ستبقى أرقامه في تحليلات الإيرادات، وسيُحفظ في الأرشيف بالأسفل."
 
 #. translators: %s: name of the deleted order bump.
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 #, js-format
 msgid "Delete “%s” for good?"
 msgstr "حذف «%s» نهائيًا؟"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Archive"
 msgstr "الأرشيف"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Deleted order bumps. Their figures stay in Revenue Analytics until you delete them for good."
 msgstr "العروض الإضافية المحذوفة. تبقى أرقامها في تحليلات الإيرادات حتى تحذفها نهائيًا."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Deleted"
 msgstr "تاريخ الحذف"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Delete permanently"
 msgstr "حذف نهائي"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Its figures are removed from Revenue Analytics. Orders are not changed. This cannot be undone."
 msgstr "ستُحذف أرقامه من تحليلات الإيرادات. الطلبات لن تتغير. لا يمكن التراجع عن ذلك."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "The order bump and its figures are deleted."
 msgstr "تم حذف العرض الإضافي وأرقامه."
+
+#. translators: 1: number of days, 2: the figure for those days.
+#: build/dashboard.js:3
+#, js-format
+msgid "Previous %1$d days: %2$s"
+msgstr "الـ %1$d يومًا السابقة: %2$s"
+
+#: build/dashboard.js:3
+msgid "Each figure also shows the period of the same length just before. A rate is compared only when both periods have at least 30 finished checkouts. A change between periods is not proof of what caused it."
+msgstr "يعرض كل رقم أيضًا الفترة السابقة له مباشرةً بنفس الطول. لا تُقارَن النسبة إلا إذا كان في الفترتين 30 عملية إتمام طلب منتهية على الأقل. التغيّر بين الفترتين ليس دليلًا على سببه."

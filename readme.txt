@@ -88,6 +88,7 @@ Recovery is off until you turn it on, and how it behaves is yours to decide:
 * analytics attempts contain a random-token hash and operational/revenue facts only, and use the same retention period as recovery records; with recording on, every checkout visit by a shopper is counted this way, whether or not they tick the consent box
 * for each checkout attempt the plugin also stores a device class (mobile or desktop) and, when the store's own WooCommerce geolocation can tell, a two-letter country code. The IP address and user-agent are read on the store's server to work these out and are not stored. No lookup is sent to an outside service
 * checkout health events record which field failed and why (left empty, not accepted, refused, other), the chosen shipping and payment method ids, and when Place order was pressed; never what the shopper typed. They are deleted with their attempt
+* with the Pro add-on: when recovery coupons are on, a single-use coupon restricted to the customer's email address is created in WooCommerce for a recovery email; unused coupons are deleted after they expire
 
 = External service: Google Maps Platform =
 
@@ -200,6 +201,10 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 7. Lite Revenue Analytics, with date and currency filters, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
+
+= Unreleased =
+* New: The Revenue Analytics overview shows the previous 7 or 30 days next to each figure, with a note that a change between periods is not proof of its cause. A rate is compared only when both periods have at least 30 finished checkouts
+* Change: Uninstalling with data deletion on also removes the Pro add-on's per-email recovery table, its weekly summary settings and the summary's scheduled event. Coupons made by Pro are kept, because orders may refer to them
 
 = 1.3.1 =
 * New: With the Pro add-on, a deleted order bump moves to an Archive under the list on the Order Bump screen. Its figures stay in Revenue Analytics until you delete it permanently from the Archive, which removes its figures too. Orders are not changed

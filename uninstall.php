@@ -47,9 +47,14 @@ delete_option( 'scfe_block_width_migration' );
 delete_option( 'scfe_pro_revenue_db_version' );
 delete_option( 'scfe_pro_suppression_db_version' );
 delete_option( 'scfe_pro_suppression_key' );
+// Checkout Lift Pro: the weekly summary email settings and its timer.
+delete_option( 'scfe_pro_revenue_summary' );
+wp_clear_scheduled_hook( 'scfe_pro_revenue_summary_send' );
+// Checkout Lift Pro: the day's pause of the order source backfill.
+delete_transient( 'scfe_pro_source_backfill_idle' );
 
 global $wpdb;
 
-foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_attributions', 'scfe_email_suppressions' ) as $scfe_table ) {
+foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes' ) as $scfe_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $scfe_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifiers cannot be bound, and the name is built from a hardcoded suffix plus the site prefix.
 }

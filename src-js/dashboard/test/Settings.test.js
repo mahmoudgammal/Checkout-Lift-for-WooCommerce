@@ -45,4 +45,22 @@ describe( 'Lite recovery settings', () => {
 		await waitFor( () => expect( apiFetch ).toHaveBeenCalledTimes( 2 ) );
 		expect( apiFetch.mock.calls[1][0] ).toMatchObject( { method: 'POST', data: expect.objectContaining( { idle_minutes: 60 } ) } );
 	} );
+
+	it( 'sends nothing and shows why while Pro reports a field that cannot be saved', async () => {
+		apiFetch.mockResolvedValue( { ...settings, email_sequence: true } );
+		window.scfe_admin_extensions = {
+			RecoverySequenceSettings: {
+				Timing: () => null,
+				Design: () => null,
+				saveProblems: ( values ) => ( '' === values.cap_days ? [ 'Enter a whole number in “Days”.' ] : [] ),
+			},
+		};
+		apiFetch.mockResolvedValueOnce( { ...settings, email_sequence: true, cap_days: '' } );
+		render( <Settings /> );
+
+		fireEvent.click( await screen.findByRole( 'button', { name: 'Save settings' } ) );
+
+		expect( await screen.findByText( 'Enter a whole number in “Days”.' ) ).toBeTruthy();
+		expect( apiFetch ).toHaveBeenCalledTimes( 1 );
+	} );
 } );

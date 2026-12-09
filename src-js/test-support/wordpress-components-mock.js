@@ -16,7 +16,7 @@
 
 // React directly rather than through @wordpress/element: the test renderer
 // uses react-dom, and a second React instance makes every hook call invalid.
-const { createElement, useState } = require( 'react' );
+const { createElement, Fragment, useState } = require( 'react' );
 
 const passthrough = ( tag ) => ( { children, ...props } ) =>
 	createElement( tag, { 'data-testid': props[ 'data-testid' ] }, children );
@@ -55,16 +55,23 @@ const FormToggle = ( { checked, disabled, onChange, ...props } ) =>
 		'aria-label': props[ 'aria-label' ],
 	} );
 
-const TextControl = ( { label, value, onChange, type } ) =>
+// The help text sits beside the label, as in the real component, so it is not
+// part of the field's accessible name.
+const TextControl = ( { label, value, onChange, type, help } ) =>
 	createElement(
-		'label',
+		Fragment,
 		null,
-		label,
-		createElement( 'input', {
-			type: type || 'text',
-			value: value ?? '',
-			onChange: ( e ) => onChange && onChange( e.target.value ),
-		} )
+		createElement(
+			'label',
+			null,
+			label,
+			createElement( 'input', {
+				type: type || 'text',
+				value: value ?? '',
+				onChange: ( e ) => onChange && onChange( e.target.value ),
+			} )
+		),
+		help ? createElement( 'p', null, help ) : null
 	);
 
 const TextareaControl = ( { label, value, onChange } ) =>
@@ -89,6 +96,38 @@ const SelectControl = ( { label, value, options = [], onChange } ) =>
 			options.map( ( o ) => createElement( 'option', { key: o.value, value: o.value }, o.label ) )
 		)
 	);
+
+/**
+ * Shows each token and adds the typed text as a token on Enter, as the real
+ * field does once a suggestion is picked.
+ *
+ * @param {Object}   props          Component props.
+ * @param {string}   props.label    Label.
+ * @param {Array}    props.value    Tokens.
+ * @param {Function} props.onChange Receives the new tokens.
+ * @return {Object} Element.
+ */
+const FormTokenField = ( { label, value = [], onChange } ) => {
+	const [ typed, setTyped ] = useState( '' );
+
+	return createElement(
+		'div',
+		null,
+		createElement( 'span', null, label ),
+		value.map( ( token ) => createElement( 'span', { key: token }, token ) ),
+		createElement( 'input', {
+			role: 'combobox',
+			value: typed,
+			onChange: ( e ) => setTyped( e.target.value ),
+			onKeyDown: ( e ) => {
+				if ( 'Enter' === e.key && onChange ) {
+					onChange( [ ...value, typed ] );
+					setTyped( '' );
+				}
+			},
+		} )
+	);
+};
 
 const RadioControl = ( { label, selected, options = [], onChange } ) =>
 	createElement(
@@ -144,6 +183,7 @@ module.exports = {
 	Flex,
 	FlexItem,
 	FormToggle,
+	FormTokenField,
 	Modal,
 	Notice,
 	RadioControl,

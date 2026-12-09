@@ -76,8 +76,8 @@ final class RevenueController {
 			$currency = $currencies[0];
 		}
 
-		[ $from, $to ] = $this->range( $period );
-		$filters       = array(
+		[ $before, $from, $to ] = $this->range( $period );
+		$filters                = array(
 			'from'     => $from,
 			'to'       => $to,
 			'currency' => $currency,
@@ -96,6 +96,13 @@ final class RevenueController {
 					'currencies' => $currencies,
 				),
 				'totals'   => $this->query->overview( $filters ),
+				'previous' => $this->query->overview(
+					array(
+						'from'     => $before,
+						'to'       => $from,
+						'currency' => $currency,
+					)
+				),
 				'friction' => $this->friction->for_filters( $filters ),
 				'bump'     => $this->bump->for_filters( $filters ),
 			),
@@ -125,17 +132,26 @@ final class RevenueController {
 	}
 
 	/**
-	 * Build the requested UTC range.
+	 * Build the requested UTC range and the start of the period before it.
+	 *
+	 * The period runs from the start of its first day to now, so today is only
+	 * partly over. The period before it lasts exactly as long and ends where the
+	 * period starts, so the two are compared over the same length of time.
 	 *
 	 * @param int $days Period length.
-	 * @return array{0:string,1:string}
+	 * @return array{0:string,1:string,2:string}
 	 */
 	private function range( int $days ): array {
-		$zone = wp_timezone();
-		$now  = new \DateTimeImmutable( 'now', $zone );
-		$from = $now->setTime( 0, 0 )->modify( '-' . ( $days - 1 ) . ' days' );
-		$utc  = new \DateTimeZone( 'UTC' );
+		$zone   = wp_timezone();
+		$now    = new \DateTimeImmutable( 'now', $zone );
+		$from   = $now->setTime( 0, 0 )->modify( '-' . ( $days - 1 ) . ' days' );
+		$length = $now->getTimestamp() - $from->getTimestamp();
+		$utc    = new \DateTimeZone( 'UTC' );
 
-		return array( $from->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $now->setTimezone( $utc )->format( 'Y-m-d H:i:s' ) );
+		return array(
+			$from->modify( '-' . $length . ' seconds' )->setTimezone( $utc )->format( 'Y-m-d H:i:s' ),
+			$from->setTimezone( $utc )->format( 'Y-m-d H:i:s' ),
+			$now->setTimezone( $utc )->format( 'Y-m-d H:i:s' ),
+		);
 	}
 }

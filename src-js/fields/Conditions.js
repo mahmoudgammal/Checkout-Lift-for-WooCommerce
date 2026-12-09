@@ -56,9 +56,11 @@ const EFFECTS = [
  * @param {string}   props.subjectKey Property the first column writes.
  * @param {boolean}  props.withEffect Whether to offer a transition.
  * @param {boolean}  props.withAction Whether to offer show or hide; without it the rules only show.
+ * @param {Function} [props.operatorsFor] Operator options for one rule, when they differ by subject.
+ * @param {Function} [props.ValueControl] Value input for one rule, given `{ rule, onChange }`; a text field when absent.
  * @return {JSX.Element} Builder.
  */
-export function RuleGroup( { title, group, onChange, subjects, operators, subjectKey, withEffect = false, withAction = true } ) {
+export function RuleGroup( { title, group, onChange, subjects, operators, subjectKey, withEffect = false, withAction = true, operatorsFor, ValueControl } ) {
 	const enabled = !! group;
 	const rules = group?.rules || [];
 
@@ -66,6 +68,22 @@ export function RuleGroup( { title, group, onChange, subjects, operators, subjec
 
 	const setRule = ( index, changes ) =>
 		emit( { rules: rules.map( ( r, i ) => ( i === index ? { ...r, ...changes } : r ) ) } );
+
+	// A new subject keeps its comparison only when it offers it, so the saved
+	// rule is always one the screen showed.
+	const allowedOperator = ( rule, next ) => {
+		const allowed = operatorsFor ? operatorsFor( next ).map( ( option ) => option.value ) : null;
+
+		return allowed && ! allowed.includes( rule.operator || 'is' ) ? { operator: allowed[ 0 ] } : {};
+	};
+
+	// With a value input per subject, a value typed for one subject means
+	// nothing to another, so a new subject starts empty.
+	const subjectChange = ( rule, value ) => ( {
+		[ subjectKey ]: value,
+		...allowedOperator( rule, { ...rule, [ subjectKey ]: value } ),
+		...( ValueControl && value !== rule[ subjectKey ] ? { value: '' } : {} ),
+	} );
 
 	return (
 		<div className={ enabled ? 'scfe-group' : 'scfe-group is-off' }>
@@ -128,21 +146,25 @@ export function RuleGroup( { title, group, onChange, subjects, operators, subjec
 								__next40pxDefaultSize
 								value={ rule[ subjectKey ] || '' }
 								options={ [ { value: '', label: '—' }, ...subjects ] }
-								onChange={ ( value ) => setRule( index, { [ subjectKey ]: value } ) }
+								onChange={ ( value ) => setRule( index, subjectChange( rule, value ) ) }
 							/>
 							<SelectControl
 								__nextHasNoMarginBottom
 								__next40pxDefaultSize
 								value={ rule.operator || 'is' }
-								options={ operators }
+								options={ operatorsFor ? operatorsFor( rule ) : operators }
 								onChange={ ( operator ) => setRule( index, { operator } ) }
 							/>
-							<TextControl
-								__nextHasNoMarginBottom
-								__next40pxDefaultSize
-								value={ rule.value || '' }
-								onChange={ ( value ) => setRule( index, { value } ) }
-							/>
+							{ ValueControl ? (
+								<ValueControl rule={ rule } onChange={ ( value ) => setRule( index, { value } ) } />
+							) : (
+								<TextControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									value={ rule.value || '' }
+									onChange={ ( value ) => setRule( index, { value } ) }
+								/>
+							) }
 							<Button
 								size="small"
 								icon="no-alt"

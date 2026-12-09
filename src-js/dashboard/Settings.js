@@ -46,6 +46,14 @@ export default function Settings() {
 		: null;
 
 	const save = () => {
+		// Pro says which of its fields cannot be saved as they are; nothing is
+		// sent until they are filled in.
+		const problems = sequence?.saveProblems?.( values ) ?? [];
+		if ( problems.length ) {
+			setNotice( { status: 'error', text: problems.join( ' ' ) } );
+			return;
+		}
+
 		setSaving( true );
 		setNotice( null );
 

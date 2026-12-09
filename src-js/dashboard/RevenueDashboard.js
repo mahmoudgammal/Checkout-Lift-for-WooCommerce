@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Notice, Spinner } from '@wordpress/components';
 
 import CheckoutHealth from './CheckoutHealth';
@@ -15,8 +15,30 @@ import { formatMoney } from './format';
 
 const PATH = '/scfe/v1/revenue/overview';
 
-function Metric( { label, value, help, lead = false } ) {
-	return <div className={ lead ? 'scfe-stat is-lead' : 'scfe-stat' }><div className="scfe-stat__label">{ label }</div><div className="scfe-stat__value">{ value }</div><div className="scfe-stat__help">{ help }</div></div>;
+// Fewer closed attempts than this make a rate too noisy to compare.
+const RATE_SAMPLE = 30;
+
+function Metric( { label, value, help, previous, lead = false } ) {
+	return <div className={ lead ? 'scfe-stat is-lead' : 'scfe-stat' }><div className="scfe-stat__label">{ label }</div><div className="scfe-stat__value">{ value }</div><div className="scfe-stat__help">{ help }</div>{ undefined !== previous && <div className="scfe-stat__help scfe-stat__previous">{ previous }</div> }</div>;
+}
+
+function closed( totals ) {
+	return totals.placed + totals.abandoned;
+}
+
+/**
+ * The placement rate of the previous period, or a dash when either period is too small to compare.
+ *
+ * @param {Object} totals   This period.
+ * @param {Object} previous The period before.
+ * @return {string} Shown rate.
+ */
+export function previousRate( totals, previous ) {
+	if ( null === previous.placement_rate || closed( totals ) < RATE_SAMPLE || closed( previous ) < RATE_SAMPLE ) {
+		return '—';
+	}
+
+	return `${ previous.placement_rate }%`;
 }
 
 function Funnel( { totals } ) {
@@ -54,6 +76,13 @@ export default function RevenueDashboard() {
 
 	const set = ( key ) => ( event ) => setFilters( { ...filters, [ key ]: event.target.value } );
 	const totals = data?.totals;
+	const previous = data?.previous;
+	const before = ( value ) => previous ? sprintf(
+		/* translators: 1: number of days, 2: the figure for those days. */
+		__( 'Previous %1$d days: %2$s', 'checkout-lift-for-woocommerce' ),
+		data.period.days,
+		value
+	) : undefined;
 	const currencies = data?.filters?.currencies?.length ? data.filters.currencies : [ data?.filters?.currency || 'USD' ];
 
 	return <div className="scfe-app scfe-revenue">
@@ -66,12 +95,13 @@ export default function RevenueDashboard() {
 		{ data && ! data.tracking && <Notice status="warning" isDismissible={ false }>{ __( 'Checkout measurement is off. Enable recording in Recovery settings to collect new activity.', 'checkout-lift-for-woocommerce' ) }</Notice> }
 		{ totals && <>
 			<div className="scfe-stats scfe-revenue-stats">
-				<Metric label={ __( 'Checkout attempts', 'checkout-lift-for-woocommerce' ) } value={ totals.attempts } help={ __( 'Distinct measured sessions', 'checkout-lift-for-woocommerce' ) } />
-				<Metric label={ __( 'Orders placed', 'checkout-lift-for-woocommerce' ) } value={ totals.placed } help={ __( 'Orders created', 'checkout-lift-for-woocommerce' ) } />
-				<Metric label={ __( 'Placement rate', 'checkout-lift-for-woocommerce' ) } value={ null === totals.placement_rate ? '—' : `${ totals.placement_rate }%` } help={ __( 'Placed orders divided by closed attempts', 'checkout-lift-for-woocommerce' ) } />
-				<Metric label={ __( 'Abandoned', 'checkout-lift-for-woocommerce' ) } value={ totals.abandoned } help={ __( 'Inactive beyond your threshold', 'checkout-lift-for-woocommerce' ) } />
-				<Metric lead label={ __( 'Potential abandoned checkout value', 'checkout-lift-for-woocommerce' ) } value={ formatMoney( totals.abandoned_value, data.filters.currency ) } help={ __( 'Captured cart value; not guaranteed lost or recoverable revenue', 'checkout-lift-for-woocommerce' ) } />
+				<Metric label={ __( 'Checkout attempts', 'checkout-lift-for-woocommerce' ) } value={ totals.attempts } help={ __( 'Distinct measured sessions', 'checkout-lift-for-woocommerce' ) } previous={ before( previous?.attempts ) } />
+				<Metric label={ __( 'Orders placed', 'checkout-lift-for-woocommerce' ) } value={ totals.placed } help={ __( 'Orders created', 'checkout-lift-for-woocommerce' ) } previous={ before( previous?.placed ) } />
+				<Metric label={ __( 'Placement rate', 'checkout-lift-for-woocommerce' ) } value={ null === totals.placement_rate ? '—' : `${ totals.placement_rate }%` } help={ __( 'Placed orders divided by closed attempts', 'checkout-lift-for-woocommerce' ) } previous={ previous && before( previousRate( totals, previous ) ) } />
+				<Metric label={ __( 'Abandoned', 'checkout-lift-for-woocommerce' ) } value={ totals.abandoned } help={ __( 'Inactive beyond your threshold', 'checkout-lift-for-woocommerce' ) } previous={ before( previous?.abandoned ) } />
+				<Metric lead label={ __( 'Potential abandoned checkout value', 'checkout-lift-for-woocommerce' ) } value={ formatMoney( totals.abandoned_value, data.filters.currency ) } help={ __( 'Captured cart value; not guaranteed lost or recoverable revenue', 'checkout-lift-for-woocommerce' ) } previous={ previous && before( formatMoney( previous.abandoned_value, data.filters.currency ) ) } />
 			</div>
+			{ previous && <p className="scfe-panel__note">{ __( 'Each figure also shows the period of the same length just before. A rate is compared only when both periods have at least 30 finished checkouts. A change between periods is not proof of what caused it.', 'checkout-lift-for-woocommerce' ) }</p> }
 			<Funnel totals={ totals } />
 			<CheckoutHealth friction={ data.friction } placementRate={ totals.placement_rate } />
 			<OrderBumpFigures bump={ data.bump } currency={ data.filters.currency } />
