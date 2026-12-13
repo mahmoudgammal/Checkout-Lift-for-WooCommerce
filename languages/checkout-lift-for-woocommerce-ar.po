@@ -24,11 +24,6 @@ msgstr "Checkout Lift for WooCommerce"
 msgid "https://designtich.com/checkout-lift-for-woocommerce/"
 msgstr ""
 
-#. Description of the plugin
-#: checkout-lift-for-woocommerce.php
-msgid "Customize WooCommerce checkout fields, track unfinished checkouts, and measure potential abandoned cart value."
-msgstr "خصّص حقول إتمام الطلب في WooCommerce، وتابع عمليات إتمام الطلب غير المكتملة، وقِس القيمة المحتملة للسلات المتروكة."
-
 #. Author of the plugin
 #: checkout-lift-for-woocommerce.php
 msgid "Design Tich"
@@ -1679,3 +1674,8 @@ msgstr "الـ %1$d يومًا السابقة: %2$s"
 #: build/dashboard.js:3
 msgid "Each figure also shows the period of the same length just before. A rate is compared only when both periods have at least 30 finished checkouts. A change between periods is not proof of what caused it."
 msgstr "يعرض كل رقم أيضًا الفترة السابقة له مباشرةً بنفس الطول. لا تُقارَن النسبة إلا إذا كان في الفترتين 30 عملية إتمام طلب منتهية على الأقل. التغيّر بين الفترتين ليس دليلًا على سببه."
+
+#. Description of the plugin
+#: checkout-lift-for-woocommerce.php
+msgid "WooCommerce abandoned cart tracking, an order bump, checkout analytics, and a checkout field editor. Abandoned cart recovery emails come with Pro."
+msgstr "تتبّع السلات المتروكة في WooCommerce، وعرض إضافي، وتحليلات إتمام الطلب، ومحرر حقول إتمام الطلب. رسائل استرداد السلات المتروكة متاحة مع Pro."

@@ -1,22 +1,61 @@
 === Checkout Lift for WooCommerce ===
 Contributors: mahmoudgammal
-Tags: woocommerce, checkout, fields, abandoned cart, conditional
+Tags: abandoned cart, cart recovery, order bump, checkout, woocommerce
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Edit WooCommerce checkout fields, add conditional fields, and see the potential value of unfinished checkouts.
+WooCommerce abandoned cart tracking, checkout analytics and an order bump. Add Pro for abandoned cart recovery emails.
 
 == Description ==
 
-**Checkout Lift for WooCommerce** gives you control over your checkout without requiring a page builder.
+**Checkout Lift for WooCommerce** finds your abandoned carts, shows what they are worth and where the checkout loses sales, and adds an order bump to the checkout. No page builder and no outside analytics service.
 
-Two things live here. The **field editor** decides what your checkout asks for. **Checkout tracking** shows unfinished checkouts and their potential cart value. The separately installed Pro add-on can follow up automatically and restore the saved cart through a protected link.
+* **Abandoned cart tracking.** See every unfinished checkout: what the shopper entered, how far they got, and the value of the cart they left
+* **Abandoned cart recovery** with the Pro add-on: a four-email sequence, a link that restores the cart, and an optional single-use coupon
+* **Order bump.** Offer one more product just above the Place order button, added with one tick
+* **Checkout analytics.** How many checkouts start, how many become orders, and which fields stop shoppers most
+* **Checkout field editor.** Edit, add, reorder and hide checkout fields, and show a field only when it applies
+
+All of it works on Classic Checkout and the Checkout block; the FAQ lists where the block differs.
+
+= Abandoned cart tracking and recovery =
+
+Lite records checkout activity so a merchant can see where customers stop:
+
+* **See what the customer actually typed** — name, email, phone, country, how far they got, and what was in their cart
+* **Potential abandoned checkout value** based on the captured cart total, clearly separated from guaranteed lost or recoverable revenue
+* **Captures supported checkout activity** on Classic Checkout and supported Checkout block flows
+
+The separately installed Pro add-on sends a four-email sequence, restores saved carts through protected links, and attributes recovered product value from final WooCommerce order lines.
+
+= Order bump on the checkout =
+
+Offer one more product just above the Place order button. The shopper adds it with one tick, without leaving the checkout. Works on Classic Checkout and the Checkout block.
+
+* **One product**, simple or with variations; the shopper picks the variation in the offer
+* **Your title, description and image**
+* **Not offered** when the product is already in the cart, cannot be bought, is out of stock or on backorder
+* **An ordinary order line**: stock, tax, coupons, refunds and emails are WooCommerce's own
+* **Revenue Analytics** shows checkouts that saw the offer, acceptances, orders with the bump and bump revenue after refunds, tax included
+* **Off switch** under Checkout Lift → Settings removes the offer and its assets
+
+A Checkout block placed on a page other than the store's checkout page still shows the offer, but records no figures for it.
+
+= Revenue Analytics =
+
+When checkout recording is enabled, the plugin measures a privacy-minimized checkout lifecycle without copying names, contact details, addresses, cart contents, IP addresses, or user-agent strings into analytics:
+
+* **Lite overview filters** for 7 or 30 days and currency
+* **Checkout attempts, placed orders, placement rate, abandoned attempts, and potential abandoned checkout value**
+* **Checkout health** on both checkouts: the share of attempts stopped by a field error, the fields that fail most and whether they were left empty or not accepted, and the step where abandoned attempts stopped. Shown once a period has 30 attempts, and a field or step with fewer than 30 attempts behind it gets no number
+* **Pro analytics** adds 90-day and custom ranges, checkout and outcome filters, comparisons, recognized revenue, recovery attribution, and CSV breakdowns
+* **No external analytics service** and no invented historical backfill; reporting starts with measured activity
 
 = The field editor =
 
@@ -41,40 +80,9 @@ A field can appear only when it is relevant. In Lite, conditions can be built on
 
 The separately installed Pro add-on adds conditions based on cart products, product categories, cart total, payment method, and shipping method.
 
-= Checkout Recovery =
-
-Lite records checkout activity so a merchant can see where customers stop:
-
-* **See what the customer actually typed** — name, email, phone, country, how far they got, and what was in their cart
-* **Potential abandoned checkout value** based on the captured cart total, clearly separated from guaranteed lost or recoverable revenue
-* **Captures supported checkout activity** on Classic Checkout and supported Checkout block flows
-
-The separately installed Pro add-on sends a four-email sequence, restores saved carts through protected links, and attributes recovered product value from final WooCommerce order lines.
-
-= Revenue Analytics =
-
-When checkout recording is enabled, the plugin also measures a privacy-minimized checkout lifecycle without copying names, contact details, addresses, cart contents, IP addresses, or user-agent strings into analytics:
-
-* **Lite overview filters** for 7 or 30 days and currency
-* **Checkout attempts, placed orders, placement rate, abandoned attempts, and potential abandoned checkout value**
-* **Checkout health** on both checkouts: the share of attempts stopped by a field error, the fields that fail most and whether they were left empty or not accepted, and the step where abandoned attempts stopped. Shown once a period has 30 attempts, and a field or step with fewer than 30 attempts behind it gets no number
-* **Pro analytics** adds 90-day and custom ranges, checkout and outcome filters, comparisons, recognized revenue, recovery attribution, and CSV breakdowns
-* **No external analytics service** and no invented historical backfill; reporting starts with measured activity
+= With the Pro add-on =
 
 The separately installed **Pro add-on** adds Google Places Address Autocomplete, Date, Time, DateTime, File Upload, Fee, and Repeater fields; cart/payment/shipping conditions; up to ten order bumps with discounts and cart rules; a four-email recovery sequence; secure cart resume; and advanced revenue analytics. Lite does not ship or load those implementations, and its settings show one contextual upgrade prompt instead of locked controls.
-
-= Order bump =
-
-Offer one more product just above the Place order button. The shopper adds it with one tick, without leaving the checkout. Works on Classic Checkout and the Checkout block.
-
-* **One product**, simple or with variations; the shopper picks the variation in the offer
-* **Your title, description and image**
-* **Not offered** when the product is already in the cart, cannot be bought, is out of stock or on backorder
-* **An ordinary order line**: stock, tax, coupons, refunds and emails are WooCommerce's own
-* **Revenue Analytics** shows checkouts that saw the offer, acceptances, orders with the bump and bump revenue after refunds, tax included
-* **Off switch** under Checkout Lift → Settings removes the offer and its assets
-
-A Checkout block placed on a page other than the store's checkout page still shows the offer, but records no figures for it.
 
 = Built for privacy =
 
@@ -108,21 +116,19 @@ This service is provided by Google, not by this plugin. Its use is subject to th
 
 After activating, look for **Checkout Lift** in the admin menu:
 
-* **Checkout Lift → Checkout Fields** — the field editor and import/export/reset tools
 * **Checkout Lift → Recovery** — captured checkouts and recovery results
 * **Checkout Lift → Order Bump** — the list of order bumps and each bump's page: product, text, image and preview
 * **Checkout Lift → Revenue Analytics** — Lite checkout funnel and potential abandoned value; Pro adds recognized revenue, recovery attribution, comparisons, and detailed filters
+* **Checkout Lift → Checkout Fields** — the field editor and import/export/reset tools
 * **Checkout Lift → Settings** — module switches, checkout experience, recovery, and privacy settings
 
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install it from the Plugins screen
 2. Activate it through the **Plugins** screen
-3. Go to **Checkout Lift → Checkout Fields**
-4. Drag to reorder, use the toggles to show, hide, or require a field, and **Add field** for your own
-5. Save, then open your checkout and confirm it reads the way you want
-
-To turn on Checkout Recovery, go to **Checkout Lift → Settings → Recovery** and enable tracking. Read the privacy settings on that screen before you do: they decide whether a consent box appears and how long records are kept.
+3. Go to **Checkout Lift → Settings → Recovery** and enable tracking. Read the privacy settings on that screen first: they decide whether a consent box appears and how long records are kept
+4. Open **Checkout Lift → Revenue Analytics** as checkouts come in. Figures start from the moment tracking is on; nothing is filled in for the time before
+5. Add an order bump under **Checkout Lift → Order Bump**, and change what the checkout asks for under **Checkout Lift → Checkout Fields**
 
 == Frequently Asked Questions ==
 
@@ -162,9 +168,9 @@ As long as you choose, and no longer. The default is 60 days. Scheduled bounded 
 
 That is your decision for recovery/contact data, and the plugin makes it explicit. With the consent box on, no name, email, phone, address, or recoverable cart record is stored until the customer ticks it, and the box is never pre-ticked. When checkout recording is enabled, a separate anonymous analytics row records each checkout visit, its lifecycle and server-confirmed order facts, without contact details, whether or not the box is ticked. Store managers, known bots and orders paid in a gateway's test mode are not recorded. The merchant remains responsible for deciding the appropriate legal basis and disclosure for measurement in their jurisdiction.
 
-= Does Lite send reminder emails? =
+= Does it send abandoned cart recovery emails? =
 
-No. Lite records eligible unfinished checkouts and shows their potential cart value. Automated recovery emails and protected cart-resume links require the separately installed Pro add-on.
+Not on its own. Lite records eligible abandoned carts and shows their potential cart value. Automated abandoned cart recovery emails and protected cart-resume links require the separately installed Pro add-on.
 
 = Do coupons apply to an order bump? =
 
@@ -202,9 +208,11 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
-= Unreleased =
+= 1.4.0 =
 * New: The Revenue Analytics overview shows the previous 7 or 30 days next to each figure, with a note that a change between periods is not proof of its cause. A rate is compared only when both periods have at least 30 finished checkouts
 * Change: Uninstalling with data deletion on also removes the Pro add-on's per-email recovery table, its weekly summary settings and the summary's scheduled event. Coupons made by Pro are kept, because orders may refer to them
+* Change: Tested up to WordPress 7.2
+* Change: The plugin description now leads with abandoned cart tracking, abandoned cart recovery (Pro) and the order bump
 
 = 1.3.1 =
 * New: With the Pro add-on, a deleted order bump moves to an Archive under the list on the Order Bump screen. Its figures stay in Revenue Analytics until you delete it permanently from the Archive, which removes its figures too. Orders are not changed
@@ -303,6 +311,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Revenue Analytics shows the previous 7 or 30 days next to each figure. Tested up to WordPress 7.2.
 
 = 1.3.1 =
 With the Pro add-on, deleted order bumps keep their figures in an Archive until you delete them permanently. Also fixes a failed delete of the first order bump.
