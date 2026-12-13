@@ -6,7 +6,7 @@
 
 import { __ } from '@wordpress/i18n';
 
-import { formatMoney, formatDate } from './format';
+import { formatAmount, formatDate } from './format';
 
 /**
  * The human label for a stored status.
@@ -111,7 +111,7 @@ export default function RecentCarts( { carts } ) {
 										) }
 										{ ! cart.name && ! cart.email && ! cart.phone && '—' }
 									</td>
-									<td>{ formatMoney( cart.total, cart.currency ) }</td>
+									<td>{ formatAmount( cart.total, cart.currency ) }</td>
 									<td>
 										{ cart.products?.length > 0
 											? cart.products.map( ( product, index ) => (

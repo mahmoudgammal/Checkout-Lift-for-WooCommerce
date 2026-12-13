@@ -24,6 +24,12 @@ use WP_Term;
  * backorder is not offered; a variation left open to any value of an
  * attribute is offered with a choice of that value (owner decisions,
  * 2026-12-05).
+ *
+ * The type is the product's own, exactly: a subscription, a bundle or any
+ * other type an extension adds is not offered, also when its class answers
+ * to "simple" or "variable" as well. A product sold individually is offered
+ * like any other: a bump adds one unit, and is not shown while the product
+ * is already in the cart (owner decisions, 2026-12-13).
  */
 final class BumpProduct {
 
@@ -61,11 +67,13 @@ final class BumpProduct {
 			return self::MISSING;
 		}
 
-		if ( $product->is_type( 'variable' ) ) {
+		$type = $product->get_type();
+
+		if ( 'variable' === $type ) {
 			return 'publish' === $product->get_status() && array() !== $this->choices( $product_id ) ? '' : self::UNAVAILABLE;
 		}
 
-		if ( ! $product->is_type( 'simple' ) ) {
+		if ( 'simple' !== $type ) {
 			return self::WRONG_TYPE;
 		}
 
@@ -168,7 +176,7 @@ final class BumpProduct {
 		$product = $this->product( $product_id );
 		$choices = array();
 
-		if ( ! $product instanceof WC_Product_Variable ) {
+		if ( ! $product instanceof WC_Product_Variable || 'variable' !== $product->get_type() ) {
 			return $choices;
 		}
 

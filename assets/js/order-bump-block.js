@@ -18,6 +18,15 @@
  * The price and image are markup the server already filtered, so they are
  * set as markup; the title and description are text.
  *
+ * Once the cart has followed an answer, a screen reader is told that the
+ * offer went in or out and what the order's total is now, in words that come
+ * with the script's data. Nothing is said when the cart did not follow the
+ * answer; WooCommerce shows and announces its own message then.
+ *
+ * The controls are disabled while an answer is on its way, and a browser
+ * takes the focus off a disabled control. When the answer is back, the focus
+ * returns to the control the shopper used, unless they moved on meanwhile.
+ *
  * @package SimpleCheckoutFieldsEditor
  */
 
@@ -32,6 +41,36 @@
 
 	var NAMESPACE = 'checkout-lift-order-bump';
 	var el = element.createElement;
+	var settings = window.wc.wcSettings;
+	var messages = ( settings && settings.getSetting && settings.getSetting( NAMESPACE + '_data', {} ) ) || {};
+
+	function offersOf( cart ) {
+		var extension = cart && cart.extensions && cart.extensions[ NAMESPACE ];
+
+		return ( extension && extension.offers ) || [];
+	}
+
+	// Tell a screen reader what an answer did, once the cart shows it did.
+	function announce( id, wanted ) {
+		var speak = window.wp.a11y && window.wp.a11y.speak;
+		var prices = window.wc.priceFormat;
+		var message = wanted ? messages.added : messages.removed;
+
+		if ( ! speak || ! prices || ! message || ! data.select ) {
+			return;
+		}
+
+		var cart = data.select( 'wc/store/cart' ).getCartData();
+		var accepted = offersOf( cart ).some( function ( offer ) {
+			return offer.id === id && offer.accepted;
+		} );
+
+		if ( accepted !== wanted || ! cart.totals ) {
+			return;
+		}
+
+		speak( message.replace( '%s', prices.formatPrice( cart.totals.total_price, prices.getCurrencyFromPriceResponse( cart.totals ) ) ) );
+	}
 
 	function markup( className, html ) {
 		return el( 'span', { className: className, dangerouslySetInnerHTML: { __html: html } } );
@@ -39,10 +78,7 @@
 
 	function OrderBumps() {
 		var offers = data.useSelect( function ( select ) {
-			var cart = select( 'wc/store/cart' ).getCartData();
-			var extension = cart && cart.extensions && cart.extensions[ NAMESPACE ];
-
-			return ( extension && extension.offers ) || [];
+			return offersOf( select( 'wc/store/cart' ).getCartData() );
 		}, [] );
 
 		if ( ! offers.length ) {
@@ -73,6 +109,25 @@
 		var pickingValues = element.useState( {} );
 		var pickedValues = pickingValues[ 0 ];
 		var setPickedValues = pickingValues[ 1 ];
+		// The control that had the focus when an answer was sent.
+		var returning = element.useRef( null );
+
+		element.useEffect(
+			function () {
+				var control = returning.current;
+
+				if ( null !== sent || ! control ) {
+					return;
+				}
+
+				returning.current = null;
+
+				if ( control.isConnected && ( ! document.activeElement || document.activeElement === document.body ) ) {
+					control.focus();
+				}
+			},
+			[ sent ]
+		);
 
 
 		var choices = offer.choices || [];
@@ -113,8 +168,10 @@
 
 		var values = valuesOf( chosen, pickedValues );
 
-		function send( wanted, variationId, openValues ) {
+		function send( control, wanted, variationId, openValues ) {
 			var answer = { id: offer.id, accepted: wanted };
+
+			returning.current = document.activeElement === control ? control : null;
 
 			// Only a product with variations has one to name.
 			if ( choices.length ) {
@@ -129,15 +186,20 @@
 			setSent( wanted );
 			checkout
 				.extensionCartUpdate( { namespace: NAMESPACE, data: answer } )
-				// The cart store shows the server's message; the box follows the cart.
-				.catch( function () {} )
+				.then(
+					function () {
+						announce( offer.id, wanted );
+					},
+					// The cart store shows the server's message; the box follows the cart.
+					function () {}
+				)
 				.then( function () {
 					setSent( null );
 				} );
 		}
 
 		function change( event ) {
-			send( !! event.target.checked, variation, values );
+			send( event.target, !! event.target.checked, variation, values );
 		}
 
 		function pick( event ) {
@@ -146,7 +208,7 @@
 			setPicked( id );
 
 			if ( accepted ) {
-				send( true, id, valuesOf( choiceOf( id ), pickedValues ) );
+				send( event.target, true, id, valuesOf( choiceOf( id ), pickedValues ) );
 			}
 		}
 
@@ -158,7 +220,7 @@
 				setPickedValues( picks );
 
 				if ( accepted ) {
-					send( true, variation, valuesOf( chosen, picks ) );
+					send( event.target, true, variation, valuesOf( chosen, picks ) );
 				}
 			};
 		}

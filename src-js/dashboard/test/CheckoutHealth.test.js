@@ -6,7 +6,7 @@
 
 import { render, screen } from '@testing-library/react';
 
-import CheckoutHealth from '../CheckoutHealth';
+import CheckoutHealth, { furthestStop } from '../CheckoutHealth';
 
 const ready = {
 	attempts: 120,
@@ -37,7 +37,7 @@ describe( 'CheckoutHealth', () => {
 
 		screen.getByText( 'Checkout health is shown once a period has at least 30 checkout attempts. This period has 12.' );
 		expect( screen.queryByText( 'Fields that fail most' ) ).toBeNull();
-		screen.getByText( 'These are signals from checkout behaviour, not proof of why a shopper left.' );
+		expect( screen.queryByText( 'Placement rate' ) ).toBeNull();
 	} );
 
 	it( 'shows the two figures, the fields with their reason, and a link only for editable fields', () => {
@@ -51,6 +51,7 @@ describe( 'CheckoutHealth', () => {
 		screen.getByText( 'Mostly left empty' );
 		expect( screen.getAllByRole( 'link', { name: 'Edit in Checkout Fields' } ) ).toHaveLength( 1 );
 		screen.getByText( 'Other fields also failed, each in fewer than 30 attempts, so they are not listed.' );
+		screen.getByLabelText( 'These are signals from checkout behaviour, not proof of why a shopper left.' );
 	} );
 
 	it( 'shows a step with fewer than 30 abandoned attempts without a number', () => {
@@ -58,6 +59,7 @@ describe( 'CheckoutHealth', () => {
 
 		screen.getByText( '50%' );
 		expect( screen.getAllByText( 'Fewer than 30' ) ).toHaveLength( 3 );
+		screen.getByText( '50% of abandoned attempts got no further than: Opened checkout only.' );
 	} );
 
 	it( 'says so when nothing failed or nothing was abandoned', () => {
@@ -65,5 +67,22 @@ describe( 'CheckoutHealth', () => {
 
 		screen.getByText( 'No field errors were recorded in this period.' );
 		screen.getByText( 'No attempts were abandoned in this period.' );
+	} );
+
+	it( 'shows a dash in the ring when the period has no placement rate', () => {
+		const { container } = render( <CheckoutHealth friction={ ready } placementRate={ null } /> );
+
+		expect( container.querySelector( '.scfe-ring__figure' ).textContent ).toBe( '—' );
+	} );
+} );
+
+describe( 'furthestStop', () => {
+	it( 'names the step with the largest known share', () => {
+		expect( furthestStop( { rows: [ { step: 'opened', share: 20 }, { step: 'payment', share: 45.5 }, { step: 'shipping', share: null } ] } ) ).toBe( '45.5% of abandoned attempts got no further than: Chose payment.' );
+	} );
+
+	it( 'says nothing when no step has a share', () => {
+		expect( furthestStop( { rows: [ { step: 'opened', share: null } ] } ) ).toBe( '' );
+		expect( furthestStop( { rows: [] } ) ).toBe( '' );
 	} );
 } );

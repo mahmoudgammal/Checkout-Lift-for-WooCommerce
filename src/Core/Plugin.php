@@ -517,6 +517,7 @@ final class Plugin {
 		$styles   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpStyles( $offers, $this->plugin_url(), $this->version() );
 		$archive  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpArchive();
 		$records  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpRecords( new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames() );
+		$spoken   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpAnnouncement();
 
 		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\OrderBumpModule(
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpPage(),
@@ -530,7 +531,11 @@ final class Plugin {
 			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpController( $settings, new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpFormat( $products ), $bumps, $archive, $records ),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpArchiveController( $archive, $records, $bumps ),
-			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpField( $offers, $content ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpField(
+				$offers,
+				$content,
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpScript( $spoken, $this->plugin_url(), $this->version() )
+			),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\ClassicBumpChoice(
 				$offers,
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\SerializedCheckoutDataParser()
@@ -538,7 +543,7 @@ final class Plugin {
 			$styles,
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBump(
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBumpCart( $offers, $content ),
-				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBumpIntegration( $offers, $this->plugin_url(), $this->version() ),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBumpIntegration( $offers, $spoken, $this->plugin_url(), $this->version() ),
 				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BlocksBumpPlacement( $offers, $styles )
 			),
 			$this->order_bump_tracking( $bumps, $cart ),

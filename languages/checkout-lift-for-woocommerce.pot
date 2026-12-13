@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T11:38:41+01:00\n"
+"POT-Creation-Date: 2026-12-13T21:32:09+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: checkout-lift-for-woocommerce\n"
@@ -77,7 +77,7 @@ msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:93
 #: build/dashboard.js:1
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Status"
 msgstr ""
 
@@ -113,7 +113,6 @@ msgid "Cart total"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:100
-#: build/dashboard.js:3
 msgid "Currency"
 msgstr ""
 
@@ -228,7 +227,7 @@ msgid "WPML and Polylang support"
 msgstr ""
 
 #: src/Core/Settings/ModuleSettings.php:59
-#: build/dashboard.js:2
+#: build/dashboard.js:5
 msgid "Order bump"
 msgstr ""
 
@@ -464,6 +463,18 @@ msgstr ""
 msgid "The offer could not be updated. Please try again."
 msgstr ""
 
+#. translators: %s: the order total with its currency, for example "EGP 370.00".
+#: src/Modules/OrderBump/BumpAnnouncement.php:28
+#, php-format
+msgid "Added to your order. Order total: %s"
+msgstr ""
+
+#. translators: %s: the order total with its currency, for example "EGP 250.00".
+#: src/Modules/OrderBump/BumpAnnouncement.php:30
+#, php-format
+msgid "Removed from your order. Order total: %s"
+msgstr ""
+
 #: src/Modules/OrderBump/BumpArchiveController.php:102
 msgid "This order bump is not in the archive. Reload the page."
 msgstr ""
@@ -573,9 +584,13 @@ msgstr ""
 msgid "Shipping address"
 msgstr ""
 
+#: src/Modules/RevenueAnalytics/RevenueController.php:86
+msgid "Choose a first and a last day, at most a year apart, with the first day not in the future."
+msgstr ""
+
 #: src/Modules/RevenueAnalytics/RevenuePage.php:27
 #: src/Modules/RevenueAnalytics/RevenuePage.php:28
-#: build/dashboard.js:3
+#: build/dashboard.js:6
 msgid "Revenue Analytics"
 msgstr ""
 
@@ -622,12 +637,12 @@ msgid "Order"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "In progress"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/dashboard.js:3
+#: build/dashboard.js:6
 msgid "Abandoned"
 msgstr ""
 
@@ -868,7 +883,7 @@ msgid "Update field"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Cancel"
 msgstr ""
 
@@ -941,12 +956,12 @@ msgid "conditional"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Move up"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Move down"
 msgstr ""
 
@@ -1135,7 +1150,7 @@ msgid "Checkout"
 msgstr ""
 
 #: build/dashboard.js:1
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Order bumps"
 msgstr ""
 
@@ -1143,532 +1158,584 @@ msgstr ""
 msgid "Everything the plugin can do, and how each part behaves."
 msgstr ""
 
-#: build/dashboard.js:1
-msgid "Mostly left empty"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Mostly not accepted as entered"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Mostly refused by a field rule"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Reason not known"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Edit in Checkout Fields"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Other fields also failed, each in fewer than 30 attempts, so they are not listed."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "No field errors were recorded in this period."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Opened checkout only"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Chose shipping"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Chose payment"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Pressed Place order"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Fewer than 30"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "No attempts were abandoned in this period."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Checkout health"
-msgstr ""
-
-#: build/dashboard.js:1
-#: build/dashboard.js:3
-msgid "Placement rate"
-msgstr ""
-
-#: build/dashboard.js:1
-#: build/dashboard.js:3
-msgid "Placed orders divided by closed attempts"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Attempts with a field error"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Place order was stopped at least once because of a field"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Fields that fail most"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Share of checkout attempts with an error on the field."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Where abandoned attempts stop"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "The furthest step each abandoned attempt reached."
-msgstr ""
-
-#. translators: 1: attempts needed, 2: attempts in the period.
-#: build/dashboard.js:2
-#, js-format
-msgid "Checkout health is shown once a period has at least %1$d checkout attempts. This period has %2$d."
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "These are signals from checkout behaviour, not proof of why a shopper left."
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Checkouts shown the offer"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Checkout attempts that opened with the offer on the page"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Checkouts that accepted it"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Checkout attempts where the shopper added the offer"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Orders with the offer"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Orders placed in this period with the offer in them"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Order bump revenue"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "The offer’s line with its tax, after refunds"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Only measured checkouts are counted. These figures do not show what shoppers would have bought without the offer."
-msgstr ""
-
-#: build/dashboard.js:2
-#: build/dashboard.js:3
-msgid "Checkout attempts"
-msgstr ""
-
-#: build/dashboard.js:2
-#: build/dashboard.js:3
-msgid "Orders placed"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Abandoned attempts"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Checkout funnel"
-msgstr ""
-
 #. translators: 1: number of days, 2: the figure for those days.
-#: build/dashboard.js:3
+#: build/dashboard.js:2
 #, js-format
 msgid "Previous %1$d days: %2$s"
 msgstr ""
 
+#. translators: 1: change with its sign and unit, such as +12.5%, 2: number of days.
 #: build/dashboard.js:3
-msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
+#, js-format
+msgid "%1$s vs the %2$d days before"
 msgstr ""
 
 #: build/dashboard.js:3
-msgid "Period"
+msgid "Opened checkout only"
 msgstr ""
 
 #: build/dashboard.js:3
+msgid "Chose shipping"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Chose payment"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Pressed Place order"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Mostly left empty"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Mostly not accepted as entered"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Mostly refused by a field rule"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Reason not known"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Edit in Checkout Fields"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Other fields also failed, each in fewer than 30 attempts, so they are not listed."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "No field errors were recorded in this period."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Fewer than 30"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "No attempts were abandoned in this period."
+msgstr ""
+
+#. translators: 1: attempts needed, 2: attempts in the period.
+#: build/dashboard.js:4
+#, js-format
+msgid "Checkout health is shown once a period has at least %1$d checkout attempts. This period has %2$d."
+msgstr ""
+
+#. translators: 1: share of abandoned attempts, 2: checkout step.
+#: build/dashboard.js:5
+#, js-format
+msgid "%1$s%% of abandoned attempts got no further than: %2$s."
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Checkout health"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "These are signals from checkout behaviour, not proof of why a shopper left."
+msgstr ""
+
+#: build/dashboard.js:5
+#: build/dashboard.js:6
+msgid "Placement rate"
+msgstr ""
+
+#: build/dashboard.js:5
+#: build/dashboard.js:6
+msgid "Placed orders divided by closed attempts"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Attempts with a field error"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Place order was stopped at least once because of a field"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Where abandoned attempts stop"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "The furthest step each abandoned attempt reached."
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Fields that fail most"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Share of checkout attempts with an error on the field."
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Only measured checkouts are counted. These figures do not show what shoppers would have bought without the offer."
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Checkouts shown the offer"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Checkout attempts that opened with the offer on the page"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Checkouts that accepted it"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Checkout attempts where the shopper added the offer"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Orders with the offer"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Orders placed in this period with the offer in them"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Order bump revenue"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "The offer’s line with its tax, after refunds"
+msgstr ""
+
+#: build/dashboard.js:5
 msgid "Last 7 days"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:5
 msgid "Last 30 days"
 msgstr ""
 
-#: build/dashboard.js:3
-msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
+#: build/dashboard.js:5
+msgid "Period"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:5
+msgid "Custom range"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "From"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "To"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Overview"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "Revenue"
+msgstr ""
+
+#: build/dashboard.js:5
+msgid "A summary appears once 30 checkouts have finished in the period."
+msgstr ""
+
+#. translators: 1: checkouts out of ten that ended in an order, 2: checkouts out of ten that were abandoned.
+#: build/dashboard.js:6
+#, js-format
+msgid "Of every 10 finished checkouts, %1$d ended in an order and %2$d were abandoned."
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Checkout attempts"
+msgstr ""
+
+#: build/dashboard.js:6
+#: build/dashboard.js:7
+msgid "Orders placed"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Abandoned attempts"
+msgstr ""
+
+#: build/dashboard.js:6
+msgid "Checkout funnel"
+msgstr ""
+
+#: build/dashboard.js:6
 msgid "Distinct measured sessions"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:6
 msgid "Orders created"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:6
+msgid "pts"
+msgstr ""
+
+#: build/dashboard.js:6
 msgid "Inactive beyond your threshold"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:6
 msgid "Potential abandoned checkout value"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:6
 msgid "Captured cart value; not guaranteed lost or recoverable revenue"
 msgstr ""
 
-#: build/dashboard.js:3
-msgid "Each figure also shows the period of the same length just before. A rate is compared only when both periods have at least 30 finished checkouts. A change between periods is not proof of what caused it."
-msgstr ""
-
-#: build/dashboard.js:3
+#: build/dashboard.js:6
 msgid "Turn abandoned checkout value into recovered orders"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:6
 msgid "A separate add-on can automate recovery and add deeper reporting."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Explore recovery add-ons"
 msgstr ""
 
-#: build/dashboard.js:3
-msgid "You can see the lost value. The add-on helps win it back."
+#: build/dashboard.js:6
+msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
 msgstr ""
 
-#: build/dashboard.js:3
+#. translators: %s: currency code, such as EGP.
+#: build/dashboard.js:7
+#, js-format
+msgid "Store currency: %s"
+msgstr ""
+
+#: build/dashboard.js:7
+msgid "Each figure also shows the period of the same length just before. A rate is compared only when both periods have at least 30 finished checkouts. A change between periods is not proof of what caused it."
+msgstr ""
+
+#: build/dashboard.js:7
+msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
+msgstr ""
+
+#: build/dashboard.js:7
+msgid "You can see the potential value. The add-on helps recover it."
+msgstr ""
+
+#: build/dashboard.js:7
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Untitled order bump"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The chosen product no longer exists. Choose another product."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The chosen product is not a simple or variable product, so it is not offered. Choose a simple or variable product."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The chosen product cannot be bought right now (not published, out of stock or on backorder; for a variable product, none of its variations can be bought), so it is not offered until it can be."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Choose a product to offer."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Find a product"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Type a product name. Simple and variable published products; the shopper chooses the variation of a variable product in the offer."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "No products found."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Product to offer"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Remove product"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "No product chosen."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Image"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The product image"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "No image"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "An image from the media library"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Choose the offer image"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Choose image"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Product"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "What the shopper sees"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Title"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Leave empty to use the product name."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Description"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "More order bumps come with Checkout Lift Pro"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "See Checkout Lift Pro"
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 #, js-format
 msgid "“%s” is now shown on checkout."
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 #, js-format
 msgid "“%s” is no longer shown on checkout."
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 #, js-format
 msgid "Delete “%s”?"
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 #, js-format
 msgid "Show “%s” on checkout"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Add order bump"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Offer extra products above the Place order button. The shopper adds one with one tick; it is never ticked for them."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "This store has ten order bumps, the most it can have. Delete one to add another."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Name"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Shown"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Created"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Last modified"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Actions"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "No order bumps yet. Add one to offer it on checkout."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Not offered"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The new order is saved."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Delete"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Delete order bump"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Order bump deleted."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Choose a product to see the offer."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "A guide to the offer. On checkout it takes your theme’s look."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The price shows once the order bump is saved."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Shown on checkout"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Not shown"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "← All order bumps"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "This order bump does not exist. It may have been deleted."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "New order bump"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Preview"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Switch the order bump on in the list of order bumps."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Order bump saved."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Save order bump"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "You have unsaved changes."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Leave without saving?"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Your changes to this order bump are not saved and will be lost."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Leave without saving"
 msgstr ""
 
 #. translators: %s: name of the deleted order bump.
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 #, js-format
 msgid "Delete “%s” for good?"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Archive"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Deleted order bumps. Their figures stay in Revenue Analytics until you delete them for good."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Deleted"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Delete permanently"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Its figures are removed from Revenue Analytics. Orders are not changed. This cannot be undone."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The order bump and its figures are deleted."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "The dashboard could not load its figures."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Abandoned checkouts"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Still being filled in"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Tracked checkouts that became orders"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "Checkout Activity"
 msgstr ""
 
-#: build/dashboard.js:3
+#: build/dashboard.js:7
 msgid "See unfinished checkouts and the value currently being left behind."
 msgstr ""

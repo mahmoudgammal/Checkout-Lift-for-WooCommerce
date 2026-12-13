@@ -47,12 +47,14 @@ final class ClassicBumpField {
 	/**
 	 * Create the field.
 	 *
-	 * @param BumpOffers  $offers  Which bumps this shopper is shown.
-	 * @param BumpContent $content What an offer says.
+	 * @param BumpOffers        $offers  Which bumps this shopper is shown.
+	 * @param BumpContent       $content What an offer says.
+	 * @param ClassicBumpScript $script  The script an offer on the page needs.
 	 */
 	public function __construct(
 		private BumpOffers $offers,
-		private BumpContent $content
+		private BumpContent $content,
+		private ClassicBumpScript $script
 	) {
 	}
 
@@ -60,7 +62,13 @@ final class ClassicBumpField {
 	 * Print each offer this shopper is shown, in the merchant's order.
 	 */
 	public function render(): void {
-		foreach ( $this->offers->shown() as $offer ) {
+		$offers = $this->offers->shown();
+
+		if ( array() !== $offers ) {
+			$this->script->enqueue();
+		}
+
+		foreach ( $offers as $offer ) {
 			$this->render_offer( $offer );
 		}
 	}

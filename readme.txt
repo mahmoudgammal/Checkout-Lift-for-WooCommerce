@@ -51,10 +51,11 @@ A Checkout block placed on a page other than the store's checkout page still sho
 
 When checkout recording is enabled, the plugin measures a privacy-minimized checkout lifecycle without copying names, contact details, addresses, cart contents, IP addresses, or user-agent strings into analytics:
 
-* **Lite overview filters** for 7 or 30 days and currency
+* **Four tabs and one period for the whole page**: Overview, Checkout health, Order bump and Revenue, for the last 7 or 30 days, in your store's currency
+* **The change against the period just before** next to each figure, and a one-line summary of how many finished checkouts ended in an order
 * **Checkout attempts, placed orders, placement rate, abandoned attempts, and potential abandoned checkout value**
 * **Checkout health** on both checkouts: the share of attempts stopped by a field error, the fields that fail most and whether they were left empty or not accepted, and the step where abandoned attempts stopped. Shown once a period has 30 attempts, and a field or step with fewer than 30 attempts behind it gets no number
-* **Pro analytics** adds 90-day and custom ranges, checkout and outcome filters, comparisons, recognized revenue, recovery attribution, and CSV breakdowns
+* **Pro analytics** adds any range of up to a year, daily trend charts drawn against the period before, recognized revenue, recovery attribution, and CSV breakdowns
 * **No external analytics service** and no invented historical backfill; reporting starts with measured activity
 
 = The field editor =
@@ -118,7 +119,7 @@ After activating, look for **Checkout Lift** in the admin menu:
 
 * **Checkout Lift → Recovery** — captured checkouts and recovery results
 * **Checkout Lift → Order Bump** — the list of order bumps and each bump's page: product, text, image and preview
-* **Checkout Lift → Revenue Analytics** — Lite checkout funnel and potential abandoned value; Pro adds recognized revenue, recovery attribution, comparisons, and detailed filters
+* **Checkout Lift → Revenue Analytics** — Lite checkout funnel and potential abandoned value; Pro adds custom date ranges, trend charts, recognized revenue, recovery attribution, and breakdowns
 * **Checkout Lift → Checkout Fields** — the field editor and import/export/reset tools
 * **Checkout Lift → Settings** — module switches, checkout experience, recovery, and privacy settings
 
@@ -204,12 +205,20 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 4. The Recovery screen, showing captured checkout activity and potential abandoned value
 5. Recovery settings, including recording, consent, abandonment timing, and retention
 6. The checkout, with field widths laid out on a responsive grid
-7. Lite Revenue Analytics, with date and currency filters, checkout funnel, and potential abandoned checkout value
+7. Lite Revenue Analytics, with the period, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
 
 = 1.4.0 =
-* New: The Revenue Analytics overview shows the previous 7 or 30 days next to each figure, with a note that a change between periods is not proof of its cause. A rate is compared only when both periods have at least 30 finished checkouts
+* New: Revenue Analytics is arranged in four tabs (Overview, Checkout health, Order bump, Revenue) with one period for the whole page and a one-line summary of the period
+* New: Each overview figure shows its change against the 7 or 30 days just before, with a note that a change between periods is not proof of its cause. A rate is compared only when both periods have at least 30 finished checkouts
+* Change: Revenue Analytics is shown in your store's currency and the currency list is gone. Checkouts recorded in another currency are not shown on the page
+* Change: Amounts on Revenue Analytics and the Recovery screen are shown without decimals. A currency with three decimals keeps them for amounts under 100. CSV files keep the exact amounts
+* New: The Revenue Analytics tabs can be moved through with the arrow, Home and End keys
+* Fix: A shopper who leaves a cart and later orders with the same email address in another session or on another device no longer stays on the abandoned list. Their unfinished carts are marked completed
+* New: Order bump: after the shopper adds or removes the offer, a screen reader hears "Added to your order" or "Removed from your order" with the new order total, and keyboard focus stays on the offer
+* Fix: Only simple and variable products can be an order bump. A product type from another plugin that builds on them is no longer offered
+* Note: Update Checkout Lift Pro to 1.4.0 at the same time
 * Change: Uninstalling with data deletion on also removes the Pro add-on's per-email recovery table, its weekly summary settings and the summary's scheduled event. Coupons made by Pro are kept, because orders may refer to them
 * Change: Tested up to WordPress 7.2
 * Change: The plugin description now leads with abandoned cart tracking, abandoned cart recovery (Pro) and the order bump
@@ -313,7 +322,7 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 == Upgrade Notice ==
 
 = 1.4.0 =
-Revenue Analytics shows the previous 7 or 30 days next to each figure. Tested up to WordPress 7.2.
+Revenue Analytics has a new layout in tabs, in your store's currency. Update Checkout Lift Pro to 1.4.0 at the same time. Tested up to WordPress 7.2.
 
 = 1.3.1 =
 With the Pro add-on, deleted order bumps keep their figures in an Archive until you delete them permanently. Also fixes a failed delete of the first order bump.

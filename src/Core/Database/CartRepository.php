@@ -246,6 +246,45 @@ final class CartRepository implements CartStore {
 	}
 
 	/**
+	 * Close every unfinished cart of one email address once that address has ordered.
+	 *
+	 * A shopper who leaves a cart and orders later in another session, or on
+	 * another device, is not matched by session. Without this their earlier
+	 * cart stays abandoned and keeps receiving recovery emails.
+	 *
+	 * @param string $email    Billing email of the order.
+	 * @param int    $order_id Created order.
+	 * @return int Carts closed.
+	 */
+	public function close_unfinished_by_email( string $email, int $order_id ): int {
+		global $wpdb;
+
+		$email = strtolower( trim( $email ) );
+
+		if ( '' === $email || $order_id < 1 ) {
+			return 0;
+		}
+
+		list( $open, $abandoned ) = CartColumns::UNFINISHED_STATUSES;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table owned by this plugin; prepare() binds the identifier and every value.
+		$closed = $wpdb->query(
+			$wpdb->prepare(
+				'UPDATE %i SET status = %s, recovered_order_id = %d, updated_at = %s WHERE email = %s AND status IN (%s, %s)',
+				$this->table(),
+				'completed',
+				$order_id,
+				$this->now(),
+				$email,
+				$open,
+				$abandoned
+			)
+		);
+
+		return is_numeric( $closed ) ? (int) $closed : 0;
+	}
+
+	/**
 	 * Delete one cart.
 	 *
 	 * @param int $cart_id Cart identifier.

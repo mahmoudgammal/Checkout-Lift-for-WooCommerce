@@ -17,7 +17,8 @@ use Automattic\WooCommerce\Blocks\Integrations\IntegrationInterface;
  * WooCommerce loads a checkout block's script only through its integration
  * registry: an ordinary footer script runs after the checkout has read the
  * registry and nothing is drawn. The script is registered only for a store
- * that offers a bump today.
+ * that offers a bump today, and gets the words it tells a screen reader as
+ * its script data.
  */
 final class BlocksBumpIntegration implements IntegrationInterface {
 
@@ -26,12 +27,14 @@ final class BlocksBumpIntegration implements IntegrationInterface {
 	/**
 	 * Create the integration.
 	 *
-	 * @param BumpOffers $offers     Whether the store offers a bump today.
-	 * @param string     $plugin_url Plugin directory URL with trailing slash.
-	 * @param string     $version    Plugin version.
+	 * @param BumpOffers       $offers       Whether the store offers a bump today.
+	 * @param BumpAnnouncement $announcement What a screen reader is told.
+	 * @param string           $plugin_url   Plugin directory URL with trailing slash.
+	 * @param string           $version      Plugin version.
 	 */
 	public function __construct(
 		private BumpOffers $offers,
+		private BumpAnnouncement $announcement,
 		private string $plugin_url,
 		private string $version
 	) {
@@ -62,7 +65,7 @@ final class BlocksBumpIntegration implements IntegrationInterface {
 		wp_register_script(
 			self::HANDLE,
 			$this->plugin_url . 'assets/js/order-bump-block.js',
-			array( 'wc-blocks-checkout', 'wp-element', 'wp-data' ),
+			array( 'wc-blocks-checkout', 'wc-price-format', 'wc-settings', 'wp-a11y', 'wp-data', 'wp-element' ),
 			$this->version,
 			true
 		);
@@ -80,6 +83,6 @@ final class BlocksBumpIntegration implements IntegrationInterface {
 
 	/** {@inheritDoc} */
 	public function get_script_data() {
-		return array();
+		return $this->offers->configured() ? $this->announcement->messages() : array();
 	}
 }

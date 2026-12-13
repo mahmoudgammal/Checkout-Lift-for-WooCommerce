@@ -14,7 +14,8 @@ use DesignTich\SimpleCheckoutFieldsEditor\Core\Database\CartRepository;
 use WC_Order;
 
 /**
- * Closes the checkout tracked against the current WooCommerce session.
+ * Closes the checkout tracked against the current WooCommerce session, and
+ * the buyer's unfinished carts from other sessions.
  */
 final class CheckoutCompletion {
 
@@ -49,12 +50,27 @@ final class CheckoutCompletion {
 	}
 
 	/**
-	 * Mark the current tracked cart as completed.
+	 * Close the carts this order ends.
 	 *
 	 * @param WC_Order $order Created order.
 	 */
 	private function close( WC_Order $order ): void {
-		if ( $order->get_id() < 1 || ! function_exists( 'WC' ) || null === WC()->session ) {
+		if ( $order->get_id() < 1 ) {
+			return;
+		}
+
+		$this->close_session_cart( $order );
+		// The shopper's carts from other sessions and devices end with this order too.
+		$this->carts->close_unfinished_by_email( (string) $order->get_billing_email(), $order->get_id() );
+	}
+
+	/**
+	 * Mark the cart tracked against this session as completed.
+	 *
+	 * @param WC_Order $order Created order.
+	 */
+	private function close_session_cart( WC_Order $order ): void {
+		if ( ! function_exists( 'WC' ) || null === WC()->session ) {
 			return;
 		}
 

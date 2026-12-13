@@ -7,6 +7,9 @@
 
 import { __, sprintf } from '@wordpress/i18n';
 
+import CountUp from './CountUp';
+import Hint from './Hint';
+
 const FIELDS_SCREEN = 'admin.php?page=scfe-checkout-fields';
 
 function reasonLabel( reason ) {
@@ -26,8 +29,8 @@ function stepLabel( step ) {
 	}[ step ] || step;
 }
 
-function Bar( { share } ) {
-	return <div className="scfe-bar"><span style={ { width: `${ Math.max( 2, Math.min( 100, share ) ) }%` } } /></div>;
+function Bar( { share, tone = '' } ) {
+	return <div className={ `scfe-bar ${ tone }` }><span style={ { width: `${ Math.max( 2, Math.min( 100, share ) ) }%` } } /></div>;
 }
 
 function Fields( { fields } ) {
@@ -52,8 +55,37 @@ function Stops( { stops } ) {
 
 	return <div className="scfe-chart-list">{ stops.rows.map( ( row ) => <div className="scfe-chart-row" key={ row.step }>
 		<div className="scfe-chart-row__label"><span>{ stepLabel( row.step ) }</span><b>{ null === row.share ? __( 'Fewer than 30', 'checkout-lift-for-woocommerce' ) : `${ row.share }%` }</b></div>
-		{ null !== row.share && <Bar share={ row.share } /> }
+		{ null !== row.share && <Bar share={ row.share } tone="is-left" /> }
 	</div> ) }</div>;
+}
+
+const RING = 2 * Math.PI * 50;
+
+function Ring( { share, label, hint, tone = '' } ) {
+	const known = null !== share;
+
+	return <div className={ `scfe-ring ${ tone }` }>
+		<svg viewBox="0 0 120 120" aria-hidden="true"><circle className="scfe-ring__track" cx="60" cy="60" r="50" /><circle className="scfe-ring__value" cx="60" cy="60" r="50" style={ { strokeDasharray: RING, strokeDashoffset: RING * ( 1 - ( known ? Math.min( 100, share ) : 0 ) / 100 ) } } /></svg>
+		<div className="scfe-ring__figure">{ known ? <CountUp value={ Number( share ) } format={ ( value ) => `${ Math.round( value * 10 ) / 10 }%` } /> : '—' }</div>
+		<div className="scfe-ring__label">{ label } <Hint text={ hint } /></div>
+	</div>;
+}
+
+/**
+ * The step most abandoned attempts got no further than, as one sentence.
+ *
+ * @param {Object} stops Stops of the friction report.
+ * @return {string} Sentence, or an empty string when no step has a share.
+ */
+export function furthestStop( stops ) {
+	const top = stops.rows.filter( ( row ) => null !== row.share ).sort( ( a, b ) => b.share - a.share )[ 0 ];
+
+	return top ? sprintf(
+		/* translators: 1: share of abandoned attempts, 2: checkout step. */
+		__( '%1$s%% of abandoned attempts got no further than: %2$s.', 'checkout-lift-for-woocommerce' ),
+		top.share,
+		stepLabel( top.step )
+	) : '';
 }
 
 export default function CheckoutHealth( { friction, placementRate } ) {
@@ -61,23 +93,33 @@ export default function CheckoutHealth( { friction, placementRate } ) {
 		return null;
 	}
 
-	return <div className="scfe-card scfe-health">
-		<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Checkout health', 'checkout-lift-for-woocommerce' ) }</span></div>
-		{ ! friction.ready ? <p className="scfe-health__empty">{ sprintf(
+	if ( ! friction.ready ) {
+		return <div className="scfe-card scfe-health"><p className="scfe-health__empty">{ sprintf(
 			/* translators: 1: attempts needed, 2: attempts in the period. */
 			__( 'Checkout health is shown once a period has at least %1$d checkout attempts. This period has %2$d.', 'checkout-lift-for-woocommerce' ),
 			friction.minimum,
 			friction.attempts
-		) }</p> : <>
-			<div className="scfe-stats scfe-health__stats">
-				<div className="scfe-stat"><div className="scfe-stat__label">{ __( 'Placement rate', 'checkout-lift-for-woocommerce' ) }</div><div className="scfe-stat__value">{ null === placementRate ? '—' : `${ placementRate }%` }</div><div className="scfe-stat__help">{ __( 'Placed orders divided by closed attempts', 'checkout-lift-for-woocommerce' ) }</div></div>
-				<div className="scfe-stat"><div className="scfe-stat__label">{ __( 'Attempts with a field error', 'checkout-lift-for-woocommerce' ) }</div><div className="scfe-stat__value">{ `${ friction.failure_rate }%` }</div><div className="scfe-stat__help">{ __( 'Place order was stopped at least once because of a field', 'checkout-lift-for-woocommerce' ) }</div></div>
+		) }</p></div>;
+	}
+
+	const reading = furthestStop( friction.stops );
+
+	return <div className="scfe-health">
+		<div className="scfe-card">
+			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Checkout health', 'checkout-lift-for-woocommerce' ) }</span><Hint text={ __( 'These are signals from checkout behaviour, not proof of why a shopper left.', 'checkout-lift-for-woocommerce' ) } /></div>
+			<div className="scfe-rings">
+				<Ring share={ placementRate } label={ __( 'Placement rate', 'checkout-lift-for-woocommerce' ) } hint={ __( 'Placed orders divided by closed attempts', 'checkout-lift-for-woocommerce' ) } />
+				<Ring share={ friction.failure_rate } tone="is-left" label={ __( 'Attempts with a field error', 'checkout-lift-for-woocommerce' ) } hint={ __( 'Place order was stopped at least once because of a field', 'checkout-lift-for-woocommerce' ) } />
 			</div>
-			<div className="scfe-health__lists">
-				<section><h3>{ __( 'Fields that fail most', 'checkout-lift-for-woocommerce' ) }</h3><p className="scfe-health__note">{ __( 'Share of checkout attempts with an error on the field.', 'checkout-lift-for-woocommerce' ) }</p><Fields fields={ friction.fields } /></section>
-				<section><h3>{ __( 'Where abandoned attempts stop', 'checkout-lift-for-woocommerce' ) }</h3><p className="scfe-health__note">{ __( 'The furthest step each abandoned attempt reached.', 'checkout-lift-for-woocommerce' ) }</p><Stops stops={ friction.stops } /></section>
-			</div>
-		</> }
-		<p className="scfe-health__caveat">{ __( 'These are signals from checkout behaviour, not proof of why a shopper left.', 'checkout-lift-for-woocommerce' ) }</p>
+		</div>
+		<div className="scfe-card">
+			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Where abandoned attempts stop', 'checkout-lift-for-woocommerce' ) }</span><Hint text={ __( 'The furthest step each abandoned attempt reached.', 'checkout-lift-for-woocommerce' ) } /></div>
+			<Stops stops={ friction.stops } />
+			{ reading && <p className="scfe-reading">{ reading }</p> }
+		</div>
+		<div className="scfe-card scfe-health__fields">
+			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Fields that fail most', 'checkout-lift-for-woocommerce' ) }</span><Hint text={ __( 'Share of checkout attempts with an error on the field.', 'checkout-lift-for-woocommerce' ) } /></div>
+			<Fields fields={ friction.fields } />
+		</div>
 	</div>;
 }

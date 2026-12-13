@@ -4,30 +4,36 @@
  * @package SimpleCheckoutFieldsEditor
  */
 
-import { formatMoney, formatDate } from '../format';
+import { formatAmount, formatDate } from '../format';
 
-describe( 'formatMoney', () => {
-	it( 'formats an amount in the given currency', () => {
-		const result = formatMoney( 1234.5, 'USD' );
-
-		expect( result ).toContain( '1,234.50' );
+describe( 'formatAmount', () => {
+	it( 'rounds to a whole amount with no decimals', () => {
+		expect( formatAmount( '12584.0000', 'EGP' ) ).toContain( '12,584' );
+		expect( formatAmount( '12584.0000', 'EGP' ) ).not.toContain( '.' );
+		expect( formatAmount( 10673.47, 'EGP' ) ).toContain( '10,673' );
+		expect( formatAmount( 1234.5, 'USD' ) ).toContain( '1,235' );
 	} );
 
-	it( 'treats a missing or unreadable amount as zero rather than NaN', () => {
-		expect( formatMoney( undefined, 'USD' ) ).toContain( '0.00' );
-		expect( formatMoney( 'not a number', 'USD' ) ).toContain( '0.00' );
-		expect( formatMoney( null, 'USD' ) ).toContain( '0.00' );
+	it( 'keeps the thousands separator and drops the decimals of any amount', () => {
+		expect( formatAmount( 5110.05, 'EGP' ) ).toContain( '5,110' );
+		expect( formatAmount( 5110.05, 'EGP' ) ).not.toMatch( /\.\d/ );
+		expect( formatAmount( 45.5, 'EGP' ) ).not.toMatch( /\.\d/ );
+		expect( formatAmount( undefined, 'USD' ) ).not.toMatch( /\.\d/ );
 	} );
 
-	it( 'falls back readably when the currency code is not one Intl knows', () => {
-		const result = formatMoney( 25, 'NOTREAL' );
-
-		expect( result ).toContain( '25.00' );
-		expect( result ).toContain( 'NOTREAL' );
+	it( 'keeps the decimals of a small amount in a currency of three decimals', () => {
+		expect( formatAmount( '1.0840', 'KWD' ) ).toContain( '1.084' );
+		expect( formatAmount( 250.5, 'KWD' ) ).not.toMatch( /\.\d/ );
 	} );
 
-	it( 'still produces something when no currency is given', () => {
-		expect( formatMoney( 10, '' ) ).toContain( '10.00' );
+	it( 'names the currency it was given and never another', () => {
+		expect( formatAmount( 5, 'EGP' ) ).toContain( 'EGP' );
+		expect( formatAmount( 25, 'NOTREAL' ) ).toBe( '25 NOTREAL' );
+		expect( formatAmount( 10, '' ) ).toBe( '10' );
+	} );
+
+	it( 'treats an unreadable amount as zero', () => {
+		expect( formatAmount( 'not a number', '' ) ).toBe( '0' );
 	} );
 } );
 
