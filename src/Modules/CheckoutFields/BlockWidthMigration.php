@@ -60,7 +60,7 @@ final class BlockWidthMigration {
 			return;
 		}
 
-		$stored  = $this->checkout_fields->fields();
+		$stored  = $this->checkout_fields->stored();
 		$changed = array();
 
 		foreach ( array( 'billing', 'shipping' ) as $section ) {

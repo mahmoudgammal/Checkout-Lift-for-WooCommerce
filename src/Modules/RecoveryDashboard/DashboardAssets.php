@@ -125,6 +125,8 @@ final class DashboardAssets {
 				'modules'       => $this->modules->all(),
 				// The add-on's own script is not on every screen; its offer must not show once installed.
 				'proActive'     => (bool) apply_filters( 'scfe_is_pro', false ),
+				// Lite shows the A/B test history only once a test has ended.
+				'pastTests'     => PastTestsController::any(),
 			)
 		);
 

@@ -287,7 +287,8 @@
 	checkout.registerCheckoutBlock( {
 		metadata: {
 			name: 'checkout-lift/order-bump',
-			parent: [ 'woocommerce/checkout-fields-block' ],
+			// The totals block holds the order summary, one of the places a bump can take.
+			parent: [ 'woocommerce/checkout-fields-block', 'woocommerce/checkout-totals-block' ],
 		},
 		component: OrderBumps,
 	} );

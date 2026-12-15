@@ -108,11 +108,11 @@ afterEach( () => {
 	delete window.wp;
 } );
 
-test( 'the block is registered once, for the checkout fields area', () => {
+test( 'the block is registered once, for the checkout fields and the order summary areas', () => {
 	load( OFFER );
 
 	expect( registered ).toHaveLength( 1 );
-	expect( registered[ 0 ].metadata ).toEqual( { name: 'checkout-lift/order-bump', parent: [ 'woocommerce/checkout-fields-block' ] } );
+	expect( registered[ 0 ].metadata ).toEqual( { name: 'checkout-lift/order-bump', parent: [ 'woocommerce/checkout-fields-block', 'woocommerce/checkout-totals-block' ] } );
 	expect( registered[ 0 ].force ).toBeUndefined();
 } );
 

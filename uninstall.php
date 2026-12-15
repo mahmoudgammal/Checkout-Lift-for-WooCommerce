@@ -42,6 +42,7 @@ delete_option( 'scfe_modules' );
 delete_option( 'scfe_order_bump' );
 delete_option( 'scfe_order_bump_archive' );
 delete_option( 'scfe_block_width_migration' );
+delete_option( 'scfe_order_bump_placement' );
 // Checkout Lift Pro: the version of its revenue table (dropped below), so a
 // reinstall creates the table again, and the recovery email opt-out list.
 delete_option( 'scfe_pro_revenue_db_version' );
@@ -55,9 +56,14 @@ delete_transient( 'scfe_pro_source_backfill_idle' );
 // Checkout Lift Pro: its log of when settings changed. Removed after the
 // settings above, whose removal Pro would log if it were still running.
 delete_option( 'scfe_pro_settings_changes' );
+// Checkout Lift Pro: A/B tests, their table's version (the table is dropped
+// below) and their daily check.
+delete_option( 'scfe_experiments' );
+delete_option( 'scfe_pro_experiments_db_version' );
+wp_clear_scheduled_hook( 'scfe_experiments_daily' );
 
 global $wpdb;
 
-foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes' ) as $scfe_table ) {
+foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes', 'scfe_experiment_exposures' ) as $scfe_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $scfe_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifiers cannot be bound, and the name is built from a hardcoded suffix plus the site prefix.
 }

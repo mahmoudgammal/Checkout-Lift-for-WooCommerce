@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\CheckoutFieldsAdmin;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\SettingsLock;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository;
 use UnexpectedValueException;
 
@@ -52,6 +53,12 @@ final class SaveSettingsAction {
 			$settings = $this->sanitized_request_settings();
 		} catch ( UnexpectedValueException $exception ) {
 			wp_send_json_error( $this->error_message( $exception->getMessage() ) );
+		}
+
+		$refusal = ( new SettingsLock() )->refusal( SettingsLock::CHECKOUT_FIELDS, $settings );
+
+		if ( null !== $refusal ) {
+			wp_send_json_error( $refusal->get_error_message() );
 		}
 
 		if ( ! $this->checkout_fields->replace( $settings ) ) {

@@ -32,22 +32,27 @@ final class BlocksBumpPlacement {
 	 *
 	 * @param BumpOffers $offers Whether the store offers a bump today, and which are shown.
 	 * @param BumpStyles $styles The offer's stylesheet.
+	 * @param BumpPlaces $places Which place this request draws the bump in.
 	 */
 	public function __construct(
 		private BumpOffers $offers,
-		private BumpStyles $styles
+		private BumpStyles $styles,
+		private BumpPlaces $places
 	) {
 	}
 
 	/**
-	 * Add the bump's element in front of the rendered Place order block, and
-	 * its stylesheet to the page.
+	 * Add the bump's element beside a rendered checkout block, when that
+	 * block is where this request draws the bump, and its stylesheet to the
+	 * page.
 	 *
-	 * @param mixed $block_content Rendered Place order block.
+	 * @param mixed  $block_content Rendered checkout block.
+	 * @param string $place         Place the block stands for.
+	 * @param bool   $after         Whether the bump goes after the block.
 	 * @return mixed
 	 */
-	public function place( $block_content ) {
-		if ( ! is_string( $block_content ) || ! $this->offers->configured() ) {
+	public function place( $block_content, string $place = BumpPlaces::BEFORE_SUBMIT, bool $after = false ) {
+		if ( ! is_string( $block_content ) || $this->places->current() !== $place || ! $this->offers->configured() ) {
 			return $block_content;
 		}
 
@@ -59,6 +64,6 @@ final class BlocksBumpPlacement {
 			do_action( 'scfe_order_bump_shown', $offer->id() );
 		}
 
-		return self::MARKUP . $block_content;
+		return $after ? $block_content . self::MARKUP : self::MARKUP . $block_content;
 	}
 }

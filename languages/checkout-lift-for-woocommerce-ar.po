@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.4.1\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.4.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: CheckoutLift\n"
 "Language-Team: Arabic\n"
@@ -218,61 +218,61 @@ msgstr "الرمز البريدي / ZIP"
 msgid "Session expired."
 msgstr "انتهت صلاحية الجلسة."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:48
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:49
 #: src/Modules/Multilingual/MultilingualAdminNotice.php:54
 msgid "Permission denied."
 msgstr "ليست لديك الصلاحية."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:58
-#: src/Modules/FieldsAdmin/FieldsController.php:225
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:65
+#: src/Modules/FieldsAdmin/FieldsController.php:232
 msgid "Checkout field settings could not be saved."
 msgstr "تعذر حفظ إعدادات حقول إتمام الطلب."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:63
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:70
 #: build/dashboard.js:2
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:108
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:115
 msgid "Settings data is larger than 1 MB."
 msgstr "بيانات الإعدادات أكبر من 1 ميجابايت."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:109
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:116
 msgid "Settings data is not valid JSON."
 msgstr "بيانات الإعدادات ليست بصيغة JSON صحيحة."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:110
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:117
 msgid "A checkout section is not one of billing, shipping, or order."
 msgstr "أحد أقسام إتمام الطلب ليس الفاتورة أو الشحن أو الطلب."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:111
-#: src/Modules/FieldsAdmin/FieldsController.php:275
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:118
+#: src/Modules/FieldsAdmin/FieldsController.php:282
 msgid "A field key may only contain lowercase letters, numbers, and underscores."
 msgstr "مفتاح الحقل يمكن أن يحتوي فقط على حروف إنجليزية صغيرة وأرقام وشرطات سفلية."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:112
-#: src/Modules/FieldsAdmin/FieldsController.php:276
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:119
+#: src/Modules/FieldsAdmin/FieldsController.php:283
 msgid "A field carries a setting this version does not recognise."
 msgstr "أحد الحقول يحتوي على إعداد لا يتعرف عليه هذا الإصدار."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:113
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:120
 msgid "A field setting has a value of an unsupported type."
 msgstr "أحد إعدادات الحقول له قيمة من نوع غير مدعوم."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:114
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:121
 msgid "A nested setting key contains unsupported characters."
 msgstr "مفتاح إعداد متداخل يحتوي على رموز غير مدعومة."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:115
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:122
 msgid "A field setting is nested more deeply than allowed."
 msgstr "أحد إعدادات الحقول متداخل بعمق أكبر من المسموح."
 
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:116
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:123
 msgid "Settings data has an invalid structure."
 msgstr "بيانات الإعدادات ذات بنية غير صحيحة."
 
 #. translators: 1: error description, 2: the offending key or value.
-#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:125
+#: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:132
 #, php-format
 msgid "%1$s (offending value: \"%2$s\")"
 msgstr "%1$s (القيمة المسببة للمشكلة: \"%2$s\")"
@@ -290,47 +290,47 @@ msgstr "معلومات إضافية"
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:167
+#: src/Modules/FieldsAdmin/AdvancedController.php:168
 msgid "That file does not look like an export from this plugin."
 msgstr "لا يبدو أن هذا الملف تم تصديره من هذه الإضافة."
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:178
+#: src/Modules/FieldsAdmin/AdvancedController.php:179
 msgid "The file contains checkout fields this version cannot read."
 msgstr "يحتوي الملف على حقول إتمام طلب لا يستطيع هذا الإصدار قراءتها."
 
-#: src/Modules/FieldsAdmin/AdvancedController.php:254
+#: src/Modules/FieldsAdmin/AdvancedController.php:267
 msgid "The settings could not be saved completely. Review the current values and try again."
 msgstr "تعذر حفظ الإعدادات بالكامل. راجع القيم الحالية وحاول مرة أخرى."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:195
+#: src/Modules/FieldsAdmin/FieldsController.php:196
 msgid "No fields were submitted."
 msgstr "لم يتم إرسال أي حقول."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:206
+#: src/Modules/FieldsAdmin/FieldsController.php:207
 msgid "These fields changed somewhere else since this screen loaded. Reload to see the current values, then make your changes again."
 msgstr "تم تغيير هذه الحقول من مكان آخر بعد تحميل هذه الشاشة. أعد التحميل لترى القيم الحالية، ثم أجرِ تعديلاتك مرة أخرى."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:238
+#: src/Modules/FieldsAdmin/FieldsController.php:245
 msgid "The shipping setting could not be saved."
 msgstr "تعذر حفظ إعداد الشحن."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:256
+#: src/Modules/FieldsAdmin/FieldsController.php:263
 msgid "Billing Fields"
 msgstr "حقول الفاتورة"
 
-#: src/Modules/FieldsAdmin/FieldsController.php:257
+#: src/Modules/FieldsAdmin/FieldsController.php:264
 msgid "Shipping Fields"
 msgstr "حقول الشحن"
 
-#: src/Modules/FieldsAdmin/FieldsController.php:258
+#: src/Modules/FieldsAdmin/FieldsController.php:265
 msgid "Additional Fields"
 msgstr "حقول إضافية"
 
-#: src/Modules/FieldsAdmin/FieldsController.php:274
+#: src/Modules/FieldsAdmin/FieldsController.php:281
 msgid "A section is not one of billing, shipping, or order."
 msgstr "أحد الأقسام ليس الفاتورة أو الشحن أو الطلب."
 
-#: src/Modules/FieldsAdmin/FieldsController.php:277
+#: src/Modules/FieldsAdmin/FieldsController.php:284
 msgid "The submitted fields have an invalid structure."
 msgstr "الحقول المرسلة ذات بنية غير صحيحة."
 
@@ -388,7 +388,7 @@ msgstr "رقم الهاتف طويل جدًا"
 msgid "Recovery"
 msgstr "الاسترداد"
 
-#: src/Modules/RecoveryDashboard/SettingsController.php:120
+#: src/Modules/RecoveryDashboard/SettingsController.php:128
 msgid "Recovery settings could not be saved completely. Review the current values and try again."
 msgstr "تعذر حفظ إعدادات الاسترداد بالكامل. راجع القيم الحالية وحاول مرة أخرى."
 
@@ -1270,7 +1270,7 @@ msgstr "القيم الظاهرة كمختارة للخصائص التي يتر�
 msgid "The offer could not be updated. Please try again."
 msgstr "تعذر تحديث العرض. يرجى المحاولة مرة أخرى."
 
-#: src/Modules/OrderBump/BumpController.php:148
+#: src/Modules/OrderBump/BumpController.php:155
 msgid "The order bump could not be saved. Try again."
 msgstr "تعذر حفظ العرض الإضافي. حاول مرة أخرى."
 
@@ -1411,7 +1411,7 @@ msgstr "معرّف العرض الإضافي."
 msgid "Order bumps shown to this cart, in the merchant's order."
 msgstr "العروض الإضافية المعروضة لهذه السلة، بالترتيب الذي حدّده التاجر."
 
-#: src/Modules/OrderBump/BumpController.php:132
+#: src/Modules/OrderBump/BumpController.php:133
 msgid "Another order bump already offers this product. Choose another product."
 msgstr "يوجد عرض إضافي آخر يقدّم هذا المنتج بالفعل. اختر منتجًا آخر."
 
@@ -1420,7 +1420,7 @@ msgid "An offer from checkout is added once. To buy more, add the product from i
 msgstr "يُضاف العرض من صفحة الدفع مرة واحدة. لشراء كمية أكبر، أضف المنتج من صفحته."
 
 #. translators: %s: names of the values left out, separated by commas.
-#: src/Modules/OrderBump/BumpController.php:115
+#: src/Modules/OrderBump/BumpController.php:116
 #, php-format
 msgid "The order bump was sent without these values: %s. Reload the page and try again."
 msgstr "أُرسل العرض الإضافي بدون هذه القيم: %s. أعد تحميل الصفحة وحاول مرة أخرى."
@@ -1586,11 +1586,11 @@ msgstr "تغييراتك على هذا العرض الإضافي غير محفو
 msgid "Leave without saving"
 msgstr "المغادرة بدون حفظ"
 
-#: src/Modules/OrderBump/BumpController.php:172
+#: src/Modules/OrderBump/BumpController.php:179
 msgid "This order bump cannot be deleted. Switch it off to stop offering it."
 msgstr "لا يمكن حذف هذا العرض الإضافي. أوقفه لتتوقف عن عرضه."
 
-#: src/Modules/OrderBump/BumpController.php:184
+#: src/Modules/OrderBump/BumpController.php:198
 msgid "The order bump could not be deleted. Try again."
 msgstr "تعذّر حذف العرض الإضافي. حاول مرة أخرى."
 
@@ -1745,7 +1745,7 @@ msgstr "نسبة محاولات إتمام الطلب التي فيها خطأ �
 #. Plugin URI of the plugin
 #: checkout-lift-for-woocommerce.php
 msgid "https://mahmoudgamal.net/products/checkout-lift-for-woocommerce"
-msgstr ""
+msgstr "https://mahmoudgamal.net/products/checkout-lift-for-woocommerce"
 
 #. Author of the plugin
 #: checkout-lift-for-woocommerce.php
@@ -1755,4 +1755,108 @@ msgstr "CheckoutLift"
 #. Author URI of the plugin
 #: checkout-lift-for-woocommerce.php
 msgid "https://mahmoudgamal.net/"
-msgstr ""
+msgstr "https://mahmoudgamal.net/"
+
+#: build/dashboard.js:2
+msgid "Original"
+msgstr "الأصلية"
+
+#: build/dashboard.js:2
+msgid "Variant"
+msgstr "البديلة"
+
+#: build/dashboard.js:2
+msgid "Guardrail broken: the variant loses orders"
+msgstr "تجاوز حد الأمان: النسخة البديلة تخسر طلبات"
+
+#: build/dashboard.js:2
+msgid "The variant wins"
+msgstr "النسخة البديلة تفوز"
+
+#: build/dashboard.js:2
+msgid "The original wins"
+msgstr "النسخة الأصلية تفوز"
+
+#: build/dashboard.js:2
+msgid "No clear difference"
+msgstr "لا فرق واضح"
+
+#: build/dashboard.js:2
+msgid "Not enough evidence yet"
+msgstr "لا توجد أدلة كافية بعد"
+
+#: build/dashboard.js:2
+msgid "Version"
+msgstr "النسخة"
+
+#: build/dashboard.js:2
+msgid "Taking part"
+msgstr "المشاركون"
+
+#: build/dashboard.js:2
+msgid "Orders"
+msgstr "الطلبات"
+
+#: build/dashboard.js:2
+msgid "Order rate"
+msgstr "معدل الطلبات"
+
+#: build/dashboard.js:2
+msgid "Revenue per person"
+msgstr "الإيراد لكل شخص"
+
+#: build/dashboard.js:2
+msgid "The test history could not load."
+msgstr "تعذّر تحميل سجل الاختبارات."
+
+#: build/dashboard.js:2
+msgid "Past A/B tests"
+msgstr "اختبارات A/B السابقة"
+
+#: build/dashboard.js:2
+msgid "No test has ended yet."
+msgstr "لم ينتهِ أي اختبار بعد."
+
+#: build/dashboard.js:2
+msgid "Checkout fields"
+msgstr "حقول إتمام الطلب"
+
+#: build/dashboard.js:2
+msgid "Order bump offer"
+msgstr "محتوى العرض الإضافي"
+
+#: build/dashboard.js:2
+msgid "Order bump place"
+msgstr "مكان العرض الإضافي"
+
+#: build/dashboard.js:2
+msgid "Recovery emails"
+msgstr "رسائل الاسترداد"
+
+#: build/dashboard.js:2
+msgid "The variant won"
+msgstr "فازت النسخة البديلة"
+
+#: build/dashboard.js:2
+msgid "The original won"
+msgstr "فازت النسخة الأصلية"
+
+#: build/dashboard.js:2
+msgid "No clear difference after four weeks"
+msgstr "لا فرق واضح بعد أربعة أسابيع"
+
+#: build/dashboard.js:2
+msgid "Four weeks passed without enough evidence"
+msgstr "مرّت أربعة أسابيع دون أدلة كافية"
+
+#: build/dashboard.js:2
+msgid "Stopped by hand"
+msgstr "أُوقف يدويًا"
+
+#: build/dashboard.js:2
+msgid "Variant applied"
+msgstr "طُبّقت النسخة البديلة"
+
+#: build/dashboard.js:2
+msgid "A/B tests"
+msgstr "اختبارات A/B"

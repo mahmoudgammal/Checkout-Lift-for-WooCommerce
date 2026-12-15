@@ -41,6 +41,11 @@ final class BlocksBump {
 		}
 
 		add_action( 'woocommerce_blocks_checkout_block_registration', array( $this->integration, 'join' ) );
-		add_filter( 'render_block_woocommerce/checkout-actions-block', array( $this->placement, 'place' ) );
+		foreach ( BumpPlaces::all() as $place => $where ) {
+			add_filter(
+				'render_block_' . $where['block'],
+				fn( $block_content ) => $this->placement->place( $block_content, $place, $where['after'] )
+			);
+		}
 	}
 }

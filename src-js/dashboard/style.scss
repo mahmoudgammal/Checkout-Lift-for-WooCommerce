@@ -1495,3 +1495,16 @@ body.scfe-admin.wp-admin {
 	gap: 8px;
 	margin-top: 16px;
 }
+
+.scfe-past-test {
+	padding: 16px 0;
+	border-top: 1px solid var(--scfe-line);
+
+	h3 {
+		margin: 0 0 4px;
+	}
+}
+
+.scfe-test-result__verdict {
+	margin: 8px 0;
+}

@@ -31,7 +31,8 @@ final class CheckoutFieldsRepository {
 	private ?array $display_fields = null;
 
 	/**
-	 * Return the stored checkout fields or an empty array for malformed data.
+	 * Return the checkout fields this request uses, or an empty array for
+	 * malformed data.
 	 *
 	 * @return array<string, array<string, array<string, mixed>>>
 	 */
@@ -40,10 +41,33 @@ final class CheckoutFieldsRepository {
 			return $this->cached_fields;
 		}
 
-		$stored_fields       = get_option( self::OPTION_NAME, array() );
-		$this->cached_fields = $this->is_valid_fields( $stored_fields ) ? $stored_fields : array();
+		$stored = $this->stored();
+
+		/**
+		 * Filter the checkout fields one request uses, without changing what
+		 * is stored. An A/B test shows a shopper its version of the fields
+		 * this way, so the checkout and its server-side checks agree.
+		 *
+		 * @since 1.5.0
+		 *
+		 * @param array<string, array<string, array<string, mixed>>> $stored Stored checkout fields.
+		 */
+		$fields              = apply_filters( 'scfe_checkout_fields', $stored );
+		$this->cached_fields = $this->is_valid_fields( $fields ) ? $fields : $stored;
 
 		return $this->cached_fields;
+	}
+
+	/**
+	 * Return the stored checkout fields as saved, or an empty array for
+	 * malformed data. Writers start from this, never from fields().
+	 *
+	 * @return array<string, array<string, array<string, mixed>>>
+	 */
+	public function stored(): array {
+		$stored_fields = get_option( self::OPTION_NAME, array() );
+
+		return $this->is_valid_fields( $stored_fields ) ? $stored_fields : array();
 	}
 
 	/**
@@ -72,7 +96,7 @@ final class CheckoutFieldsRepository {
 			return false;
 		}
 
-		if ( $checkout_fields === $this->fields() ) {
+		if ( $checkout_fields === $this->stored() ) {
 			return true;
 		}
 
@@ -80,7 +104,7 @@ final class CheckoutFieldsRepository {
 			return false;
 		}
 
-		$this->cached_fields  = $checkout_fields;
+		$this->cached_fields  = null;
 		$this->display_fields = null;
 
 		return true;

@@ -85,3 +85,28 @@ describe( 'Order bumps tab', () => {
 		expect( screen.getByLabelText( 'Shown on one checkout' ).value ).toBe( 'two' );
 	} );
 } );
+
+describe( 'A/B tests tab', () => {
+	afterEach( () => {
+		delete window.scfe_admin_extensions;
+		delete window.scfe_admin;
+	} );
+
+	it( 'is offered only when there are tests to show', () => {
+		expect( names( {} ) ).not.toContain( 'tests' );
+		expect( tabsFor( {}, null, true ).map( ( tab ) => tab.name ) ).toContain( 'tests' );
+	} );
+
+	it( 'shows Pro’s tests while recovery tracking runs them, and the Lite history otherwise', () => {
+		window.scfe_admin_extensions = { Experiments: () => <p>Pro tests</p> };
+		window.scfe_admin = { pastTests: false };
+
+		const { unmount } = render( <SettingsScreen enabled={ { recovery: false } } /> );
+		expect( screen.queryByRole( 'tab', { name: 'A/B tests' } ) ).toBeNull();
+		unmount();
+
+		render( <SettingsScreen enabled={ {} } /> );
+		fireEvent.click( screen.getByRole( 'tab', { name: 'A/B tests' } ) );
+		expect( screen.getByText( 'Pro tests' ) ).toBeTruthy();
+	} );
+} );

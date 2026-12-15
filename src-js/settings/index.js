@@ -11,6 +11,7 @@ import Modules from './Modules';
 import Recovery from '../dashboard/Settings';
 import Checkout from '../fields/Advanced';
 import OrderBumps from './OrderBumps';
+import PastTests from './PastTests';
 
 /**
  * Return the tabs this installation has something to show on.
@@ -20,9 +21,10 @@ import OrderBumps from './OrderBumps';
  *
  * @param {Object}      enabled Which modules are on, keyed by name.
  * @param {Object|null} bumps   Pro's order bump list API, or null without Pro.
+ * @param {boolean}     tests   Whether there are A/B tests to show: Pro runs them, or one has ended.
  * @return {Array} Tabs.
  */
-export function tabsFor( enabled, bumps = null ) {
+export function tabsFor( enabled, bumps = null, tests = false ) {
 	const tabs = [ { name: 'general', title: __( 'General', 'checkout-lift-for-woocommerce' ) } ];
 
 	if ( false !== enabled.recovery ) {
@@ -39,6 +41,10 @@ export function tabsFor( enabled, bumps = null ) {
 		tabs.push( { name: 'bumps', title: __( 'Order bumps', 'checkout-lift-for-woocommerce' ) } );
 	}
 
+	if ( tests ) {
+		tabs.push( { name: 'tests', title: __( 'A/B tests', 'checkout-lift-for-woocommerce' ) } );
+	}
+
 	return tabs;
 }
 
@@ -51,6 +57,9 @@ export function tabsFor( enabled, bumps = null ) {
  */
 export default function SettingsScreen( { enabled = {} } ) {
 	const bumps = window.scfe_admin_extensions?.OrderBumps || null;
+	// Pro runs tests while recovery tracking is on; otherwise Lite still shows those that ended.
+	const running = false !== enabled.recovery ? window.scfe_admin_extensions?.Experiments : null;
+	const Tests = running || ( window.scfe_admin?.pastTests ? PastTests : null );
 
 	return (
 		<div className="scfe-app">
@@ -62,7 +71,7 @@ export default function SettingsScreen( { enabled = {} } ) {
 				) }
 			</p>
 
-			<TabPanel className="scfe-settings-tabs" tabs={ tabsFor( enabled, bumps ) }>
+			<TabPanel className="scfe-settings-tabs" tabs={ tabsFor( enabled, bumps, !! Tests ) }>
 				{ ( tab ) => {
 					if ( 'recovery' === tab.name ) {
 						return <Recovery />;
@@ -74,6 +83,10 @@ export default function SettingsScreen( { enabled = {} } ) {
 
 					if ( 'bumps' === tab.name ) {
 						return <OrderBumps more={ bumps } />;
+					}
+
+					if ( 'tests' === tab.name ) {
+						return <Tests />;
 					}
 
 					return <Modules />;

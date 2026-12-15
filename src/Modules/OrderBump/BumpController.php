@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\SettingsLock;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Admin\AdminMenu;
 use WP_Error;
 use WP_REST_Request;
@@ -140,6 +141,12 @@ final class BumpController {
 			return $problem;
 		}
 
+		$refusal = ( new SettingsLock() )->refusal( SettingsLock::ORDER_BUMP, $submitted );
+
+		if ( null !== $refusal ) {
+			return $refusal;
+		}
+
 		$before = BumpFormat::content( $this->current() );
 
 		if ( ! $this->settings->replace( $submitted ) || ! $this->extra_saved( $submitted ) || ! $this->marked_if_changed( $before ) ) {
@@ -172,6 +179,13 @@ final class BumpController {
 				__( 'This order bump cannot be deleted. Switch it off to stop offering it.', 'checkout-lift-for-woocommerce' ),
 				array( 'status' => 403 )
 			);
+		}
+
+		// Deleting is saving no bump at all.
+		$refusal = ( new SettingsLock() )->refusal( SettingsLock::ORDER_BUMP, array() );
+
+		if ( null !== $refusal ) {
+			return $refusal;
 		}
 
 		// Off first, then the add-on's fields, then its figures to the archive,

@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\RecoveryDashboard;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\SettingsLock;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Admin\AdminMenu;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\RecoverySettings;
@@ -94,6 +95,13 @@ final class SettingsController {
 	 * @param WP_REST_Request $request Incoming request.
 	 */
 	public function write( WP_REST_Request $request ) {
+		$params  = $request->get_params();
+		$refusal = ( new SettingsLock() )->refusal( SettingsLock::RECOVERY, is_array( $params ) ? $params : array() );
+
+		if ( null !== $refusal ) {
+			return $refusal;
+		}
+
 		$privacy_saved = $this->privacy->replace(
 			array(
 				'tracking_enabled'    => $request->get_param( 'tracking_enabled' ),

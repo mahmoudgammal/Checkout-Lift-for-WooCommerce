@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -209,6 +209,15 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.4.2 =
+* New: The A/B tests of Checkout Lift Pro. Lite adds what they rely on: the order bump can be shown in one of four places (above the Place order button, below the order summary, above the payment methods or below the contact details). The place stays above the Place order button unless a Pro test shows another one
+* New: Settings > A/B tests lists the A/B tests that have ended, with their result, also after Pro is turned off
+* Change: While a Pro A/B test compares checkout fields, an order bump or the recovery emails, saving those settings is refused with a message naming the test. Stop the test to edit them
+* Change: On the Checkout block, the order bump block may also sit inside the order totals block
+* Dev: New filters `scfe_checkout_fields`, `scfe_order_bump_placement` and `scfe_settings_save_blocked`. The `scfe_checkout_activity_captured` action now also passes the cart id
+* Note: Uninstalling with data deletion on also removes A/B test data
+* Note: Update Checkout Lift Pro to 1.4.2 at the same time
+
 = 1.4.1 =
 * Fix: A checkout that has ended in an order keeps that outcome. Before, activity or the abandoned-cart scan arriving at the same moment as the order could write over it
 * Fix: Erasing a customer's personal data with WordPress's tool now also removes the queued recovery messages of every cart of that address. Before, an address with more than 50 carts kept the messages of the carts after the first 50
@@ -331,6 +340,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Prepares the checkout for the A/B tests of Checkout Lift Pro and lists past tests. Nothing changes on your checkout until a Pro test runs. Update Checkout Lift Pro to 1.4.2 at the same time.
 
 = 1.4.1 =
 Checkout health loads much faster and shows fields shoppers go back to. The update adds an index to the checkout events table, which takes a moment on a large store. Update Checkout Lift Pro to 1.4.1 at the same time.

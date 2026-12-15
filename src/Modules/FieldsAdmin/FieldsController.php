@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\FieldsAdmin;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\SettingsLock;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Admin\AdminMenu;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\CheckoutFieldsRepository;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\DefaultFieldLabels;
@@ -217,6 +218,12 @@ final class FieldsController {
 				$this->error_message( $exception->getMessage() ),
 				array( 'status' => 400 )
 			);
+		}
+
+		$refusal = ( new SettingsLock() )->refusal( SettingsLock::CHECKOUT_FIELDS, $settings );
+
+		if ( null !== $refusal ) {
+			return $refusal;
 		}
 
 		if ( ! $this->storage->replace( $settings ) ) {

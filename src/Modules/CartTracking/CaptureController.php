@@ -135,7 +135,14 @@ final class CaptureController {
 		);
 
 		if ( $result['stored'] ) {
-			do_action( 'scfe_checkout_activity_captured' );
+			/**
+			 * Fires when checkout activity was saved to a recovery cart.
+			 *
+			 * @since 1.5.0 The cart id is passed.
+			 *
+			 * @param int $cart_id Cart id.
+			 */
+			do_action( 'scfe_checkout_activity_captured', $result['cart_id'] );
 		}
 
 		// Do not expose the internal cart identifier to the browser.

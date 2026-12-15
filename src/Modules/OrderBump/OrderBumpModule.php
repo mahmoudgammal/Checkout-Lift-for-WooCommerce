@@ -30,7 +30,7 @@ final class OrderBumpModule implements Module {
 	 * @param DashboardAssets       $assets     Admin bundle, on that screen only.
 	 * @param BumpController        $controller Protected settings endpoint.
 	 * @param BumpArchiveController $archive    Protected endpoint of deleted bumps.
-	 * @param ClassicBumpField      $field      The offer on the classic checkout.
+	 * @param ClassicBumpPlacement  $field      The offer on the classic checkout, at its place.
 	 * @param ClassicBumpChoice     $choice     The shopper's answer on the classic checkout.
 	 * @param BumpStyles            $styles     Stylesheet, on the checkout page only.
 	 * @param BlocksBump            $blocks     The offer on the Checkout block.
@@ -42,7 +42,7 @@ final class OrderBumpModule implements Module {
 		private DashboardAssets $assets,
 		private BumpController $controller,
 		private BumpArchiveController $archive,
-		private ClassicBumpField $field,
+		private ClassicBumpPlacement $field,
 		private ClassicBumpChoice $choice,
 		private BumpStyles $styles,
 		private BlocksBump $blocks,
@@ -72,7 +72,7 @@ final class OrderBumpModule implements Module {
 		add_action( 'rest_api_init', array( $this->archive, 'register_routes' ) );
 
 		add_action( 'wp_enqueue_scripts', array( $this->styles, 'enqueue_on_checkout' ) );
-		add_action( 'woocommerce_review_order_before_submit', array( $this->field, 'render' ) );
+		$this->field->register_hooks();
 		add_action( 'woocommerce_checkout_update_order_review', array( $this->choice, 'from_review' ) );
 		// After WooCommerce verified the checkout nonce, before it reads the cart.
 		add_action( 'woocommerce_before_checkout_process', array( $this->choice, 'from_order' ) );
