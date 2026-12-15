@@ -34,6 +34,21 @@ final class CheckoutEventRecorder {
 	private const STEPS = array( CheckoutEvent::SHIPPING_CHOSEN, CheckoutEvent::PAYMENT_CHOSEN );
 
 	/**
+	 * Action given a recorded attempt's reported source: `( int $attempt_id, array $source )`.
+	 */
+	public const SOURCE_HOOK = 'scfe_checkout_attempt_source';
+
+	/**
+	 * Most characters of a reported source type handed on.
+	 */
+	public const SOURCE_TYPE_LENGTH = 32;
+
+	/**
+	 * Most characters of a reported source or campaign handed on.
+	 */
+	public const SOURCE_TEXT_LENGTH = 100;
+
+	/**
 	 * Create the recorder.
 	 *
 	 * @param CheckoutEventRepository $events   Event storage.
@@ -67,6 +82,51 @@ final class CheckoutEventRecorder {
 		}
 
 		$this->events->record( $attempt_id, $event );
+	}
+
+	/**
+	 * Hand the visit's source, as the browser read it from WooCommerce's
+	 * order attribution, to whoever keeps sources. This plugin stores none.
+	 *
+	 * Nothing is handed on when the visitor is not recorded, there is no
+	 * attempt yet, or the report names no source type.
+	 *
+	 * @param array<string, mixed> $reported Source type, source and campaign from the browser.
+	 */
+	public function report_source( array $reported ): void {
+		$source = array(
+			'source_type' => $this->source_text( $reported['source_type'] ?? '', self::SOURCE_TYPE_LENGTH ),
+			'source'      => $this->source_text( $reported['source'] ?? '', self::SOURCE_TEXT_LENGTH ),
+			'campaign'    => $this->source_text( $reported['campaign'] ?? '', self::SOURCE_TEXT_LENGTH ),
+		);
+
+		if ( '' === $source['source_type'] || ! $this->policy->records_visitor() ) {
+			return;
+		}
+
+		$attempt_id = $this->attempts->id_for_hash( $this->session->existing_hash() );
+
+		if ( $attempt_id < 1 ) {
+			return;
+		}
+
+		/**
+		 * Fires when the browser reports where a recorded checkout attempt came from.
+		 *
+		 * @param int                                                       $attempt_id Checkout attempt.
+		 * @param array{source_type: string, source: string, campaign: string} $source     Plain text, cut to 32, 100 and 100 characters.
+		 */
+		do_action( 'scfe_checkout_attempt_source', $attempt_id, $source );
+	}
+
+	/**
+	 * One reported value as bounded plain text; anything but a string is empty.
+	 *
+	 * @param mixed $value  Reported value.
+	 * @param int   $length Most characters kept.
+	 */
+	private function source_text( $value, int $length ): string {
+		return is_string( $value ) ? mb_substr( sanitize_text_field( $value ), 0, $length ) : '';
 	}
 
 	/**

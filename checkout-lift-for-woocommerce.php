@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name:          Checkout Lift for WooCommerce
- * Plugin URI:           https://designtich.com/checkout-lift-for-woocommerce/
+ * Plugin URI:           https://mahmoudgamal.net/products/checkout-lift-for-woocommerce
  * Description:          WooCommerce abandoned cart tracking, an order bump, checkout analytics, and a checkout field editor. Abandoned cart recovery emails come with Pro.
- * Version:              1.4.0
- * Author:               Design Tich
- * Author URI:           https://designtich.com/
+ * Version:              1.4.1
+ * Author:               CheckoutLift
+ * Author URI:           https://mahmoudgamal.net/
  * Text Domain:          checkout-lift-for-woocommerce
  * Domain Path:          /languages
  * License:              GPL-2.0-or-later
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SCFE_VERSION' ) ) {
-	define( 'SCFE_VERSION', '1.4.0' );
+	define( 'SCFE_VERSION', '1.4.1' );
 }
 if ( ! defined( 'SCFE_PLUGIN_DIR' ) ) {
 	define( 'SCFE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

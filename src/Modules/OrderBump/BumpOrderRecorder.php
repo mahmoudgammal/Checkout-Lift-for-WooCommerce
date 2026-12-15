@@ -15,6 +15,9 @@ use WC_Order;
 /**
  * Writes a bump's revenue when its order is placed, lowers it when the bump's
  * line is refunded, and removes it with the order or its checkout attempt.
+ * A cancelled order's bump is not revenue (owner decision 2026-12-14, the same
+ * rule as Pro's net figure): its rows are removed when the order is cancelled
+ * and written again, at the time of the change, if the order is reopened.
  *
  * Revenue is stored only for an order placed by a recorded checkout attempt,
  * so it follows the same recording rules as every other figure on the
@@ -24,6 +27,8 @@ use WC_Order;
 final class BumpOrderRecorder {
 
 	private const SWEEP_LIMIT = 500;
+
+	private const CANCELLED = 'cancelled';
 
 	/**
 	 * Create the recorder.
@@ -66,16 +71,17 @@ final class BumpOrderRecorder {
 	/**
 	 * Store again what has been refunded of an order's bumps.
 	 *
-	 * @param mixed $order_id Order id.
+	 * @param mixed $order_id  Order id.
+	 * @param mixed $refund_id Refund that fired the hook, read by id because the order's list may lack it; 0 after a deletion.
 	 */
-	public function refunded( $order_id ): void {
+	public function refunded( $order_id, $refund_id = 0 ): void {
 		$order = $this->order( $order_id );
 
 		if ( null === $order ) {
 			return;
 		}
 
-		foreach ( $this->amounts->refunded( $order ) as $bump_id => $refunded ) {
+		foreach ( $this->amounts->refunded( $order, is_numeric( $refund_id ) ? (int) $refund_id : 0 ) as $bump_id => $refunded ) {
 			$this->rows->set_refunded( $order->get_id(), (string) $bump_id, $refunded );
 		}
 	}
@@ -90,6 +96,26 @@ final class BumpOrderRecorder {
 		unset( $refund_id );
 
 		$this->refunded( $order_id );
+	}
+
+	/**
+	 * Remove a cancelled order's rows, or write them again when the order leaves
+	 * the cancelled status.
+	 *
+	 * @param mixed  $order_id Order id.
+	 * @param string $from     Previous status, without the `wc-` prefix.
+	 * @param string $to       New status, without the `wc-` prefix.
+	 */
+	public function status_changed( $order_id, string $from, string $to ): void {
+		if ( self::CANCELLED === $to ) {
+			$this->forget( $order_id );
+			return;
+		}
+
+		if ( self::CANCELLED === $from ) {
+			$this->from_classic_checkout( $order_id );
+			$this->refunded( $order_id );
+		}
 	}
 
 	/**
@@ -116,7 +142,7 @@ final class BumpOrderRecorder {
 	 * @param WC_Order $order Order.
 	 */
 	private function record( WC_Order $order ): void {
-		$amounts = $this->amounts->placed( $order );
+		$amounts = $order->has_status( self::CANCELLED ) ? array() : $this->amounts->placed( $order );
 
 		if ( array() === $amounts ) {
 			return;

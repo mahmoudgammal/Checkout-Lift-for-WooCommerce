@@ -24,7 +24,7 @@ function MoreBumpsUpgrade() {
 			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'More order bumps come with Checkout Lift Pro', 'checkout-lift-for-woocommerce' ) }</span></div>
 			<div className="scfe-fields">
 				<p>{ __( 'Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them.', 'checkout-lift-for-woocommerce' ) }</p>
-				<Button variant="primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank" rel="noreferrer">{ __( 'See Checkout Lift Pro', 'checkout-lift-for-woocommerce' ) }</Button>
+				<Button variant="primary" href="https://mahmoudgamal.net/products/checkout-lift-for-woocommerce" target="_blank" rel="noreferrer">{ __( 'See Checkout Lift Pro', 'checkout-lift-for-woocommerce' ) }</Button>
 			</div>
 		</div>
 	);

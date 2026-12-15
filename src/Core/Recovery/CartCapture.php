@@ -100,7 +100,7 @@ final class CartCapture {
 		// A finished row keeps its outcome; logged-in sessions reuse the user ID
 		// as the session key, so the next checkout must start a new row.
 		if ( null !== $existing && CartColumns::is_unfinished( $existing ) ) {
-			$updated = $this->carts->update( (int) $existing['id'], $row );
+			$updated = $this->carts->refresh_unfinished( (int) $existing['id'], $row );
 
 			return array(
 				'stored'  => $updated,

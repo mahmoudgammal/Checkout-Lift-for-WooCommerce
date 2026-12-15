@@ -70,6 +70,32 @@ final class FrictionReport {
 	}
 
 	/**
+	 * The report for a period, with the failing share of the period before.
+	 *
+	 * The earlier share is null when that period has fewer than 30 attempts,
+	 * so a comparison is never drawn from a handful of checkouts.
+	 *
+	 * @param array{from: string, to: string, currency: string} $filters  Period and currency.
+	 * @param array{from: string, to: string, currency: string} $previous The period before, same currency.
+	 * @return array<string, mixed>
+	 */
+	public function compared_with( array $filters, array $previous ): array {
+		$report = $this->for_filters( $filters );
+
+		if ( ! $report['ready'] ) {
+			return $report;
+		}
+
+		$before = $this->query->health( $previous );
+
+		$report['previous_failure_rate'] = $before['attempts'] >= self::MIN_ATTEMPTS
+			? $this->percent( $before['with_failures'], $before['attempts'] )
+			: null;
+
+		return $report;
+	}
+
+	/**
 	 * The fields that failed in the most attempts, each with at least 30
 	 * behind it; whether any others failed is said without a number.
 	 *

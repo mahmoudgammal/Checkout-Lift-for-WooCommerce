@@ -22,9 +22,15 @@ final class CheckoutEventRepository {
 	public const MAX_PER_ATTEMPT = 50;
 
 	/**
-	 * Times the same field can fail for the same reason in one attempt.
+	 * Times the same field can fail for the same reason, or be returned to,
+	 * in one attempt.
 	 */
 	public const MAX_SAME_FAILURE = 3;
+
+	/**
+	 * Events about one field, kept at most that many times.
+	 */
+	private const FIELD_EVENTS = array( CheckoutEvent::VALIDATION_FAILED, CheckoutEvent::FIELD_RETURNED );
 
 	/**
 	 * Create the repository.
@@ -126,7 +132,7 @@ final class CheckoutEventRepository {
 			return 1;
 		}
 
-		return CheckoutEvent::VALIDATION_FAILED === $event ? self::MAX_SAME_FAILURE : self::MAX_PER_ATTEMPT;
+		return in_array( $event, self::FIELD_EVENTS, true ) ? self::MAX_SAME_FAILURE : self::MAX_PER_ATTEMPT;
 	}
 
 	/**

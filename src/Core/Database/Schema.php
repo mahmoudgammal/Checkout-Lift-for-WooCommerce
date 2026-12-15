@@ -147,6 +147,13 @@ final class Schema {
 	 * One row per friction event of an attempt. It holds what happened and to
 	 * which field or method, never what the shopper typed; the attempt row
 	 * holds the timing, outcome and order.
+	 *
+	 * attempt_event lets the friction reports answer "which events did this
+	 * attempt have, when, on which field" from the index alone. Without it,
+	 * 34,000 attempts in a 30-day period meant about 100,000 row reads and
+	 * reports of 20 to 90 seconds (HANDOFF 2026-12-14, E-WP6). attempt_id
+	 * stays so a new install matches an upgraded one, since dbDelta never
+	 * drops a key.
 	 */
 	private function events(): string {
 		$table = $this->tables->name( TableNames::EVENTS );
@@ -160,6 +167,7 @@ final class Schema {
 			created_at datetime NOT NULL,
 			PRIMARY KEY  (id),
 			KEY attempt_id (attempt_id),
+			KEY attempt_event (attempt_id,event,created_at,subject,reason),
 			KEY event_created (event,created_at)
 		) {$this->charset_collate()};";
 	}

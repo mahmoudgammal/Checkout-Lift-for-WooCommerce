@@ -52,6 +52,9 @@ delete_option( 'scfe_pro_revenue_summary' );
 wp_clear_scheduled_hook( 'scfe_pro_revenue_summary_send' );
 // Checkout Lift Pro: the day's pause of the order source backfill.
 delete_transient( 'scfe_pro_source_backfill_idle' );
+// Checkout Lift Pro: its log of when settings changed. Removed after the
+// settings above, whose removal Pro would log if it were still running.
+delete_option( 'scfe_pro_settings_changes' );
 
 global $wpdb;
 

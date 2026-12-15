@@ -38,6 +38,12 @@ final class CheckoutEvent {
 	public const BUMP_ACCEPTED = 'bump_accepted';
 
 	/**
+	 * The shopper went back into a field they had left filled in; the subject
+	 * is the field's key. What the field held is never part of the event.
+	 */
+	public const FIELD_RETURNED = 'field_returned';
+
+	/**
 	 * Events an attempt keeps at most once per subject.
 	 */
 	public const ONCE = array( self::BUMP_SHOWN, self::BUMP_ACCEPTED );
@@ -127,6 +133,16 @@ final class CheckoutEvent {
 	 */
 	public static function bump_accepted( string $bump_id ): ?self {
 		return self::is_subject( $bump_id ) ? new self( self::BUMP_ACCEPTED, $bump_id, '' ) : null;
+	}
+
+	/**
+	 * The shopper went back into a field they had left filled in.
+	 *
+	 * @param string $field_key Field key.
+	 * @return self|null Null when the key is not acceptable.
+	 */
+	public static function field_returned( string $field_key ): ?self {
+		return self::is_subject( $field_key ) ? new self( self::FIELD_RETURNED, $field_key, '' ) : null;
 	}
 
 	/**

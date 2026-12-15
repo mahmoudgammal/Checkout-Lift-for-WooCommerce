@@ -116,7 +116,7 @@ function Overview( { data, currency } ) {
 }
 
 function Upgrade() {
-	return <div className="scfe-card scfe-revenue-upgrade"><div><strong>{ __( 'Turn abandoned checkout value into recovered orders', 'checkout-lift-for-woocommerce' ) }</strong><p>{ __( 'A separate add-on can automate recovery and add deeper reporting.', 'checkout-lift-for-woocommerce' ) }</p></div><a className="button button-primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</a></div>;
+	return <div className="scfe-card scfe-revenue-upgrade"><div><strong>{ __( 'Turn abandoned checkout value into recovered orders', 'checkout-lift-for-woocommerce' ) }</strong><p>{ __( 'A separate add-on can automate recovery and add deeper reporting.', 'checkout-lift-for-woocommerce' ) }</p></div><a className="button button-primary" href="https://mahmoudgamal.net/products/checkout-lift-for-woocommerce" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</a></div>;
 }
 
 export default function RevenueDashboard() {
@@ -177,7 +177,7 @@ export default function RevenueDashboard() {
 			} }>{ tabs( !! data.bump ).map( ( [ key, label ] ) => <button type="button" role="tab" key={ key } data-tab={ key } tabIndex={ key === shown ? 0 : -1 } aria-selected={ key === shown } className={ key === shown ? 'is-on' : '' } onClick={ () => setTab( key ) }>{ label }{ 'revenue' === key && <span className="scfe-tag is-brand">Pro</span> }</button> ) }</div>
 			<div className={ `scfe-tabpanel is-${ shown }` } role="tabpanel" key={ shown }>
 				{ 'overview' === shown && <Overview data={ data } currency={ currency } /> }
-				{ 'health' === shown && <CheckoutHealth friction={ data.friction } placementRate={ data.totals.placement_rate } /> }
+				{ 'health' === shown && <CheckoutHealth friction={ data.friction } placementRate={ data.totals.placement_rate } days={ data.period?.days } /> }
 				{ 'bump' === shown && <OrderBumpFigures bump={ data.bump } currency={ currency } /> }
 				{ 'revenue' === shown && ! AddonAnalytics && <Upgrade /> }
 				{ AddonAnalytics && <AddonAnalytics currency={ currency } bumpsOn={ !! data.bump } tab={ shown } range={ periodRange( period ) } /> }

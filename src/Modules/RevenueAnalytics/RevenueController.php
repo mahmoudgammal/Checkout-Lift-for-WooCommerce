@@ -92,6 +92,11 @@ final class RevenueController {
 			'to'       => $to,
 			'currency' => $currency,
 		);
+		$earlier                       = array(
+			'from'     => $before,
+			'to'       => $from,
+			'currency' => $currency,
+		);
 
 		return new WP_REST_Response(
 			array(
@@ -105,14 +110,8 @@ final class RevenueController {
 					'currency' => $currency,
 				),
 				'totals'   => $this->query->overview( $filters ),
-				'previous' => $this->query->overview(
-					array(
-						'from'     => $before,
-						'to'       => $from,
-						'currency' => $currency,
-					)
-				),
-				'friction' => $this->friction->for_filters( $filters ),
+				'previous' => $this->query->overview( $earlier ),
+				'friction' => $this->friction->compared_with( $filters, $earlier ),
 				'bump'     => $this->bump->for_filters( $filters ),
 			),
 			200

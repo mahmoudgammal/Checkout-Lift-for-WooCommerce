@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Checkout\OrderRefunds;
 use WC_Order;
 use WC_Order_Item_Product;
 
@@ -47,10 +48,11 @@ final class BumpOrderAmounts {
 	 * status is refunded has every bump refunded in full. A refund never
 	 * counts for more than the bump brought in.
 	 *
-	 * @param WC_Order $order Order.
+	 * @param WC_Order $order   Order.
+	 * @param int      $created Refund that is being created, if any; see OrderRefunds.
 	 * @return array<string, string> Refunded amount by bump id, as a decimal string.
 	 */
-	public function refunded( WC_Order $order ): array {
+	public function refunded( WC_Order $order, int $created = 0 ): array {
 		$lines  = $this->lines->of( $order );
 		$placed = $this->sold( $lines );
 		$minor  = array_fill_keys( array_keys( $placed ), 0 );
@@ -59,7 +61,7 @@ final class BumpOrderAmounts {
 			return array_map( array( $this, 'decimal' ), $placed );
 		}
 
-		foreach ( $order->get_refunds() as $refund ) {
+		foreach ( OrderRefunds::of( $order, $created ) as $refund ) {
 			foreach ( $refund->get_items( 'line_item' ) as $refund_item ) {
 				$of = absint( $refund_item->get_meta( '_refunded_item_id', true ) );
 

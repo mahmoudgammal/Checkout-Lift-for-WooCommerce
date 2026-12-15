@@ -77,9 +77,16 @@ final class PersonalDataEraser {
 			$cart_ids[] = (int) ( $row['id'] ?? 0 );
 		}
 
-		// Delete messages first to avoid orphaning queued references.
+		// Delete messages first to avoid orphaning queued references, and then
+		// only the carts of this page: deleting every cart of the address here
+		// would leave the messages of carts past the page with nothing to find
+		// them by on the next call.
 		$this->messages->delete_by_cart_ids( $cart_ids );
-		$removed = $this->carts->delete_by_email( $email_address );
+		$removed = 0;
+
+		foreach ( $cart_ids as $cart_id ) {
+			$removed += $this->carts->delete( $cart_id ) ? 1 : 0;
+		}
 
 		return $this->result( $removed > 0, count( $rows ) < self::PER_PAGE );
 	}

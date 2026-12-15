@@ -9,7 +9,6 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\CartTracking;
 
-use DesignTich\SimpleCheckoutFieldsEditor\Core\Database\CartColumns;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Database\CartRepository;
 use WC_Order;
 
@@ -76,17 +75,10 @@ final class CheckoutCompletion {
 
 		$cart = $this->carts->find_by_session( (string) WC()->session->get_customer_id() );
 
-		// An order the tracker never saw must not overwrite an earlier outcome.
-		if ( null === $cart || ! CartColumns::is_unfinished( $cart ) ) {
-			return;
+		// An order the tracker never saw does not overwrite an earlier outcome:
+		// the repository completes only a cart that has none yet.
+		if ( null !== $cart ) {
+			$this->carts->mark_completed( (int) $cart['id'], $order->get_id() );
 		}
-
-		$this->carts->update(
-			(int) $cart['id'],
-			array(
-				'status'             => 'completed',
-				'recovered_order_id' => $order->get_id(),
-			)
-		);
 	}
 }

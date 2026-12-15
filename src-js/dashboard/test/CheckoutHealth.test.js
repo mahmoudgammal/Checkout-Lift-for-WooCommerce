@@ -86,3 +86,31 @@ describe( 'furthestStop', () => {
 		expect( furthestStop( { rows: [] } ) ).toBe( '' );
 	} );
 } );
+
+describe( 'CheckoutHealth compared with the period before', () => {
+	it.each( [
+		[ 'a rise is the bad direction', 30, '+7.5 pts vs the 30 days before', 'is-bad' ],
+		[ 'a fall is the good direction', 40.5, '-3 pts vs the 30 days before', 'is-good' ],
+	] )( 'shows how the failing share moved: %s', ( name, before, text, tone ) => {
+		render( <CheckoutHealth friction={ { ...ready, previous_failure_rate: before } } placementRate={ 55.6 } days={ 30 } /> );
+
+		const chip = screen.getByText( text );
+
+		expect( chip.className ).toContain( tone );
+		expect( chip.getAttribute( 'title' ) ).toBe( `Previous 30 days: ${ before }%` );
+	} );
+
+	it( 'draws no comparison when the period before had fewer than 30 attempts', () => {
+		render( <CheckoutHealth friction={ { ...ready, previous_failure_rate: null } } placementRate={ 55.6 } days={ 30 } /> );
+
+		screen.getByText( 'Previous 30 days: fewer than 30 attempts' );
+		expect( screen.queryByText( /vs the 30 days before/ ) ).toBeNull();
+	} );
+
+	it( 'shows no comparison when the report carries no earlier share', () => {
+		render( <CheckoutHealth friction={ ready } placementRate={ 55.6 } days={ 30 } /> );
+
+		expect( screen.queryByText( /Previous 30 days/ ) ).toBeNull();
+		expect( screen.queryByText( /vs the 30 days before/ ) ).toBeNull();
+	} );
+} );

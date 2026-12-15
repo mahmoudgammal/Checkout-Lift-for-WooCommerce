@@ -10,11 +10,10 @@ import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
 import { Notice, Spinner } from '@wordpress/components';
 
-import StatTile from './StatTile';
+import RecoveryTiles from './RecoveryTiles';
 import RecentCarts from './RecentCarts';
 import FieldsEditor from '../fields/FieldsEditor';
 import SettingsScreen from '../settings';
-import { formatAmount } from './format';
 import RevenueDashboard from './RevenueDashboard';
 import RecoveryUpgrade from './RecoveryUpgrade';
 import OrderBump from './OrderBump';
@@ -38,16 +37,11 @@ function Overview() {
 	}
 
 	const { summary, recent, tracking } = data;
-	const { carts, value, currency } = summary;
 
 	return (
 		<>
 			{ ! tracking && <Notice status="warning" isDismissible={ false }>{ __( 'Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings.', 'checkout-lift-for-woocommerce' ) }</Notice> }
-			<div className="scfe-stats">
-				<StatTile label={ __( 'Abandoned checkouts', 'checkout-lift-for-woocommerce' ) } value={ carts.abandoned } help={ formatAmount( value.abandoned, currency ) } emphasis />
-				<StatTile label={ __( 'In progress', 'checkout-lift-for-woocommerce' ) } value={ carts.open } help={ __( 'Still being filled in', 'checkout-lift-for-woocommerce' ) } />
-				<StatTile label={ __( 'Orders placed', 'checkout-lift-for-woocommerce' ) } value={ carts.completed } help={ __( 'Tracked checkouts that became orders', 'checkout-lift-for-woocommerce' ) } />
-			</div>
+			<RecoveryTiles summary={ summary } />
 			<RecoveryUpgrade />
 			<RecentCarts carts={ recent } />
 		</>

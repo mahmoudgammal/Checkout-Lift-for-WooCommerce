@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,7 +54,7 @@ When checkout recording is enabled, the plugin measures a privacy-minimized chec
 * **Four tabs and one period for the whole page**: Overview, Checkout health, Order bump and Revenue, for the last 7 or 30 days, in your store's currency
 * **The change against the period just before** next to each figure, and a one-line summary of how many finished checkouts ended in an order
 * **Checkout attempts, placed orders, placement rate, abandoned attempts, and potential abandoned checkout value**
-* **Checkout health** on both checkouts: the share of attempts stopped by a field error, the fields that fail most and whether they were left empty or not accepted, and the step where abandoned attempts stopped. Shown once a period has 30 attempts, and a field or step with fewer than 30 attempts behind it gets no number
+* **Checkout health** on both checkouts: the share of attempts stopped by a field error, the fields that fail most and whether they were left empty or not accepted, the step where abandoned attempts stopped, and the share of attempts with a field error against the period before. Shown once a period has 30 attempts, and a field or step with fewer than 30 attempts behind it gets no number. To show when shoppers go back to correct a field, a small script on the checkout reports the name of a field a shopper returns to after filling it in; the value is never sent
 * **Pro analytics** adds any range of up to a year, daily trend charts drawn against the period before, recognized revenue, recovery attribution, and CSV breakdowns
 * **No external analytics service** and no invented historical backfill; reporting starts with measured activity
 
@@ -209,6 +209,17 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.4.1 =
+* Fix: A checkout that has ended in an order keeps that outcome. Before, activity or the abandoned-cart scan arriving at the same moment as the order could write over it
+* Fix: Erasing a customer's personal data with WordPress's tool now also removes the queued recovery messages of every cart of that address. Before, an address with more than 50 carts kept the messages of the carts after the first 50
+* New: Checkout health shows the share of attempts with a field error against the period just before, from 30 attempts in each period
+* New: Checkout health records when a shopper goes back to a field they had already filled in: only the field's name, never its value, at most three times per field in one attempt. On the classic checkout a small script is now loaded for this
+* Fix: Checkout health in Revenue Analytics loads much faster on a store with many checkouts. The update adds an index to the plugin's checkout events table; on a large table this takes a moment the first time the site loads after updating
+* Fix: Refunding an order bump line now always takes it off order bump revenue. Before, on stores where WooCommerce had not yet listed the new refund when it announced it (seen on WooCommerce 10.9.4), the refunded bump stayed counted
+* Change: A cancelled order no longer counts in order bump orders and revenue, as in Pro's net revenue. Its bump is counted again if the order is reopened. Orders cancelled before this update keep counting until their checkout data reaches the end of its retention period
+* Change: The Recovery screen says that the value of abandoned checkouts is captured cart value, potential and not guaranteed lost or recoverable revenue
+* Note: Update Checkout Lift Pro to 1.4.1 at the same time
+
 = 1.4.0 =
 * New: Revenue Analytics is arranged in four tabs (Overview, Checkout health, Order bump, Revenue) with one period for the whole page and a one-line summary of the period
 * New: Each overview figure shows its change against the 7 or 30 days just before, with a note that a change between periods is not proof of its cause. A rate is compared only when both periods have at least 30 finished checkouts
@@ -321,6 +332,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Upgrade Notice ==
 
+= 1.4.1 =
+Checkout health loads much faster and shows fields shoppers go back to. The update adds an index to the checkout events table, which takes a moment on a large store. Update Checkout Lift Pro to 1.4.1 at the same time.
+
 = 1.4.0 =
 Revenue Analytics has a new layout in tabs, in your store's currency. Update Checkout Lift Pro to 1.4.0 at the same time. Tested up to WordPress 7.2.
 
@@ -362,7 +376,7 @@ Initial release of the checkout field editor, unfinished-checkout tracking, and 
 
 == Additional Info ==
 
-**Support and documentation:** [Design Tich](https://designtich.com/)
+**Support and documentation:** [CheckoutLift](https://mahmoudgamal.net/products/checkout-lift-for-woocommerce)
 
 **Requirements:** WordPress 7.0 or newer, WooCommerce 10.0 or newer, PHP 8.0 or newer.
 

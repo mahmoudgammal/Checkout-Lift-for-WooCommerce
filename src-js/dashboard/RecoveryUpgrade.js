@@ -25,7 +25,7 @@ export default function RecoveryUpgrade() {
 			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'You can see the potential value. The add-on helps recover it.', 'checkout-lift-for-woocommerce' ) }</span></div>
 			<div className="scfe-fields">
 				<p>{ __( 'Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on.', 'checkout-lift-for-woocommerce' ) }</p>
-				<Button variant="primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</Button>
+				<Button variant="primary" href="https://mahmoudgamal.net/products/checkout-lift-for-woocommerce" target="_blank" rel="noreferrer">{ __( 'Explore recovery add-ons', 'checkout-lift-for-woocommerce' ) }</Button>
 			</div>
 		</div>
 	);

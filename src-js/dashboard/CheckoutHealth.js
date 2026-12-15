@@ -7,6 +7,7 @@
 
 import { __, sprintf } from '@wordpress/i18n';
 
+import Change from './Change';
 import CountUp from './CountUp';
 import Hint from './Hint';
 
@@ -61,13 +62,14 @@ function Stops( { stops } ) {
 
 const RING = 2 * Math.PI * 50;
 
-function Ring( { share, label, hint, tone = '' } ) {
+function Ring( { share, label, hint, tone = '', change = null } ) {
 	const known = null !== share;
 
 	return <div className={ `scfe-ring ${ tone }` }>
 		<svg viewBox="0 0 120 120" aria-hidden="true"><circle className="scfe-ring__track" cx="60" cy="60" r="50" /><circle className="scfe-ring__value" cx="60" cy="60" r="50" style={ { strokeDasharray: RING, strokeDashoffset: RING * ( 1 - ( known ? Math.min( 100, share ) : 0 ) / 100 ) } } /></svg>
 		<div className="scfe-ring__figure">{ known ? <CountUp value={ Number( share ) } format={ ( value ) => `${ Math.round( value * 10 ) / 10 }%` } /> : '—' }</div>
 		<div className="scfe-ring__label">{ label } <Hint text={ hint } /></div>
+		{ change }
 	</div>;
 }
 
@@ -88,7 +90,34 @@ export function furthestStop( stops ) {
 	) : '';
 }
 
-export default function CheckoutHealth( { friction, placementRate } ) {
+/**
+ * How the failing share moved against the period before, in points.
+ *
+ * The earlier share is null when that period had fewer than 30 attempts, and
+ * then only that is said.
+ *
+ * @param {Object} props          Props.
+ * @param {Object} props.friction Friction report.
+ * @param {number} props.days     Days in each period.
+ * @return {JSX.Element|null} Chip, or nothing when no earlier period was asked for.
+ */
+function FailureChange( { friction, days } ) {
+	const before = friction.previous_failure_rate;
+
+	if ( undefined === before || ! days ) {
+		return null;
+	}
+
+	return <Change
+		amount={ null === before ? null : Math.round( ( friction.failure_rate - before ) * 10 ) / 10 }
+		unit={ ` ${ __( 'pts', 'checkout-lift-for-woocommerce' ) }` }
+		before={ null === before ? __( 'fewer than 30 attempts', 'checkout-lift-for-woocommerce' ) : `${ before }%` }
+		days={ days }
+		lowerIsBetter
+	/>;
+}
+
+export default function CheckoutHealth( { friction, placementRate, days = 0 } ) {
 	if ( ! friction ) {
 		return null;
 	}
@@ -109,7 +138,7 @@ export default function CheckoutHealth( { friction, placementRate } ) {
 			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Checkout health', 'checkout-lift-for-woocommerce' ) }</span><Hint text={ __( 'These are signals from checkout behaviour, not proof of why a shopper left.', 'checkout-lift-for-woocommerce' ) } /></div>
 			<div className="scfe-rings">
 				<Ring share={ placementRate } label={ __( 'Placement rate', 'checkout-lift-for-woocommerce' ) } hint={ __( 'Placed orders divided by closed attempts', 'checkout-lift-for-woocommerce' ) } />
-				<Ring share={ friction.failure_rate } tone="is-left" label={ __( 'Attempts with a field error', 'checkout-lift-for-woocommerce' ) } hint={ __( 'Place order was stopped at least once because of a field', 'checkout-lift-for-woocommerce' ) } />
+				<Ring share={ friction.failure_rate } tone="is-left" label={ __( 'Attempts with a field error', 'checkout-lift-for-woocommerce' ) } hint={ __( 'Place order was stopped at least once because of a field', 'checkout-lift-for-woocommerce' ) } change={ <FailureChange friction={ friction } days={ days } /> } />
 			</div>
 		</div>
 		<div className="scfe-card">
@@ -118,7 +147,7 @@ export default function CheckoutHealth( { friction, placementRate } ) {
 			{ reading && <p className="scfe-reading">{ reading }</p> }
 		</div>
 		<div className="scfe-card scfe-health__fields">
-			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Fields that fail most', 'checkout-lift-for-woocommerce' ) }</span><Hint text={ __( 'Share of checkout attempts with an error on the field.', 'checkout-lift-for-woocommerce' ) } /></div>
+			<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Fields that fail most', 'checkout-lift-for-woocommerce' ) }</span><Hint text={ __( 'Share of checkout attempts with an error on the field. On the classic checkout an error is counted when the store refuses the field after Place order; on the Checkout block, when the block stops Place order because of it, and a field shown in both the billing and shipping forms can count once for each.', 'checkout-lift-for-woocommerce' ) } /></div>
 			<Fields fields={ friction.fields } />
 		</div>
 	</div>;

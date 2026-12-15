@@ -49,9 +49,10 @@ final class BumpRecordsModule implements Module {
 	 * Register the hooks that keep stored rows correct.
 	 */
 	public function boot(): void {
-		add_action( 'woocommerce_order_refunded', array( $this->orders, 'refunded' ) );
+		add_action( 'woocommerce_order_refunded', array( $this->orders, 'refunded' ), 10, 2 );
 		add_action( 'woocommerce_refund_deleted', array( $this->orders, 'refund_deleted' ), 10, 2 );
 		add_action( 'woocommerce_before_delete_order', array( $this->orders, 'forget' ) );
+		add_action( 'woocommerce_order_status_changed', array( $this->orders, 'status_changed' ), 10, 3 );
 		// After retention (20) removed expired attempts.
 		add_action( ModuleScheduleHooks::REVENUE_CLASSIFY, array( $this->orders, 'sweep' ), 30 );
 	}

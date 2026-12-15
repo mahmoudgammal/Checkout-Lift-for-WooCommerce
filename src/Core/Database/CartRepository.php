@@ -11,6 +11,7 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Core\Database;
 
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\CartStore;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings;
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\RecoveryState;
 
 /**
  * The only path to the carts table.
@@ -86,6 +87,138 @@ final class CartRepository implements CartStore {
 			$this->columns->formats( $row ),
 			array( '%d' )
 		);
+	}
+
+	/**
+	 * Store new checkout activity on a cart that has not ended in an order.
+	 *
+	 * The status is checked in the statement itself, so an order placed between
+	 * reading the row and writing it keeps its outcome.
+	 *
+	 * @param int                  $cart_id Cart id.
+	 * @param array<string, mixed> $data    Row data.
+	 * @return bool Whether the write was accepted.
+	 */
+	public function refresh_unfinished( int $cart_id, array $data ): bool {
+		$row = $this->columns->filter( $data );
+
+		if ( array() === $row ) {
+			return false;
+		}
+
+		return false !== $this->write_from( $cart_id, $row, RecoveryState::unfinished() );
+	}
+
+	/**
+	 * Mark a quiet cart abandoned.
+	 *
+	 * @param int $cart_id Cart id.
+	 * @return bool Whether this call changed the cart.
+	 */
+	public function mark_abandoned( int $cart_id ): bool {
+		return $this->move( $cart_id, array( 'status' => 'abandoned' ) );
+	}
+
+	/**
+	 * Mark a cart ended by an order that no recovery link led to.
+	 *
+	 * @param int $cart_id  Cart id.
+	 * @param int $order_id Created order.
+	 * @return bool Whether this call changed the cart.
+	 */
+	public function mark_completed( int $cart_id, int $order_id ): bool {
+		return $this->move(
+			$cart_id,
+			array(
+				'status'             => 'completed',
+				'recovered_order_id' => $order_id,
+			)
+		);
+	}
+
+	/**
+	 * Mark a cart ended by an order a recovery link led to.
+	 *
+	 * The plain completion of the same order may already be stored, because
+	 * the order's carts are closed by session and by email before recovery is
+	 * worked out. That one outcome is replaced; any other is kept.
+	 *
+	 * @param int    $cart_id         Cart id.
+	 * @param int    $order_id        Created order.
+	 * @param string $recovered_total Product value the cart brought to the order.
+	 * @return bool Whether this call changed the cart.
+	 */
+	public function mark_recovered( int $cart_id, int $order_id, string $recovered_total ): bool {
+		$row = $this->columns->filter(
+			array(
+				'status'             => 'recovered',
+				'recovered_order_id' => $order_id,
+				'recovered_total'    => $recovered_total,
+			)
+		);
+
+		return (int) $this->write_from( $cart_id, $row, RecoveryState::sources( 'recovered' ), $order_id ) > 0;
+	}
+
+	/**
+	 * Change a cart's status when its present status allows it.
+	 *
+	 * @param int                  $cart_id Cart id.
+	 * @param array<string, mixed> $data    New status and what goes with it.
+	 */
+	private function move( int $cart_id, array $data ): bool {
+		$row = $this->columns->filter( $data );
+
+		return (int) $this->write_from( $cart_id, $row, RecoveryState::sources( (string) $row['status'] ) ) > 0;
+	}
+
+	/**
+	 * Write columns of one cart, only while it holds one of the given statuses.
+	 *
+	 * @param int                  $cart_id      Cart id.
+	 * @param array<string, mixed> $row          Filtered column values.
+	 * @param string[]             $statuses     Statuses the cart may hold.
+	 * @param int                  $completed_by Order whose plain completion may also be replaced, or 0.
+	 * @return int|false Rows changed, or false when the statement failed.
+	 */
+	private function write_from( int $cart_id, array $row, array $statuses, int $completed_by = 0 ) {
+		global $wpdb;
+
+		if ( $cart_id < 1 || array() === $statuses ) {
+			return 0;
+		}
+
+		$row['updated_at'] = $row['updated_at'] ?? $this->now();
+		$formats           = $this->columns->formats( $row );
+		$assignments       = array();
+		$values            = array( $this->table() );
+
+		foreach ( array_keys( $row ) as $index => $column ) {
+			// prepare() would bind null as an empty string; an unset consent time is NULL.
+			if ( null === $row[ $column ] ) {
+				$assignments[] = $column . ' = NULL';
+				continue;
+			}
+
+			$assignments[] = $column . ' = ' . $formats[ $index ];
+			$values[]      = $row[ $column ];
+		}
+
+		$allowed = 'status IN (' . implode( ', ', array_fill( 0, count( $statuses ), '%s' ) ) . ')';
+		$values  = array_merge( $values, array( $cart_id ), $statuses );
+
+		if ( $completed_by > 0 ) {
+			$allowed  = '(' . $allowed . ' OR (status = %s AND recovered_order_id = %d))';
+			$values[] = 'completed';
+			$values[] = $completed_by;
+		}
+
+		$sql = 'UPDATE %i SET ' . implode( ', ', $assignments ) . ' WHERE id = %d AND ' . $allowed;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table owned by this plugin; column names come from CartColumns' fixed list and every value is bound by prepare().
+		$changed = $wpdb->query( $wpdb->prepare( $sql, $values ) );
+
+		return is_numeric( $changed ) ? (int) $changed : false;
 	}
 
 	/**
@@ -265,7 +398,7 @@ final class CartRepository implements CartStore {
 			return 0;
 		}
 
-		list( $open, $abandoned ) = CartColumns::UNFINISHED_STATUSES;
+		list( $open, $abandoned ) = RecoveryState::sources( 'completed' );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table owned by this plugin; prepare() binds the identifier and every value.
 		$closed = $wpdb->query(
@@ -301,27 +434,6 @@ final class CartRepository implements CartStore {
 		$deleted = $wpdb->delete( $this->table(), array( 'id' => $cart_id ), array( '%d' ) );
 
 		return is_numeric( $deleted ) && (int) $deleted > 0;
-	}
-
-	/**
-	 * Delete every cart recorded against one email address.
-	 *
-	 * Used by the WordPress personal-data eraser.
-	 *
-	 * @param string $email Customer email.
-	 * @return int Rows removed.
-	 */
-	public function delete_by_email( string $email ): int {
-		global $wpdb;
-
-		if ( '' === $email ) {
-			return 0;
-		}
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table owned by this plugin; wpdb binds the value.
-		$deleted = $wpdb->delete( $this->table(), array( 'email' => $email ), array( '%s' ) );
-
-		return is_numeric( $deleted ) ? (int) $deleted : 0;
 	}
 
 	/**

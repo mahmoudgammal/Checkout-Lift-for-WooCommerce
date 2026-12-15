@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Core\Database;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\RecoveryState;
+
 /**
  * Filters and casts data on its way into the carts table.
  *
@@ -60,16 +62,6 @@ final class CartColumns {
 	public const STATUSES = array( 'open', 'abandoned', 'recovered', 'completed' );
 
 	/**
-	 * Statuses of a cart that has not yet ended in an order.
-	 *
-	 * Only these rows may absorb new checkout activity or be closed by an
-	 * order; a finished row keeps its outcome.
-	 *
-	 * @var list<string>
-	 */
-	public const UNFINISHED_STATUSES = array( 'open', 'abandoned' );
-
-	/**
 	 * Seconds after an order in which a capture of the same cart is a late one.
 	 */
 	public const LATE_CAPTURE_SECONDS = 120;
@@ -77,10 +69,13 @@ final class CartColumns {
 	/**
 	 * Whether a stored row has not yet ended in an order.
 	 *
+	 * Only such a row may absorb new checkout activity or be closed by an
+	 * order; a finished row keeps its outcome.
+	 *
 	 * @param array<string, mixed> $row Stored cart row.
 	 */
 	public static function is_unfinished( array $row ): bool {
-		return in_array( (string) ( $row['status'] ?? '' ), self::UNFINISHED_STATUSES, true );
+		return in_array( (string) ( $row['status'] ?? '' ), RecoveryState::unfinished(), true );
 	}
 
 	/**

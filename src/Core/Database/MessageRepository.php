@@ -22,6 +22,11 @@ use DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\MessageStore;
 final class MessageRepository implements MessageStore {
 
 	/**
+	 * Why a message was cancelled when its cart could not be written to at the time.
+	 */
+	public const CART_NOT_RECOVERABLE = 'cart_not_recoverable';
+
+	/**
 	 * Create the repository.
 	 *
 	 * @param TableNames $tables Table name resolver.
@@ -156,7 +161,7 @@ final class MessageRepository implements MessageStore {
 		foreach ( array_slice( $messages, 0, 4 ) as $message ) {
 			$channel = (string) ( $message['channel'] ?? '' );
 
-			if ( ! preg_match( '/^email(?:_[1-4])?$/', $channel ) ) {
+			if ( ! self::is_channel( $channel ) ) {
 				continue;
 			}
 
@@ -177,6 +182,81 @@ final class MessageRepository implements MessageStore {
 		$inserted = $wpdb->query( $wpdb->prepare( $sql, $arguments ) );
 
 		return is_numeric( $inserted ) ? (int) $inserted : 0;
+	}
+
+	/**
+	 * Give the unsent steps of a cart that was abandoned again a new due time.
+	 *
+	 * A shopper who comes back to the checkout and leaves again has a queue
+	 * from the first time: steps still waiting, and steps cancelled because one
+	 * fell due while the cart was open. Both start over from the new
+	 * abandonment. A step that was sent, or held back for another reason, is
+	 * left as it is.
+	 *
+	 * @param int                                          $cart_id  Cart the messages belong to.
+	 * @param list<array{channel: string, due_at: string}> $messages Recovery steps with their new due times.
+	 * @return int Rows changed.
+	 */
+	public function reschedule_unsent( int $cart_id, array $messages ): int {
+		global $wpdb;
+
+		$changed = 0;
+
+		foreach ( array_slice( $messages, 0, 4 ) as $message ) {
+			$channel = (string) ( $message['channel'] ?? '' );
+
+			if ( $cart_id < 1 || ! self::is_channel( $channel ) ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table owned by this plugin; prepare() binds the identifier and every value.
+			$rows = $wpdb->query(
+				$wpdb->prepare(
+					'UPDATE %i SET status = %s, scheduled_at = %s, attempts = 0, last_error = %s WHERE cart_id = %d AND channel = %s AND sent_at IS NULL AND (status = %s OR (status = %s AND last_error = %s))',
+					$this->table(),
+					'pending',
+					(string) ( $message['due_at'] ?? '' ),
+					'',
+					$cart_id,
+					$channel,
+					'pending',
+					'cancelled',
+					self::CART_NOT_RECOVERABLE
+				)
+			);
+
+			$changed += is_numeric( $rows ) ? (int) $rows : 0;
+		}
+
+		return $changed;
+	}
+
+	/**
+	 * Give up on messages whose send was started and never recorded.
+	 *
+	 * A message is `sending` only while one worker is handing it to the mail
+	 * system. One still in that state after its lease means the worker died
+	 * there, and the email may or may not have left. It is not sent again: a
+	 * missing reminder is better than the same one twice.
+	 *
+	 * @return int Messages given up on.
+	 */
+	public function fail_unconfirmed(): int {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Custom table owned by this plugin; prepare() binds the identifier and every value.
+		$failed = $wpdb->query(
+			$wpdb->prepare(
+				'UPDATE %i SET status = %s, last_error = %s WHERE status = %s AND scheduled_at <= %s',
+				$this->table(),
+				'failed',
+				'send_unconfirmed',
+				'sending',
+				gmdate( 'Y-m-d H:i:s' )
+			)
+		);
+
+		return is_numeric( $failed ) ? (int) $failed : 0;
 	}
 
 	/**
@@ -280,6 +360,15 @@ final class MessageRepository implements MessageStore {
 		);
 
 		return is_numeric( $count ) ? (int) $count : 0;
+	}
+
+	/**
+	 * Whether a channel names one of the recovery emails.
+	 *
+	 * @param string $channel Channel of a message.
+	 */
+	private static function is_channel( string $channel ): bool {
+		return 1 === preg_match( '/^email(?:_[1-4])?$/', $channel );
 	}
 
 	/**

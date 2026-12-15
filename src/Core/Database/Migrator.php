@@ -25,7 +25,7 @@ final class Migrator {
 	 *
 	 * Raise this when a statement in Schema changes.
 	 */
-	public const VERSION = 6;
+	public const VERSION = 7;
 
 	/**
 	 * Option holding the installed schema version.

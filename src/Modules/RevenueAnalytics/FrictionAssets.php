@@ -1,6 +1,6 @@
 <?php
 /**
- * Checkout block friction script loading.
+ * Checkout friction script loading.
  *
  * @package SimpleCheckoutFieldsEditor
  */
@@ -14,7 +14,7 @@ use DesignTich\SimpleCheckoutFieldsEditor\Modules\CartTracking\CaptureController
 
 /**
  * Loads the friction script only where it reports anything: the checkout
- * page, when the store uses the Checkout block and the visitor is recorded.
+ * page, on either checkout, when the visitor is recorded.
  */
 final class FrictionAssets {
 
@@ -37,20 +37,30 @@ final class FrictionAssets {
 	}
 
 	/**
-	 * Enqueue the script on the block checkout for a recorded visitor.
+	 * Enqueue the script on the checkout page for a recorded visitor.
+	 *
+	 * The classic checkout gets it without the block's data stores: there it
+	 * reports only returns to a field and the visit's source, and the
+	 * server's own hooks record the rest.
 	 */
 	public function enqueue(): void {
-		if ( ! is_checkout() || is_order_received_page() || is_checkout_pay_page() || ! $this->blocks->in_use() || ! $this->policy->records_visitor() ) {
+		if ( ! is_checkout() || is_order_received_page() || is_checkout_pay_page() || ! $this->policy->records_visitor() ) {
 			return;
 		}
 
-		wp_enqueue_script( self::HANDLE, $this->plugin_url . 'assets/js/checkout-friction.js', array( 'wp-data' ), $this->version, true );
+		$block = $this->blocks->in_use();
+
+		wp_enqueue_script( self::HANDLE, $this->plugin_url . 'assets/js/checkout-friction.js', $block ? array( 'wp-data' ) : array(), $this->version, true );
 		wp_localize_script(
 			self::HANDLE,
 			'scfe_friction',
 			array(
-				'endpoint' => rest_url( CaptureController::NAMESPACE . CheckoutEventsController::ROUTE ),
-				'nonce'    => wp_create_nonce( 'wp_rest' ),
+				'endpoint'   => rest_url( CaptureController::NAMESPACE . CheckoutEventsController::ROUTE ),
+				'nonce'      => wp_create_nonce( 'wp_rest' ),
+				'checkout'   => $block ? 'block' : 'classic',
+				'fieldLimit' => CheckoutEventRepository::MAX_SAME_FAILURE,
+				// The source is asked of the browser only when something keeps it.
+				'source'     => false !== has_action( CheckoutEventRecorder::SOURCE_HOOK ),
 			)
 		);
 	}

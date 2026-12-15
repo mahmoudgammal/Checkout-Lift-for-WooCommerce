@@ -21,7 +21,10 @@ use WP_REST_Server;
  * payment method chosen, the shipping rate shown as chosen (the pre-selected
  * one never passes through the Store API's select-rate route), and Place
  * order pressed with the field errors that stopped it before any request
- * reached the server.
+ * reached the server. On both checkouts it also accepts a return to a field
+ * the shopper had left filled in, and the visit's source as WooCommerce's
+ * order attribution holds it in the browser, which this plugin does not
+ * store: it is handed to `scfe_checkout_attempt_source`.
  *
  * Who may write: any shopper, signed in or not, which is why the route is
  * public. What stops abuse: the REST nonce, a WooCommerce session that is
@@ -101,6 +104,12 @@ final class CheckoutEventsController {
 			return new WP_REST_Response( array( 'accepted' => 0 ), 429 );
 		}
 
+		$source = $request->get_param( 'source' );
+
+		if ( is_array( $source ) ) {
+			$this->recorder->report_source( $source );
+		}
+
 		$accepted = 0;
 		$items    = $request->get_param( 'events' );
 
@@ -133,9 +142,23 @@ final class CheckoutEventsController {
 				return $this->subjects->is_chosen_rate( $subject ) ? CheckoutEvent::shipping_chosen( $subject ) : null;
 			case CheckoutEvent::VALIDATION_FAILED:
 				return CheckoutEvent::validation_failed( $this->subjects->field( $subject ), is_string( $item['reason'] ?? null ) ? $item['reason'] : '' );
+			case CheckoutEvent::FIELD_RETURNED:
+				return $this->field_returned( $subject );
 			default:
 				return null;
 		}
+	}
+
+	/**
+	 * A return to one of the checkout's fields; a field the store does not
+	 * have is not stored at all, as nothing failed that could be counted as `other`.
+	 *
+	 * @param string $reported Field id the browser sent.
+	 */
+	private function field_returned( string $reported ): ?CheckoutEvent {
+		$field = $this->subjects->field( $reported );
+
+		return CheckoutEvent::SUBJECT_OTHER === $field ? null : CheckoutEvent::field_returned( $field );
 	}
 
 	/**
@@ -161,15 +184,36 @@ final class CheckoutEventsController {
 
 	/**
 	 * Request schema: up to 10 events, each an event name, a short subject
-	 * and a reason category. No free text is accepted.
+	 * and a reason category, and the source WooCommerce's order attribution
+	 * holds for the visit. A request may carry either or both. No free text
+	 * a shopper typed is accepted.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
 	private function args(): array {
 		return array(
+			'source' => array(
+				'type'                 => 'object',
+				'additionalProperties' => false,
+				'required'             => array( 'source_type' ),
+				'properties'           => array(
+					'source_type' => array(
+						'type'      => 'string',
+						'minLength' => 1,
+						'maxLength' => CheckoutEventRecorder::SOURCE_TYPE_LENGTH,
+					),
+					'source'      => array(
+						'type'      => 'string',
+						'maxLength' => CheckoutEventRecorder::SOURCE_TEXT_LENGTH,
+					),
+					'campaign'    => array(
+						'type'      => 'string',
+						'maxLength' => CheckoutEventRecorder::SOURCE_TEXT_LENGTH,
+					),
+				),
+			),
 			'events' => array(
 				'type'     => 'array',
-				'required' => true,
 				'minItems' => 1,
 				'maxItems' => self::MAX_EVENTS,
 				'items'    => array(
@@ -179,7 +223,7 @@ final class CheckoutEventsController {
 					'properties'           => array(
 						'event'   => array(
 							'type' => 'string',
-							'enum' => array( CheckoutEvent::PAYMENT_CHOSEN, CheckoutEvent::SHIPPING_CHOSEN, CheckoutEvent::VALIDATION_FAILED, CheckoutEvent::PLACE_PRESSED ),
+							'enum' => array( CheckoutEvent::PAYMENT_CHOSEN, CheckoutEvent::SHIPPING_CHOSEN, CheckoutEvent::VALIDATION_FAILED, CheckoutEvent::PLACE_PRESSED, CheckoutEvent::FIELD_RETURNED ),
 						),
 						'subject' => array(
 							'type'      => 'string',

@@ -166,7 +166,7 @@ export default function Settings() {
 				<div className="scfe-card__head"><span className="scfe-card__title">{ __( 'Recover abandoned checkout value automatically', 'checkout-lift-for-woocommerce' ) }</span></div>
 				<div className="scfe-fields">
 					<p>{ __( 'Lite records abandoned checkouts and their potential value. Pro sends a four-email sequence and restores the saved cart through a secure link.', 'checkout-lift-for-woocommerce' ) }</p>
-					<Button variant="primary" href="https://designtich.com/checkout-lift-for-woocommerce/" target="_blank">{ __( 'Explore Pro recovery', 'checkout-lift-for-woocommerce' ) }</Button>
+					<Button variant="primary" href="https://mahmoudgamal.net/products/checkout-lift-for-woocommerce" target="_blank">{ __( 'Explore Pro recovery', 'checkout-lift-for-woocommerce' ) }</Button>
 				</div>
 			</div> }
 

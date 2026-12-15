@@ -46,7 +46,8 @@ final class AbandonmentMarker {
 		foreach ( $this->carts->find_newly_abandoned( $minutes, self::BATCH ) as $cart ) {
 			$cart_id = (int) ( $cart['id'] ?? 0 );
 
-			if ( $cart_id < 1 || ! $this->carts->update( $cart_id, array( 'status' => 'abandoned' ) ) ) {
+			// An order placed since the row was read keeps its outcome and is not announced.
+			if ( ! $this->carts->mark_abandoned( $cart_id ) ) {
 				continue;
 			}
 

@@ -29,10 +29,10 @@ interface CartStore {
 	public function find_by_email( string $email, int $limit = 50, int $offset = 0 ): array;
 
 	/**
-	 * Delete every cart recorded against one email address.
+	 * Delete one cart.
 	 *
-	 * @param string $email Customer email.
-	 * @return int Rows removed.
+	 * @param int $cart_id Cart id.
+	 * @return bool Whether a row was removed.
 	 */
-	public function delete_by_email( string $email ): int;
+	public function delete( int $cart_id ): bool;
 }
