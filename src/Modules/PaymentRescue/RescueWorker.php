@@ -143,14 +143,35 @@ final class RescueWorker {
 			return;
 		}
 
-		if ( $this->mailer->send( $order, $step, $token ) ) {
+		$attempt = (int) $message['attempts'] + 1;
+
+		/**
+		 * Filters whether the reminder was delivered by another channel.
+		 *
+		 * Return null to send the email as usual, or whether the reminder
+		 * left by another channel. A false result is retried like a failed
+		 * email, and on the last attempt the email is the caller's to send.
+		 *
+		 * @since 1.5.0
+		 *
+		 * @param bool|null $delivered Null until a channel takes the reminder.
+		 * @param WC_Order  $order     Order whose payment failed.
+		 * @param int       $step      Reminder number, from 1.
+		 * @param string    $token     Link token for this reminder.
+		 * @param bool      $last      Whether this is the last attempt.
+		 */
+		$delivered = apply_filters( 'scfe_payment_rescue_deliver', null, $order, $step, $token, $attempt >= RescueRepository::MAX_ATTEMPTS );
+		$by_email  = ! is_bool( $delivered );
+		$sent      = $by_email ? $this->mailer->send( $order, $step, $token ) : $delivered;
+
+		if ( $sent ) {
 			$this->rescues->mark_sent( $message_id );
 			$this->notes->sent( $order, $step );
 
 			return;
 		}
 
-		if ( $this->rescues->record_send_failure( $message_id, (int) $message['attempts'] + 1, 'wp_mail_failed' ) ) {
+		if ( $this->rescues->record_send_failure( $message_id, $attempt, $by_email ? 'wp_mail_failed' : 'channel_failed' ) ) {
 			$this->notes->cancelled( $order, $step, RescueOutcome::SEND_FAILED );
 		}
 	}

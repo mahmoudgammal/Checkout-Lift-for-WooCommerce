@@ -74,9 +74,17 @@ delete_option( 'scfe_pro_settings_changes' );
 delete_option( 'scfe_experiments' );
 delete_option( 'scfe_pro_experiments_db_version' );
 wp_clear_scheduled_hook( 'scfe_experiments_daily' );
+// Checkout Lift Pro: WhatsApp and SMS settings, sealed provider keys, loaded
+// templates, the key behind number hashes and the version of its tables
+// (dropped below).
+delete_option( 'scfe_pro_messaging' );
+delete_option( 'scfe_pro_messaging_secrets' );
+delete_option( 'scfe_pro_messaging_templates' );
+delete_option( 'scfe_pro_phone_key' );
+delete_option( 'scfe_pro_messaging_db_version' );
 
 global $wpdb;
 
-foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_payment_rescues', 'scfe_payment_rescue_messages', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes', 'scfe_experiment_exposures' ) as $scfe_table ) {
+foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_payment_rescues', 'scfe_payment_rescue_messages', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes', 'scfe_experiment_exposures', 'scfe_pro_message_log', 'scfe_pro_message_consents', 'scfe_pro_phone_suppressions' ) as $scfe_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $scfe_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifiers cannot be bound, and the name is built from a hardcoded suffix plus the site prefix.
 }

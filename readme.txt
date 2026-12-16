@@ -236,6 +236,8 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Change: Checkout friction recording keeps one more kind of event for Checkout Lift Pro's address checks: which check matched which address field. No address is stored
 * Fix: Uninstalling with data deletion on now also removes Checkout Lift Pro's address autocomplete settings, which hold the Google API key
 * Fix: Uninstalling with data deletion on now also removes Checkout Lift Pro's order bump settings: the bumps, how many show, their discounts and their targeting rules
+* Dev: New filter `scfe_payment_rescue_deliver`, which lets another channel deliver a payment reminder; the email still goes when nothing answers it
+* Change: Uninstalling with data deletion on also removes Checkout Lift Pro's WhatsApp and SMS settings, sealed provider keys and its three message tables
 * Note: Update Checkout Lift Pro at the same time
 
 = 1.4.2 =
