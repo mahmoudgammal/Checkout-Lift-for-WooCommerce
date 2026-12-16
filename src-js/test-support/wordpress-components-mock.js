@@ -74,15 +74,20 @@ const TextControl = ( { label, value, onChange, type, help } ) =>
 		help ? createElement( 'p', null, help ) : null
 	);
 
-const TextareaControl = ( { label, value, onChange } ) =>
+const TextareaControl = ( { label, value, onChange, help } ) =>
 	createElement(
-		'label',
+		Fragment,
 		null,
-		label,
-		createElement( 'textarea', {
-			value: value ?? '',
-			onChange: ( e ) => onChange && onChange( e.target.value ),
-		} )
+		createElement(
+			'label',
+			null,
+			label,
+			createElement( 'textarea', {
+				value: value ?? '',
+				onChange: ( e ) => onChange && onChange( e.target.value ),
+			} )
+		),
+		help ? createElement( 'p', null, help ) : null
 	);
 
 const SelectControl = ( { label, value, options = [], onChange } ) =>

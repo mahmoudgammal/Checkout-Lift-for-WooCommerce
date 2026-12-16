@@ -45,11 +45,22 @@ delete_option( 'scfe_order_bump' );
 delete_option( 'scfe_order_bump_archive' );
 delete_option( 'scfe_block_width_migration' );
 delete_option( 'scfe_order_bump_placement' );
+// Checkout Lift Pro: its order bumps, how many one checkout shows, their discounts and their targeting rules.
+delete_option( 'scfe_pro_order_bumps' );
+delete_option( 'scfe_pro_order_bumps_shown' );
+delete_option( 'scfe_pro_order_bump_discounts' );
+delete_option( 'scfe_pro_order_bump_targets' );
 // Checkout Lift Pro: the version of its revenue table (dropped below), so a
 // reinstall creates the table again, and the recovery email opt-out list.
 delete_option( 'scfe_pro_revenue_db_version' );
 delete_option( 'scfe_pro_suppression_db_version' );
 delete_option( 'scfe_pro_suppression_key' );
+// Checkout Lift Pro: address autocomplete settings, which hold the merchant's Google key.
+delete_option( 'scfe_address_autocomplete' );
+// Checkout Lift Pro: address checks and delivery estimates settings, and who dismissed their notice.
+delete_option( 'scfe_address_rules' );
+delete_option( 'scfe_delivery_estimates' );
+delete_metadata( 'user', 0, 'scfe_address_delivery_notice_dismissed', '', true );
 // Checkout Lift Pro: the weekly summary email settings and its timer.
 delete_option( 'scfe_pro_revenue_summary' );
 wp_clear_scheduled_hook( 'scfe_pro_revenue_summary_send' );

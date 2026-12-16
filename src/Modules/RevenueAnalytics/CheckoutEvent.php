@@ -13,7 +13,8 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics;
  * What happened in a checkout attempt, to which field or method, and why.
  *
  * It never carries what the shopper typed: the subject is a field key or a
- * method id, and the reason is one of four categories. Opening checkout,
+ * method id, and the reason is one of four failure categories or, for an
+ * address check, the rule's name. Opening checkout,
  * placing the order and abandoning it are read from the attempt itself, so
  * they are not events.
  */
@@ -44,9 +45,30 @@ final class CheckoutEvent {
 	public const FIELD_RETURNED = 'field_returned';
 
 	/**
-	 * Events an attempt keeps at most once per subject.
+	 * An address check of Checkout Lift Pro found a problem in address line 1;
+	 * the subject is the field's key and the reason names the rule. What the
+	 * field held is never part of the event.
 	 */
-	public const ONCE = array( self::BUMP_SHOWN, self::BUMP_ACCEPTED );
+	public const ADDRESS_RULE = 'address_rule';
+
+	/**
+	 * Events an attempt keeps at most once per subject and reason.
+	 */
+	public const ONCE = array( self::BUMP_SHOWN, self::BUMP_ACCEPTED, self::ADDRESS_RULE );
+
+	/**
+	 * The text in address line 1 is not an address: no letters, one character repeated, or a word the merchant refuses.
+	 */
+	public const RULE_JUNK = 'junk';
+
+	/**
+	 * Address line 1 holds a phone number.
+	 */
+	public const RULE_PHONE = 'phone';
+
+	public const ADDRESS_RULES = array( self::RULE_JUNK, self::RULE_PHONE );
+
+	public const ADDRESS_FIELDS = array( 'billing_address_1', 'shipping_address_1' );
 
 	public const REASON_REQUIRED = 'required';
 
@@ -143,6 +165,19 @@ final class CheckoutEvent {
 	 */
 	public static function field_returned( string $field_key ): ?self {
 		return self::is_subject( $field_key ) ? new self( self::FIELD_RETURNED, $field_key, '' ) : null;
+	}
+
+	/**
+	 * An address check found a problem in address line 1.
+	 *
+	 * @param string $field_key `billing_address_1` or `shipping_address_1`.
+	 * @param string $rule      One of the `RULE_*` constants.
+	 * @return self|null Null for any other field or rule.
+	 */
+	public static function address_rule( string $field_key, string $rule ): ?self {
+		return in_array( $field_key, self::ADDRESS_FIELDS, true ) && in_array( $rule, self::ADDRESS_RULES, true )
+			? new self( self::ADDRESS_RULE, $field_key, $rule )
+			: null;
 	}
 
 	/**

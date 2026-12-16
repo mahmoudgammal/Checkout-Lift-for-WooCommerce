@@ -233,6 +233,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Change: The unsubscribe page now covers every email this store sends about orders not finished at checkout, and moved from Pro into Lite. Existing opt-outs keep working
 * Dev: New action `scfe_email_unsubscribed`, filters `scfe_recovery_settings_sections` and `scfe_payment_rescue_offline_methods`, and the payment reminder hooks `scfe_payment_rescue_messages`, `scfe_payment_rescue_email`, `scfe_payment_rescue_link_followed` and `scfe_payment_rescue_paid`
 * Note: Database schema 8 adds two tables for payment reminders. Uninstalling with data deletion on removes them
+* Change: Checkout friction recording keeps one more kind of event for Checkout Lift Pro's address checks: which check matched which address field. No address is stored
+* Fix: Uninstalling with data deletion on now also removes Checkout Lift Pro's address autocomplete settings, which hold the Google API key
+* Fix: Uninstalling with data deletion on now also removes Checkout Lift Pro's order bump settings: the bumps, how many show, their discounts and their targeting rules
 * Note: Update Checkout Lift Pro at the same time
 
 = 1.4.2 =

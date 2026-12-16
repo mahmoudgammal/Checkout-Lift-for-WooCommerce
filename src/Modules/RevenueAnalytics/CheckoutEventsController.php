@@ -25,6 +25,8 @@ use WP_REST_Server;
  * the shopper had left filled in, and the visit's source as WooCommerce's
  * order attribution holds it in the browser, which this plugin does not
  * store: it is handed to `scfe_checkout_attempt_source`.
+ * It also accepts an address check that warned the shopper: the field and
+ * the check's name, never the address itself.
  *
  * Who may write: any shopper, signed in or not, which is why the route is
  * public. What stops abuse: the REST nonce, a WooCommerce session that is
@@ -144,6 +146,8 @@ final class CheckoutEventsController {
 				return CheckoutEvent::validation_failed( $this->subjects->field( $subject ), is_string( $item['reason'] ?? null ) ? $item['reason'] : '' );
 			case CheckoutEvent::FIELD_RETURNED:
 				return $this->field_returned( $subject );
+			case CheckoutEvent::ADDRESS_RULE:
+				return CheckoutEvent::address_rule( $subject, is_string( $item['reason'] ?? null ) ? $item['reason'] : '' );
 			default:
 				return null;
 		}
@@ -223,7 +227,7 @@ final class CheckoutEventsController {
 					'properties'           => array(
 						'event'   => array(
 							'type' => 'string',
-							'enum' => array( CheckoutEvent::PAYMENT_CHOSEN, CheckoutEvent::SHIPPING_CHOSEN, CheckoutEvent::VALIDATION_FAILED, CheckoutEvent::PLACE_PRESSED, CheckoutEvent::FIELD_RETURNED ),
+							'enum' => array( CheckoutEvent::PAYMENT_CHOSEN, CheckoutEvent::SHIPPING_CHOSEN, CheckoutEvent::VALIDATION_FAILED, CheckoutEvent::PLACE_PRESSED, CheckoutEvent::FIELD_RETURNED, CheckoutEvent::ADDRESS_RULE ),
 						),
 						'subject' => array(
 							'type'      => 'string',
@@ -231,7 +235,7 @@ final class CheckoutEventsController {
 						),
 						'reason'  => array(
 							'type' => 'string',
-							'enum' => array( '', CheckoutEvent::REASON_REQUIRED, CheckoutEvent::REASON_INVALID, CheckoutEvent::REASON_OTHER ),
+							'enum' => array_merge( array( '', CheckoutEvent::REASON_REQUIRED, CheckoutEvent::REASON_INVALID, CheckoutEvent::REASON_OTHER ), CheckoutEvent::ADDRESS_RULES ),
 						),
 					),
 				),
