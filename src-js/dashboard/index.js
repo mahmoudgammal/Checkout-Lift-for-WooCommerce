@@ -16,6 +16,7 @@ import FieldsEditor from '../fields/FieldsEditor';
 import SettingsScreen from '../settings';
 import RevenueDashboard from './RevenueDashboard';
 import RecoveryUpgrade from './RecoveryUpgrade';
+import PaymentRescueFigures from './PaymentRescueFigures';
 import OrderBump from './OrderBump';
 
 function Overview() {
@@ -42,6 +43,7 @@ function Overview() {
 		<>
 			{ ! tracking && <Notice status="warning" isDismissible={ false }>{ __( 'Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings.', 'checkout-lift-for-woocommerce' ) }</Notice> }
 			<RecoveryTiles summary={ summary } />
+			<PaymentRescueFigures />
 			<RecoveryUpgrade />
 			<RecentCarts carts={ recent } />
 		</>

@@ -49,6 +49,19 @@ export function tabsFor( enabled, bumps = null, tests = false ) {
 }
 
 /**
+ * The tab named by the address's `tab` argument, when this screen has it.
+ *
+ * @param {Array}  tabs   Tabs shown.
+ * @param {string} search The address's query string.
+ * @return {string|undefined} Tab name, or undefined for the first tab.
+ */
+export function initialTab( tabs, search = window.location.search ) {
+	const wanted = new URLSearchParams( search ).get( 'tab' );
+
+	return tabs.some( ( tab ) => tab.name === wanted ) ? wanted : undefined;
+}
+
+/**
  * The settings screen.
  *
  * @param {Object} props         Component props.
@@ -60,6 +73,7 @@ export default function SettingsScreen( { enabled = {} } ) {
 	// Pro runs tests while recovery tracking is on; otherwise Lite still shows those that ended.
 	const running = false !== enabled.recovery ? window.scfe_admin_extensions?.Experiments : null;
 	const Tests = running || ( window.scfe_admin?.pastTests ? PastTests : null );
+	const tabs = tabsFor( enabled, bumps, !! Tests );
 
 	return (
 		<div className="scfe-app">
@@ -71,7 +85,7 @@ export default function SettingsScreen( { enabled = {} } ) {
 				) }
 			</p>
 
-			<TabPanel className="scfe-settings-tabs" tabs={ tabsFor( enabled, bumps, !! Tests ) }>
+			<TabPanel className="scfe-settings-tabs" tabs={ tabs } initialTabName={ initialTab( tabs ) }>
 				{ ( tab ) => {
 					if ( 'recovery' === tab.name ) {
 						return <Recovery />;

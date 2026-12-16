@@ -16,6 +16,8 @@ import {
 	TextareaControl,
 } from '@wordpress/components';
 
+import PaymentRescueSettings from './PaymentRescueSettings';
+
 const PATH = '/scfe/v1/recovery/settings';
 
 /**
@@ -169,6 +171,8 @@ export default function Settings() {
 					<Button variant="primary" href="https://mahmoudgamal.net/products/checkout-lift-for-woocommerce" target="_blank">{ __( 'Explore Pro recovery', 'checkout-lift-for-woocommerce' ) }</Button>
 				</div>
 			</div> }
+
+			{ 'rescue_enabled' in values && <PaymentRescueSettings values={ values } set={ set } /> }
 
 			<div className="scfe-card">
 				<div className="scfe-card__head">

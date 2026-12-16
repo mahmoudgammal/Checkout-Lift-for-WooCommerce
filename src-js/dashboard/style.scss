@@ -658,6 +658,18 @@ body.scfe-admin.wp-admin {
 	gap: 18px;
 }
 
+.scfe-inline-fields {
+	display: grid;
+	grid-template-columns: minmax(160px, 220px) minmax(120px, 160px);
+	gap: 12px;
+	align-items: start;
+}
+
+.scfe-help-line {
+	margin: 0;
+	color: var(--scfe-muted);
+}
+
 .scfe-sequence-step {
 	display: grid;
 	grid-template-columns: minmax(220px, 1fr) minmax(180px, 0.7fr);

@@ -15,4 +15,6 @@ namespace DesignTich\SimpleCheckoutFieldsEditor\Core\Settings;
 final class ModuleScheduleHooks {
 
 	public const REVENUE_CLASSIFY = 'scfe_revenue_classify_attempts';
+
+	public const PAYMENT_RESCUE = 'scfe_payment_rescue_send';
 }

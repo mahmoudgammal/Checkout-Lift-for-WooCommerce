@@ -9,13 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T21:42:49+01:00\n"
+"POT-Creation-Date: 2026-12-16T09:54:33+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: checkout-lift-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: checkout-lift-for-woocommerce.php
+#: src/Modules/PaymentRescue/RescuePrivacy.php:156
 msgid "Checkout Lift for WooCommerce"
 msgstr ""
 
@@ -60,6 +61,22 @@ msgstr ""
 msgid "Checkout Lift"
 msgstr ""
 
+#: src/Core/Email/BrandedEmailTemplate.php:144
+msgid "Privacy policy"
+msgstr ""
+
+#: src/Core/Email/BrandedEmailTemplate.php:148
+#: src/Core/Unsubscribe/UnsubscribePage.php:70
+#: src/Core/Unsubscribe/UnsubscribePage.php:81
+msgid "Unsubscribe"
+msgstr ""
+
+#. translators: %s: the plugin name, linked to its website.
+#: src/Core/Email/BrandedEmailTemplate.php:181
+#, php-format
+msgid "Powered by %s"
+msgstr ""
+
 #: src/Core/Privacy/PersonalDataEraser.php:50
 #: src/Core/Privacy/PersonalDataExporter.php:45
 #: src/Core/Privacy/PersonalDataExporter.php:68
@@ -76,8 +93,9 @@ msgid "Last activity"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:93
+#: src/Modules/PaymentRescue/RescuePrivacy.php:106
 #: build/dashboard.js:2
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Status"
 msgstr ""
 
@@ -152,6 +170,7 @@ msgid "Yes"
 msgstr ""
 
 #: src/Core/Privacy/PersonalDataExporter.php:122
+#: src/Modules/PaymentRescue/RescuePrivacy.php:103
 msgid "No"
 msgstr ""
 
@@ -229,6 +248,36 @@ msgstr ""
 #: src/Core/Settings/ModuleSettings.php:59
 #: build/dashboard.js:6
 msgid "Order bump"
+msgstr ""
+
+#: src/Core/Unsubscribe/UnsubscribePage.php:55
+msgid "You are unsubscribed. This store will not send you any more emails about orders you did not finish at checkout."
+msgstr ""
+
+#: src/Core/Unsubscribe/UnsubscribePage.php:60
+msgid "Your request could not be saved. Please try again later."
+msgstr ""
+
+#: src/Core/Unsubscribe/UnsubscribePage.php:65
+msgid "This unsubscribe link is not valid. Please use the link from the most recent email."
+msgstr ""
+
+#: src/Core/Unsubscribe/UnsubscribePage.php:79
+msgid "Stop emails from this store about orders you did not finish at checkout?"
+msgstr ""
+
+#: src/Core/Unsubscribe/UnsubscribePrivacy.php:46
+#: src/Core/Unsubscribe/UnsubscribePrivacy.php:61
+#: src/Core/Unsubscribe/UnsubscribePrivacy.php:88
+msgid "Recovery email opt-out"
+msgstr ""
+
+#: src/Core/Unsubscribe/UnsubscribePrivacy.php:92
+msgid "Unsubscribed from recovery emails"
+msgstr ""
+
+#: src/Core/Unsubscribe/UnsubscribePrivacy.php:115
+msgid "Kept the record that this address unsubscribed from recovery emails, so that none are sent to it again. The record holds a keyed hash of the address, not the address itself."
 msgstr ""
 
 #: src/Modules/CartTracking/AbandonmentSchedule.php:33
@@ -514,6 +563,267 @@ msgstr ""
 msgid "Order Bump"
 msgstr ""
 
+#: src/Modules/PaymentRescue/RescueEmail.php:60
+msgid "Complete my payment"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueEmail.php:61
+msgid "If you have already paid, or no longer want this order, you can ignore this email."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueEmail.php:63
+msgid "Your order and its items are saved"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueEmail.php:64
+msgid "You can choose any payment method this store offers"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueEmail.php:65
+msgid "You pay on this store's own checkout page"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Modules/PaymentRescue/RescueEmail.php:85
+#, php-format
+msgid "Your payment for order #%s did not go through"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueEmail.php:86
+msgid "Your order is saved. You can try the payment again."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueEmail.php:87
+msgid "Your payment did not go through"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Modules/PaymentRescue/RescueEmail.php:89
+#, php-format
+msgid "We could not take the payment for order #%s, so the order is not complete yet. You can try again with the same payment method or another one."
+msgstr ""
+
+#. translators: %s: customer first name.
+#: src/Modules/PaymentRescue/RescueEmail.php:134
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#. translators: %s: customer first name.
+#: src/Modules/PaymentRescue/RescueEmail.php:134
+msgid "Hi,"
+msgstr ""
+
+#. translators: %s: item quantity.
+#: src/Modules/PaymentRescue/RescueEmail.php:181
+#, php-format
+msgid "Quantity: %s"
+msgstr ""
+
+#. translators: %d: number of order items not shown in the email.
+#: src/Modules/PaymentRescue/RescueEmail.php:190
+#, php-format
+msgid "+ %d more item"
+msgid_plural "+ %d more items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: order number.
+#: src/Modules/PaymentRescue/RescueEmail.php:199
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueEmail.php:203
+msgid "Total"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueLink.php:86
+msgid "This payment link is no longer valid."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueLink.php:92
+msgid "This order can no longer be paid as it is, because an item in it is out of stock. You can place a new order from the shop."
+msgstr ""
+
+#. translators: %d: reminder number.
+#: src/Modules/PaymentRescue/RescueNotes.php:28
+#, php-format
+msgid "Checkout Lift sent payment reminder %d."
+msgstr ""
+
+#. translators: 1: reminder number, 2: why it was not sent.
+#: src/Modules/PaymentRescue/RescueNotes.php:40
+#, php-format
+msgid "Checkout Lift did not send payment reminder %1$d: %2$s"
+msgstr ""
+
+#. translators: %s: why reminders stopped.
+#: src/Modules/PaymentRescue/RescueNotes.php:51
+#, php-format
+msgid "Checkout Lift stopped payment reminders for this order: %s"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:61
+msgid "a payment for the order was in progress."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:62
+msgid "an item is out of stock."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:63
+msgid "the order now uses an offline payment method."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:64
+msgid "the order has no valid email address."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:65
+msgid "the customer unsubscribed."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:66
+msgid "the customer paid for another order after this one failed."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:67
+msgid "the order was paid through a gateway in test mode."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:68
+msgid "the order was cancelled."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:69
+msgid "the order was refunded."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:70
+msgid "the order status changed."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:71
+msgid "a store manager stopped them."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:72
+msgid "the email could not be sent."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotes.php:75
+msgid "the order can no longer get reminders."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotice.php:53
+msgid "New: payment reminders for failed card payments. Off until you turn it on."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotice.php:55
+msgid "Set up payment reminders"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotice.php:57
+msgid "Dismiss"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueNotice.php:68
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:51
+#: src/Modules/PaymentRescue/RescuePrivacy.php:51
+#: src/Modules/PaymentRescue/RescuePrivacy.php:67
+#: src/Modules/PaymentRescue/RescuePrivacy.php:86
+msgid "Payment reminders"
+msgstr ""
+
+#. translators: 1: reminder number, 2: its state in words.
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:85
+#, php-format
+msgid "Reminder %1$d: %2$s"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:111
+msgid "Stop reminders"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:124
+msgid "You are not allowed to change this order."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:130
+msgid "This order no longer exists."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:158
+msgid "Paid through a reminder link."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:159
+msgid "Paid while reminders were active."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:161
+msgid "Stopped. No more reminders will be sent."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:163
+msgid "Ended: the 7 days after the failed payment have passed."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:165
+msgid "Active: the customer gets reminders to pay for 7 days after the failed payment."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:178
+msgid "sent"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:179
+msgid "sent, link followed"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:181
+msgid "not sent"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:183
+msgid "could not be sent"
+msgstr ""
+
+#. translators: %s: date and time the reminder is due.
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:186
+#, php-format
+msgid "due %s"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescuePrivacy.php:90
+#: build/dashboard.js:2
+msgid "Order"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescuePrivacy.php:94
+msgid "Payment failed"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescuePrivacy.php:98
+msgid "Reminders sent"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescuePrivacy.php:102
+msgid "Reminder link followed"
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescuePrivacy.php:159
+msgid "When a card or online payment for an order fails, this store may email the customer up to three reminders within 7 days, with a link to pay for the same order. The reminders use the billing email of the order. Checkout Lift keeps the order number, the amount, the payment method, when each reminder was sent and whether its link was followed, and a keyed code made from the email address, not the address itself. Each reminder has an unsubscribe link; an address that unsubscribes gets no more reminders. These records are deleted with the other checkout records after the retention period the store sets, and never kept less than the 7 days a reminder can be sent."
+msgstr ""
+
+#: src/Modules/PaymentRescue/RescueWorker.php:66
+msgid "Every 15 minutes"
+msgstr ""
+
 #: src/Modules/Phone/BlocksCheckoutValidator.php:75
 msgid "Enter a valid phone number."
 msgstr ""
@@ -544,7 +854,7 @@ msgstr ""
 msgid "Recovery"
 msgstr ""
 
-#: src/Modules/RecoveryDashboard/SettingsController.php:128
+#: src/Modules/RecoveryDashboard/SettingsController.php:135
 msgid "Recovery settings could not be saved completely. Review the current values and try again."
 msgstr ""
 
@@ -657,10 +967,6 @@ msgstr ""
 
 #: build/dashboard.js:2
 msgid "Reached"
-msgstr ""
-
-#: build/dashboard.js:2
-msgid "Order"
 msgstr ""
 
 #: build/dashboard.js:2
@@ -905,7 +1211,7 @@ msgid "Update field"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Cancel"
 msgstr ""
 
@@ -978,12 +1284,12 @@ msgid "conditional"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Move up"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Move down"
 msgstr ""
 
@@ -1053,6 +1359,51 @@ msgstr ""
 
 #: build/dashboard.js:2
 msgid "Save"
+msgstr ""
+
+#: build/dashboard.js:2
+#: build/dashboard.js:10
+msgid "Failed payments"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Send a payment reminder when a card payment fails"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "The customer gets an email with a link to pay for the same order, within 7 days of the failed payment. Reminders stop once the order is paid, cancelled or deleted."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Send it after"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "From 15 minutes to 72 hours after the failed payment."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Unit"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Minutes"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Hours"
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Orders paid through a gateway in test mode get no reminder."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Orders paid by cash on delivery, bank transfer or cheque are never reminded."
+msgstr ""
+
+#: build/dashboard.js:2
+msgid "Pro sends up to two more reminders and suggests another payment method."
 msgstr ""
 
 #: build/dashboard.js:2
@@ -1272,7 +1623,7 @@ msgid "Checkout"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Order bumps"
 msgstr ""
 
@@ -1560,296 +1911,342 @@ msgstr ""
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
 msgstr ""
 
-#: build/dashboard.js:8
+#. translators: 1: amount, 2: minimum number of failed payments before a rate is shown.
+#: build/dashboard.js:9
+#, js-format
+msgid "%1$s. No rate below %2$d failed payments."
+msgstr ""
+
+#. translators: 1: amount, 2: percentage of failed payments.
+#: build/dashboard.js:10
+#, js-format
+msgid "%1$s, %2$s%% of failed payments"
+msgstr ""
+
+#: build/dashboard.js:10
+msgid "Failed payments, last 30 days"
+msgstr ""
+
+#: build/dashboard.js:10
+msgid "Payment reminders are switched off. These figures are from before."
+msgstr ""
+
+#: build/dashboard.js:10
+msgid "No card payment has failed in this period."
+msgstr ""
+
+#. translators: %d: number of reminder emails sent.
+#: build/dashboard.js:11
+#, js-format
+msgid "%d reminders sent"
+msgstr ""
+
+#: build/dashboard.js:11
+msgid "Paid through a reminder link"
+msgstr ""
+
+#: build/dashboard.js:11
+msgid "Paid after a reminder"
+msgstr ""
+
+#: build/dashboard.js:11
+msgid "“Paid after a reminder” counts orders paid in any way after a reminder was sent. It shows timing, not that the reminder caused the payment."
+msgstr ""
+
+#: build/dashboard.js:11
+msgid "Values are the order totals at the failed payment. Refunds made later are not subtracted here."
+msgstr ""
+
+#: build/dashboard.js:11
 msgid "Untitled order bump"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The chosen product no longer exists. Choose another product."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The chosen product is not a simple or variable product, so it is not offered. Choose a simple or variable product."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The chosen product cannot be bought right now (not published, out of stock or on backorder; for a variable product, none of its variations can be bought), so it is not offered until it can be."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Choose a product to offer."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Find a product"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Type a product name. Simple and variable published products; the shopper chooses the variation of a variable product in the offer."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "No products found."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Product to offer"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Remove product"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "No product chosen."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Image"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The product image"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "No image"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "An image from the media library"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Choose the offer image"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Choose image"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Product"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "What the shopper sees"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Title"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Leave empty to use the product name."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Description"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "More order bumps come with Checkout Lift Pro"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "See Checkout Lift Pro"
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 #, js-format
 msgid "“%s” is now shown on checkout."
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 #, js-format
 msgid "“%s” is no longer shown on checkout."
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 #, js-format
 msgid "Delete “%s”?"
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 #, js-format
 msgid "Show “%s” on checkout"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Add order bump"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Offer extra products above the Place order button. The shopper adds one with one tick; it is never ticked for them."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "This store has ten order bumps, the most it can have. Delete one to add another."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Name"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Shown"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Created"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Last modified"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Actions"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "No order bumps yet. Add one to offer it on checkout."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Not offered"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The new order is saved."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Delete"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Delete order bump"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Order bump deleted."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Choose a product to see the offer."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "A guide to the offer. On checkout it takes your theme’s look."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The price shows once the order bump is saved."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Shown on checkout"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Not shown"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "← All order bumps"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "This order bump does not exist. It may have been deleted."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "New order bump"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Preview"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Switch the order bump on in the list of order bumps."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Order bump saved."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Save order bump"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "You have unsaved changes."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Leave without saving?"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Your changes to this order bump are not saved and will be lost."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Leave without saving"
 msgstr ""
 
 #. translators: %s: name of the deleted order bump.
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 #, js-format
 msgid "Delete “%s” for good?"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Archive"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Deleted order bumps. Their figures stay in Revenue Analytics until you delete them for good."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Deleted"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Delete permanently"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Its figures are removed from Revenue Analytics. Orders are not changed. This cannot be undone."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The order bump and its figures are deleted."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "The dashboard could not load its figures."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "Checkout Activity"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:11
 msgid "See unfinished checkouts and the value currently being left behind."
 msgstr ""

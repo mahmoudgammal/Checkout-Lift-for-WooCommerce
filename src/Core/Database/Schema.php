@@ -33,7 +33,7 @@ final class Schema {
 	 * @return list<string>
 	 */
 	public function statements(): array {
-		return array( $this->carts(), $this->messages(), $this->attempts(), $this->events(), $this->bump_orders() );
+		return array( $this->carts(), $this->messages(), $this->attempts(), $this->events(), $this->bump_orders(), $this->rescues(), $this->rescue_messages() );
 	}
 
 	/**
@@ -195,6 +195,65 @@ final class Schema {
 			UNIQUE KEY order_bump (order_id,bump_id),
 			KEY attempt_id (attempt_id),
 			KEY currency_created (currency,created_at)
+		) {$this->charset_collate()};";
+	}
+
+	/**
+	 * Return the failed-payment rescue table definition.
+	 *
+	 * One row per failed order. It holds no name, address, email or item: the
+	 * email is read from the order when a reminder is sent, and only a keyed
+	 * hash of it is kept, for erasure and for spotting a later paid order.
+	 */
+	private function rescues(): string {
+		$table = $this->tables->name( TableNames::RESCUES );
+
+		return "CREATE TABLE {$table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			order_id bigint(20) unsigned NOT NULL,
+			email_hash char(64) NOT NULL,
+			currency char(3) NOT NULL DEFAULT '',
+			order_total decimal(19,4) NOT NULL DEFAULT 0.0000,
+			payment_method varchar(64) NOT NULL DEFAULT '',
+			status varchar(20) NOT NULL DEFAULT 'active',
+			stop_reason varchar(32) NOT NULL DEFAULT '',
+			failed_at datetime NOT NULL,
+			expires_at datetime NOT NULL,
+			clicked_at datetime NULL,
+			paid_at datetime NULL,
+			paid_via_link tinyint(1) NOT NULL DEFAULT 0,
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY order_id (order_id),
+			KEY status_expires (status,expires_at),
+			KEY email_status (email_hash,status),
+			KEY currency_failed (currency,failed_at)
+		) {$this->charset_collate()};";
+	}
+
+	/**
+	 * Return the payment reminder table definition.
+	 */
+	private function rescue_messages(): string {
+		$table = $this->tables->name( TableNames::RESCUE_MESSAGES );
+
+		return "CREATE TABLE {$table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			rescue_id bigint(20) unsigned NOT NULL,
+			step tinyint(3) unsigned NOT NULL,
+			status varchar(20) NOT NULL DEFAULT 'pending',
+			token_hash char(64) NULL,
+			scheduled_at datetime NOT NULL,
+			sent_at datetime NULL,
+			clicked_at datetime NULL,
+			attempts tinyint(3) unsigned NOT NULL DEFAULT 0,
+			last_error varchar(191) NOT NULL DEFAULT '',
+			created_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY rescue_step (rescue_id,step),
+			UNIQUE KEY token_hash (token_hash),
+			KEY status_scheduled (status,scheduled_at)
 		) {$this->charset_collate()};";
 	}
 

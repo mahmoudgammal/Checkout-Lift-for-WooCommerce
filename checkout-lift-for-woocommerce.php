@@ -151,5 +151,6 @@ function scfe_deactivate() {
 	wp_clear_scheduled_hook( $recovery_scan_hook );
 	wp_clear_scheduled_hook( $recovery_send_hook );
 	wp_clear_scheduled_hook( \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleScheduleHooks::REVENUE_CLASSIFY );
+	wp_clear_scheduled_hook( \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleScheduleHooks::PAYMENT_RESCUE );
 }
 register_deactivation_hook( SCFE_PLUGIN_FILE, 'scfe_deactivate' );

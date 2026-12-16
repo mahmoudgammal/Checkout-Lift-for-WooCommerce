@@ -36,7 +36,7 @@ final class ModuleShutdown {
 	 */
 	private function scheduled(): array {
 		$schedules = array(
-			'recovery' => array( RecoveryHooks::SCAN, RecoveryHooks::SEND, ModuleScheduleHooks::REVENUE_CLASSIFY ),
+			'recovery' => array( RecoveryHooks::SCAN, RecoveryHooks::SEND, ModuleScheduleHooks::REVENUE_CLASSIFY, ModuleScheduleHooks::PAYMENT_RESCUE ),
 		);
 		$schedules = apply_filters( 'scfe_module_scheduled_hooks', $schedules );
 

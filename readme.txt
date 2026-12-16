@@ -34,6 +34,18 @@ Lite records checkout activity so a merchant can see where customers stop:
 
 The separately installed Pro add-on sends a four-email sequence, restores saved carts through protected links, and attributes recovered product value from final WooCommerce order lines.
 
+= Failed payment reminders =
+
+When a card or other online payment fails, the order stays in WooCommerce as Failed. Lite can email the customer one reminder with a link back to the payment page of that same order:
+
+* **Off until you turn it on** in Settings > Checkout Recovery > Failed payments, sent 15 minutes to 72 hours after the failure (1 hour by default)
+* **Only for checkout orders paid online**: cash on delivery, bank transfer, cheque and gateways in test mode get no reminder, and nor does an order without a valid email address
+* **Stops on its own** when the order is paid, cancelled, refunded, trashed or deleted, when the customer pays another order, or unsubscribes. A store manager can stop it from the order screen
+* **The link works for 7 days.** It opens WooCommerce's own order-pay page; a registered customer is asked to sign in. If an item is out of stock, that reminder is not sent and the link sends the shopper to the shop instead
+* **Figures for the last 30 days** on the Recovery screen: failed payments, reminders sent, orders paid through a reminder link and orders paid after a reminder. Paid after a reminder shows timing, not that the reminder caused the payment
+
+A reminder starts only when the payment gateway marks the order Failed. No particular payment gateway is claimed as supported.
+
 = Order bump on the checkout =
 
 Offer one more product just above the Place order button. The shopper adds it with one tick, without leaving the checkout. Works on Classic Checkout and the Checkout block.
@@ -97,6 +109,7 @@ Recovery is off until you turn it on, and how it behaves is yours to decide:
 * analytics attempts contain a random-token hash and operational/revenue facts only, and use the same retention period as recovery records; with recording on, every checkout visit by a shopper is counted this way, whether or not they tick the consent box
 * for each checkout attempt the plugin also stores a device class (mobile or desktop) and, when the store's own WooCommerce geolocation can tell, a two-letter country code. The IP address and user-agent are read on the store's server to work these out and are not stored. No lookup is sent to an outside service
 * checkout health events record which field failed and why (left empty, not accepted, refused, other), the chosen shipping and payment method ids, and when Place order was pressed; never what the shopper typed. They are deleted with their attempt
+* failed payment reminders, when turned on, keep the order number, amount, payment method, when each reminder was sent and whether its link was followed, and a keyed code made from the email address rather than the address. They are deleted with the other checkout records after the retention period, never before the 7 days a reminder can be sent, and are included in personal data export and erasure
 * with the Pro add-on: when recovery coupons are on, a single-use coupon restricted to the customer's email address is created in WooCommerce for a recovery email; unused coupons are deleted after they expire
 
 = External service: Google Maps Platform =
@@ -173,6 +186,10 @@ That is your decision for recovery/contact data, and the plugin makes it explici
 
 Not on its own. Lite records eligible abandoned carts and shows their potential cart value. Automated abandoned cart recovery emails and protected cart-resume links require the separately installed Pro add-on.
 
+= What happens when a card payment fails? =
+
+With Failed payments switched on, the customer gets an email with a link to pay for the same order, by default one hour after the failure. Nothing is sent for cash on delivery, bank transfer, cheque or a gateway in test mode. The Pro add-on can send two more reminders and preselect another payment method on the payment page.
+
 = Do coupons apply to an order bump? =
 
 Yes, as to any product. A Pro discount is applied first, then the coupon.
@@ -208,6 +225,15 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 7. Lite Revenue Analytics, with the period, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
+
+= Unreleased =
+* New: Failed payment reminders. When a card or online payment fails, one email links the customer back to the payment page of the same order. Off by default; see Settings > Checkout Recovery > Failed payments
+* New: The order screen shows a Payment reminders box with each reminder's state and a Stop reminders button
+* New: Failed payment figures for the last 30 days on the Recovery screen
+* Change: The unsubscribe page now covers every email this store sends about orders not finished at checkout, and moved from Pro into Lite. Existing opt-outs keep working
+* Dev: New action `scfe_email_unsubscribed`, filters `scfe_recovery_settings_sections` and `scfe_payment_rescue_offline_methods`, and the payment reminder hooks `scfe_payment_rescue_messages`, `scfe_payment_rescue_email`, `scfe_payment_rescue_link_followed` and `scfe_payment_rescue_paid`
+* Note: Database schema 8 adds two tables for payment reminders. Uninstalling with data deletion on removes them
+* Note: Update Checkout Lift Pro at the same time
 
 = 1.4.2 =
 * New: The A/B tests of Checkout Lift Pro. Lite adds what they rely on: the order bump can be shown in one of four places (above the Place order button, below the order summary, above the payment methods or below the contact details). The place stays above the Place order button unless a Pro test shows another one

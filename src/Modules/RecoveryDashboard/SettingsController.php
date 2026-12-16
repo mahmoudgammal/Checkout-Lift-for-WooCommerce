@@ -44,11 +44,13 @@ final class SettingsController {
 	 * @param PrivacySettings                $privacy   Privacy settings.
 	 * @param RecoverySettings               $recovery  Lite recovery settings.
 	 * @param RecoverySettingsExtension|null $extension Optional add-on fields.
+	 * @param RecoverySettingsExtension[]    $sections  Feature sections saved on the same tab, each owning its own keys.
 	 */
 	public function __construct(
 		private PrivacySettings $privacy,
 		private RecoverySettings $recovery,
-		private ?RecoverySettingsExtension $extension = null
+		private ?RecoverySettingsExtension $extension = null,
+		private array $sections = array()
 	) {
 	}
 
@@ -121,8 +123,13 @@ final class SettingsController {
 		}
 		$recovery_saved  = $this->recovery->replace( $recovery_values );
 		$extension_saved = null === $this->extension || $this->extension->replace( is_array( $values ) ? $values : array() );
+		$sections_saved  = true;
 
-		if ( ! $privacy_saved || ! $recovery_saved || ! $extension_saved ) {
+		foreach ( $this->sections as $section ) {
+			$sections_saved = $section->replace( $this->own_values( $section, is_array( $values ) ? $values : array() ) ) && $sections_saved;
+		}
+
+		if ( ! $privacy_saved || ! $recovery_saved || ! $extension_saved || ! $sections_saved ) {
 			return new WP_Error(
 				'scfe_save_failed',
 				__( 'Recovery settings could not be saved completely. Review the current values and try again.', 'checkout-lift-for-woocommerce' ),
@@ -155,7 +162,24 @@ final class SettingsController {
 			$current['email_body']       = $this->recovery->custom_email_body();
 		}
 
-		return null === $this->extension ? $current : array_merge( $current, $this->extension->values() );
+		$current = null === $this->extension ? $current : array_merge( $current, $this->extension->values() );
+
+		foreach ( $this->sections as $section ) {
+			$current = array_merge( $current, $section->values() );
+		}
+
+		return $current;
+	}
+
+	/**
+	 * The submitted values a section owns: those its schema names.
+	 *
+	 * @param RecoverySettingsExtension $section Section.
+	 * @param array<string, mixed>      $values  Submitted values.
+	 * @return array<string, mixed>
+	 */
+	private function own_values( RecoverySettingsExtension $section, array $values ): array {
+		return array_intersect_key( $values, $section->args() );
 	}
 
 	/**
@@ -195,7 +219,13 @@ final class SettingsController {
 			);
 		}
 
-		return null === $this->extension ? $args : array_merge( $args, $this->extension->args() );
+		$args = null === $this->extension ? $args : array_merge( $args, $this->extension->args() );
+
+		foreach ( $this->sections as $section ) {
+			$args = array_merge( $args, $section->args() );
+		}
+
+		return $args;
 	}
 
 	/**

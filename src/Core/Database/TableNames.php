@@ -44,12 +44,22 @@ final class TableNames {
 	public const BUMP_ORDERS = 'scfe_bump_orders';
 
 	/**
+	 * One row per failed order that may get payment reminders.
+	 */
+	public const RESCUES = 'scfe_payment_rescues';
+
+	/**
+	 * Payment reminders, one row per reminder of a rescue.
+	 */
+	public const RESCUE_MESSAGES = 'scfe_payment_rescue_messages';
+
+	/**
 	 * Return every table this plugin owns.
 	 *
 	 * @return list<string> Unprefixed table names.
 	 */
 	public static function all(): array {
-		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS, self::EVENTS, self::BUMP_ORDERS );
+		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS, self::EVENTS, self::BUMP_ORDERS, self::RESCUES, self::RESCUE_MESSAGES );
 	}
 
 	/**

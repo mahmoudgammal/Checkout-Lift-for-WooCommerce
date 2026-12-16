@@ -108,7 +108,7 @@ final class Plugin {
 	 * @return list<\DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module>
 	 */
 	private function built_in_modules( $checkout_fields ): array {
-		return array(
+		$modules = array(
 			$this->database_module(),
 			$this->privacy_module(),
 			$this->fields_admin_module( $checkout_fields ),
@@ -118,7 +118,91 @@ final class Plugin {
 			$this->checkout_fields_admin_module( $checkout_fields ),
 			$this->settings_module(),
 			$this->order_bump_records_module(),
+			$this->payment_rescue_module(),
 		);
+
+		// Pro releases before 1.4.3 answer unsubscribe links themselves; one handler is enough.
+		if ( ! class_exists( 'DesignTich\\SimpleCheckoutFieldsEditorPro\\Modules\\RecoveryAutomation\\Unsubscribe\\UnsubscribeModule' ) ) {
+			$modules[] = $this->unsubscribe_module();
+		}
+
+		return $modules;
+	}
+
+	/**
+	 * Compose the unsubscribe link answer and its privacy handling.
+	 *
+	 * Links in emails already sent must keep working whichever modules are on.
+	 *
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
+	 */
+	private function unsubscribe_module() {
+		$key   = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\SuppressionKey();
+		$table = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\SuppressionTable();
+
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\UnsubscribeModule(
+			$table,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\UnsubscribePage(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\UnsubscribeRequest( new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\UnsubscribeLink( $key ), $table )
+			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\UnsubscribePrivacy( $key, $table )
+		);
+	}
+
+	/**
+	 * Compose failed payment reminders.
+	 *
+	 * Built in rather than optional, because its stop, link and privacy hooks
+	 * must keep stored rescues correct whatever the merchant switches off;
+	 * starting and sending check the switches themselves.
+	 *
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
+	 */
+	private function payment_rescue_module() {
+		$tables       = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames();
+		$key          = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\SuppressionKey();
+		$privacy      = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings();
+		$rescues      = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueRepository( $tables );
+		$settings     = $this->rescue_settings();
+		$items        = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueItems();
+		$unsubscribes = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\UnsubscribeList(
+			$key,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\SuppressionTable(),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe\UnsubscribeLink( $key )
+		);
+		$eligibility  = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueEligibility(
+			$unsubscribes,
+			$items,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RevenueAnalytics\RecordingPolicy( $privacy )
+		);
+		$link         = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueLink( $rescues, new \DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\ResumeToken(), $items );
+		$notes        = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueNotes();
+		$outcome      = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueOutcome( $rescues, $notes, $key );
+		$mailer       = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueMailer(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueEmail(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Email\BrandedEmailTemplate( new \DesignTich\SimpleCheckoutFieldsEditor\Core\Email\EmailBrand() )
+			),
+			$link,
+			$unsubscribes
+		);
+
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\PaymentRescueModule(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueStarter( $rescues, $eligibility, $settings, $key ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueWorker( $rescues, $eligibility, $mailer, $link, $outcome, $notes, $settings ),
+			$link,
+			$outcome,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueOrderScreen( $rescues, $outcome ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescuePrivacy( $rescues, $key, $privacy ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueStatsController( $rescues, $settings ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueNotice( $settings )
+		);
+	}
+
+	/**
+	 * The merchant's payment reminder settings.
+	 */
+	private function rescue_settings(): \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueSettings {
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueSettings( new \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleSettings() );
 	}
 
 	/**
@@ -349,9 +433,42 @@ final class Plugin {
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\RecoveryDashboard\SettingsController(
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings(),
 				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\RecoverySettings(),
-				$extension
+				$extension,
+				$this->recovery_settings_sections()
 			)
 		);
+	}
+
+	/**
+	 * Feature sections saved on the Checkout Recovery tab.
+	 *
+	 * @return list<\DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\RecoverySettingsExtension>
+	 * @throws \UnexpectedValueException When an add-on supplies an invalid section.
+	 */
+	private function recovery_settings_sections(): array {
+		/**
+		 * Filter the feature sections saved with the recovery settings.
+		 *
+		 * Each section reads, describes and saves its own keys. Unlike the
+		 * single `scfe_recovery_settings_extension`, any number may be added.
+		 *
+		 * @since 1.4.3
+		 *
+		 * @param list<\DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\RecoverySettingsExtension> $sections Sections.
+		 */
+		$sections = apply_filters( 'scfe_recovery_settings_sections', array( $this->rescue_settings() ) );
+
+		if ( ! is_array( $sections ) ) {
+			throw new \UnexpectedValueException( 'The scfe_recovery_settings_sections filter must return an array.' );
+		}
+
+		foreach ( $sections as $section ) {
+			if ( ! $section instanceof \DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\RecoverySettingsExtension ) {
+				throw new \UnexpectedValueException( 'The scfe_recovery_settings_sections filter must contain RecoverySettingsExtension instances.' );
+			}
+		}
+
+		return array_values( $sections );
 	}
 
 	/**

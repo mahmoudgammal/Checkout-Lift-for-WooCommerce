@@ -35,6 +35,8 @@ if ( ! $scfe_delete_data ) {
 delete_option( 'scfe_checkout_fields' );
 delete_option( 'scfe_disable_shipping' );
 delete_option( 'scfe_multilingual_notice_dismissed' );
+delete_metadata( 'user', 0, 'scfe_payment_rescue_notice_dismissed', '', true );
+wp_clear_scheduled_hook( 'scfe_payment_rescue_send' );
 delete_option( 'scfe_db_version' );
 delete_option( 'scfe_privacy' );
 delete_option( 'scfe_recovery' );
@@ -64,6 +66,6 @@ wp_clear_scheduled_hook( 'scfe_experiments_daily' );
 
 global $wpdb;
 
-foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes', 'scfe_experiment_exposures' ) as $scfe_table ) {
+foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_payment_rescues', 'scfe_payment_rescue_messages', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes', 'scfe_experiment_exposures' ) as $scfe_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $scfe_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifiers cannot be bound, and the name is built from a hardcoded suffix plus the site prefix.
 }
