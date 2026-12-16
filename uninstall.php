@@ -82,6 +82,15 @@ delete_option( 'scfe_pro_messaging_secrets' );
 delete_option( 'scfe_pro_messaging_templates' );
 delete_option( 'scfe_pro_phone_key' );
 delete_option( 'scfe_pro_messaging_db_version' );
+// Checkout Lift Pro: its license as the Licentra client stores it (key,
+// sealed activation secret, last answers) and its cached checks. The
+// activation slot is freed only by deactivating on the License screen first.
+foreach ( array( 'license_key', 'client_secret', 'status', 'domain', 'plan', 'features', 'limits', 'expires_at', 'last_good', 'grace_expires', 'instance_id' ) as $scfe_license_field ) {
+	delete_option( 'scfe_pro_license_' . $scfe_license_field );
+}
+delete_transient( 'scfe_pro_license_validation' );
+delete_transient( 'scfe_pro_license_plugin_info' );
+wp_clear_scheduled_hook( 'scfe_pro_license_check' );
 
 global $wpdb;
 

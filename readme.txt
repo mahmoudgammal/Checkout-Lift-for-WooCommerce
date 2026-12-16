@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,7 +226,7 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
-= Unreleased =
+= 1.4.3 =
 * New: Failed payment reminders. When a card or online payment fails, one email links the customer back to the payment page of the same order. Off by default; see Settings > Checkout Recovery > Failed payments
 * New: The order screen shows a Payment reminders box with each reminder's state and a Stop reminders button
 * New: Failed payment figures for the last 30 days on the Recovery screen
@@ -238,6 +238,7 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Fix: Uninstalling with data deletion on now also removes Checkout Lift Pro's order bump settings: the bumps, how many show, their discounts and their targeting rules
 * Dev: New filter `scfe_payment_rescue_deliver`, which lets another channel deliver a payment reminder; the email still goes when nothing answers it
 * Change: Uninstalling with data deletion on also removes Checkout Lift Pro's WhatsApp and SMS settings, sealed provider keys and its three message tables
+* Change: Uninstalling with data deletion on also removes Checkout Lift Pro's license key and saved license answers. Deactivate the license in Pro first so the key can be used on another site
 * Note: Update Checkout Lift Pro at the same time
 
 = 1.4.2 =
@@ -371,6 +372,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.4.3 =
+Adds failed payment reminders: one email that links the customer back to the payment page when a card or online payment fails. Off by default. Update Checkout Lift Pro at the same time.
 
 = 1.4.2 =
 Prepares the checkout for the A/B tests of Checkout Lift Pro and lists past tests. Nothing changes on your checkout until a Pro test runs. Update Checkout Lift Pro to 1.4.2 at the same time.

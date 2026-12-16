@@ -152,7 +152,7 @@ final class RescueWorker {
 		 * left by another channel. A false result is retried like a failed
 		 * email, and on the last attempt the email is the caller's to send.
 		 *
-		 * @since 1.5.0
+		 * @since 1.4.3
 		 *
 		 * @param bool|null $delivered Null until a channel takes the reminder.
 		 * @param WC_Order  $order     Order whose payment failed.
