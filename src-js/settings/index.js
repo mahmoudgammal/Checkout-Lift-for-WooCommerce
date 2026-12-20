@@ -12,6 +12,7 @@ import Recovery from '../dashboard/Settings';
 import Checkout from '../fields/Advanced';
 import OrderBumps from './OrderBumps';
 import PastTests from './PastTests';
+import CodGuard from './CodGuard';
 
 /**
  * Return the tabs this installation has something to show on.
@@ -22,9 +23,10 @@ import PastTests from './PastTests';
  * @param {Object}      enabled Which modules are on, keyed by name.
  * @param {Object|null} bumps   Pro's order bump list API, or null without Pro.
  * @param {boolean}     tests   Whether there are A/B tests to show: Pro runs them, or one has ended.
+ * @param {boolean}     license Whether Pro brought its license panel.
  * @return {Array} Tabs.
  */
-export function tabsFor( enabled, bumps = null, tests = false ) {
+export function tabsFor( enabled, bumps = null, tests = false, license = false ) {
 	const tabs = [ { name: 'general', title: __( 'General', 'checkout-lift-for-woocommerce' ) } ];
 
 	if ( false !== enabled.recovery ) {
@@ -35,6 +37,7 @@ export function tabsFor( enabled, bumps = null, tests = false ) {
 	}
 
 	tabs.push( { name: 'checkout', title: __( 'Checkout', 'checkout-lift-for-woocommerce' ) } );
+	tabs.push( { name: 'cod', title: __( 'Cash on delivery', 'checkout-lift-for-woocommerce' ) } );
 
 	// Lite alone shows one bump, so there is nothing to choose without Pro.
 	if ( bumps && false !== enabled.bumps ) {
@@ -43,6 +46,11 @@ export function tabsFor( enabled, bumps = null, tests = false ) {
 
 	if ( tests ) {
 		tabs.push( { name: 'tests', title: __( 'A/B tests', 'checkout-lift-for-woocommerce' ) } );
+	}
+
+	// Pro loads this panel even while unlicensed, so a key can always be entered.
+	if ( license ) {
+		tabs.push( { name: 'license', title: __( 'License', 'checkout-lift-for-woocommerce' ) } );
 	}
 
 	return tabs;
@@ -73,7 +81,8 @@ export default function SettingsScreen( { enabled = {} } ) {
 	// Pro runs tests while recovery tracking is on; otherwise Lite still shows those that ended.
 	const running = false !== enabled.recovery ? window.scfe_admin_extensions?.Experiments : null;
 	const Tests = running || ( window.scfe_admin?.pastTests ? PastTests : null );
-	const tabs = tabsFor( enabled, bumps, !! Tests );
+	const License = window.scfe_admin_extensions?.License || null;
+	const tabs = tabsFor( enabled, bumps, !! Tests, !! License );
 
 	return (
 		<div className="scfe-app">
@@ -95,12 +104,20 @@ export default function SettingsScreen( { enabled = {} } ) {
 						return <Checkout />;
 					}
 
+					if ( 'cod' === tab.name ) {
+						return <CodGuard />;
+					}
+
 					if ( 'bumps' === tab.name ) {
 						return <OrderBumps more={ bumps } />;
 					}
 
 					if ( 'tests' === tab.name ) {
 						return <Tests />;
+					}
+
+					if ( 'license' === tab.name ) {
+						return <License />;
 					}
 
 					return <Modules />;

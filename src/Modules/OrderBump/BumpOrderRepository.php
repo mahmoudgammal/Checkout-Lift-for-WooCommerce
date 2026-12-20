@@ -94,6 +94,19 @@ final class BumpOrderRepository {
 	}
 
 	/**
+	 * Remove rows created before a time, a bounded batch.
+	 *
+	 * @param string $cutoff UTC time.
+	 * @param int    $limit  Most rows to remove.
+	 */
+	public function delete_older_than( string $cutoff, int $limit ): void {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Bounded delete on a module-owned table; identifier and values are bound.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s LIMIT %d', $this->table(), $cutoff, max( 1, $limit ) ) );
+	}
+
+	/**
 	 * The table's name on this site.
 	 */
 	private function table(): string {

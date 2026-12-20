@@ -4,7 +4,7 @@
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import SettingsScreen, { tabsFor } from '../index';
+import SettingsScreen, { initialTab, tabsFor } from '../index';
 
 const names = ( enabled, bumps = null ) => tabsFor( enabled, bumps ).map( ( tab ) => tab.name );
 
@@ -29,17 +29,17 @@ function proList( more = {} ) {
 }
 
 describe( 'tabsFor', () => {
-	it( 'always offers General and Checkout because both contain Lite settings', () => {
-		expect( names( { recovery: false } ) ).toEqual( [ 'general', 'checkout' ] );
+	it( 'always offers General, Checkout and Cash on delivery because they contain Lite settings', () => {
+		expect( names( { recovery: false } ) ).toEqual( [ 'general', 'checkout', 'cod' ] );
 	} );
 
 	it( 'offers recovery only while its Lite tracking module is enabled', () => {
-		expect( names( {} ) ).toEqual( [ 'general', 'recovery', 'checkout' ] );
+		expect( names( {} ) ).toEqual( [ 'general', 'recovery', 'checkout', 'cod' ] );
 		expect( names( { recovery: false } ) ).not.toContain( 'recovery' );
 	} );
 
 	it( 'offers order bumps only with Pro and while the order bump is switched on', () => {
-		expect( names( {}, proList() ) ).toEqual( [ 'general', 'recovery', 'checkout', 'bumps' ] );
+		expect( names( {}, proList() ) ).toEqual( [ 'general', 'recovery', 'checkout', 'cod', 'bumps' ] );
 		expect( names( {} ) ).not.toContain( 'bumps' );
 		expect( names( { bumps: false }, proList() ) ).not.toContain( 'bumps' );
 	} );
@@ -83,6 +83,32 @@ describe( 'Order bumps tab', () => {
 
 		await screen.findByText( 'Not saved.' );
 		expect( screen.getByLabelText( 'Shown on one checkout' ).value ).toBe( 'two' );
+	} );
+} );
+
+describe( 'License tab', () => {
+	afterEach( () => {
+		delete window.scfe_admin_extensions;
+	} );
+
+	it( 'is offered last, and only when Pro brought its license panel', () => {
+		expect( names( {} ) ).not.toContain( 'license' );
+		expect( tabsFor( {}, null, true, true ).map( ( tab ) => tab.name ) ).toEqual( [ 'general', 'recovery', 'checkout', 'cod', 'tests', 'license' ] );
+	} );
+
+	it( 'shows Pro’s panel', async () => {
+		window.scfe_admin_extensions = { License: () => <p>Pro license</p> };
+
+		render( <SettingsScreen enabled={ { recovery: false } } /> );
+		fireEvent.click( screen.getByRole( 'tab', { name: 'License' } ) );
+
+		expect( await screen.findByText( 'Pro license' ) ).toBeTruthy();
+	} );
+
+	it( 'can be opened from the address, which is where the license forms return', () => {
+		const tabs = tabsFor( {}, null, false, true );
+
+		expect( initialTab( tabs, '?page=scfe-settings&tab=license' ) ).toBe( 'license' );
 	} );
 } );
 

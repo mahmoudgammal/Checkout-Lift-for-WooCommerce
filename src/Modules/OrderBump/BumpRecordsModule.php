@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump;
 
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module;
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\RetentionSweep;
 use DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleScheduleHooks;
 
 /**
@@ -23,9 +24,10 @@ final class BumpRecordsModule implements Module {
 	/**
 	 * Create the module.
 	 *
-	 * @param BumpOrderRecorder $orders Stores bump revenue.
+	 * @param BumpOrderRecorder $orders    Stores bump revenue.
+	 * @param BumpRetention     $retention Deletes rows past the retention period.
 	 */
-	public function __construct( private BumpOrderRecorder $orders ) {
+	public function __construct( private BumpOrderRecorder $orders, private BumpRetention $retention ) {
 	}
 
 	/**
@@ -55,5 +57,6 @@ final class BumpRecordsModule implements Module {
 		add_action( 'woocommerce_order_status_changed', array( $this->orders, 'status_changed' ), 10, 3 );
 		// After retention (20) removed expired attempts.
 		add_action( ModuleScheduleHooks::REVENUE_CLASSIFY, array( $this->orders, 'sweep' ), 30 );
+		add_action( RetentionSweep::HOOK, array( $this->retention, 'sweep' ) );
 	}
 }

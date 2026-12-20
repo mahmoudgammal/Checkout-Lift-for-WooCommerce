@@ -188,11 +188,39 @@ final class RescueEligibility {
 			return self::NO_EMAIL;
 		}
 
-		if ( $this->unsubscribes->excludes( $email ) ) {
+		if ( ! $this->may_email( $order ) && ! self::other_channel( $order ) ) {
 			return self::UNSUBSCRIBED;
 		}
 
 		return $this->policy->is_test_order( $order ) ? self::TEST_ORDER : '';
+	}
+
+	/**
+	 * Whether the order's billing address may still get reminder emails.
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public function may_email( WC_Order $order ): bool {
+		return ! $this->unsubscribes->excludes( (string) $order->get_billing_email() );
+	}
+
+	/**
+	 * Whether a channel other than email can carry the order's reminders, so
+	 * an email unsubscribe leaves them running on that channel.
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public static function other_channel( WC_Order $order ): bool {
+		/**
+		 * Filters whether a channel other than email can carry this order's
+		 * payment reminders. An email unsubscribe stops only the emails then.
+		 *
+		 * @since 1.5.0
+		 *
+		 * @param bool     $other False when only email can carry them.
+		 * @param WC_Order $order Order whose payment failed.
+		 */
+		return true === apply_filters( 'scfe_payment_rescue_other_channel', false, $order );
 	}
 
 	/**

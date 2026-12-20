@@ -59,7 +59,7 @@ msgstr "آخر نشاط"
 #: src/Core/Privacy/PersonalDataExporter.php:93
 #: src/Modules/PaymentRescue/RescuePrivacy.php:106
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Status"
 msgstr "الحالة"
 
@@ -167,7 +167,7 @@ msgstr ""
 "إذا كنت قد أتممت الطلب بالفعل، أو لم تكن تقصد بدء طلب، يمكنك تجاهل هذه الرسالة."
 
 #: src/Core/Settings/ModuleSettings.php:55
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Checkout Recovery"
 msgstr "استرداد عمليات إتمام الطلب"
 
@@ -217,7 +217,7 @@ msgid "Postcode / ZIP"
 msgstr "الرمز البريدي / ZIP"
 
 #: src/Modules/CartTracking/CaptureController.php:87
-#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:85
+#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:87
 msgid "Session expired."
 msgstr "انتهت صلاحية الجلسة."
 
@@ -233,6 +233,7 @@ msgstr "تعذر حفظ إعدادات حقول إتمام الطلب."
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:70
 #: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
@@ -347,7 +348,7 @@ msgstr "حقول إتمام الطلب"
 #: src/Modules/OrderBump/BumpPage.php:42
 #: src/Modules/RecoveryDashboard/DashboardPage.php:54
 #: src/Modules/RevenueAnalytics/RevenuePage.php:42
-#: src/Modules/Settings/SettingsPage.php:54
+#: src/Modules/Settings/SettingsPage.php:62
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
@@ -402,7 +403,7 @@ msgstr "كل خمس عشرة دقيقة"
 
 #: src/Modules/RevenueAnalytics/RevenuePage.php:27
 #: src/Modules/RevenueAnalytics/RevenuePage.php:28
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Revenue Analytics"
 msgstr "تحليلات الإيرادات"
 
@@ -414,9 +415,9 @@ msgstr "غير مسموح لك بتغيير هذه الإعدادات."
 msgid "Module settings could not be saved."
 msgstr "تعذر حفظ إعدادات الأجزاء."
 
-#: src/Modules/Settings/SettingsPage.php:35
-#: src/Modules/Settings/SettingsPage.php:36
-#: build/dashboard.js:2
+#: src/Modules/Settings/SettingsPage.php:43
+#: src/Modules/Settings/SettingsPage.php:44
+#: build/dashboard.js:3
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -444,6 +445,7 @@ msgstr "المنتجات"
 msgid "Reached"
 msgstr "وصل إلى"
 
+#: src/Modules/CodGuard/CodPrivacy.php:89
 #: src/Modules/PaymentRescue/RescuePrivacy.php:90
 #: build/dashboard.js:2
 msgid "Order"
@@ -454,7 +456,7 @@ msgid "In progress"
 msgstr "قيد التنفيذ"
 
 #: build/dashboard.js:2
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Abandoned"
 msgstr "متروك"
 
@@ -693,7 +695,7 @@ msgid "Update field"
 msgstr "تحديث الحقل"
 
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -766,12 +768,12 @@ msgid "conditional"
 msgstr "مشروط"
 
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Move up"
 msgstr "تحريك لأعلى"
 
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Move down"
 msgstr "تحريك لأسفل"
 
@@ -932,6 +934,7 @@ msgid "Turn this off to keep your settings and stored activity if you remove the
 msgstr "أوقف هذا الخيار للاحتفاظ بإعداداتك والنشاط المحفوظ إذا حذفت الإضافة."
 
 #: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Save settings"
 msgstr "حفظ الإعدادات"
 
@@ -943,103 +946,103 @@ msgstr "إزالة قسم الشحن بالكامل"
 msgid "For stores that never ship anything. Shipping fields disappear from the checkout."
 msgstr "للمتاجر التي لا تشحن أي شيء. حقول الشحن ستختفي من صفحة إتمام الطلب."
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "General"
 msgstr "عام"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Checkout"
 msgstr "إتمام الطلب"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Everything the plugin can do, and how each part behaves."
 msgstr "كل ما تستطيع الإضافة فعله، وكيف يعمل كل جزء."
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Checkout attempts"
 msgstr "محاولات إتمام الطلب"
 
 #: build/dashboard.js:2
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Orders placed"
 msgstr "الطلبات المكتملة"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Abandoned attempts"
 msgstr "المحاولات المتروكة"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Checkout funnel"
 msgstr "مسار إتمام الطلب"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
 msgstr "قِس نتائج إتمام الطلب والقيمة المحتملة في عمليات إتمام الطلب المتروكة."
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Period"
 msgstr "الفترة"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Last 7 days"
 msgstr "آخر 7 أيام"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Last 30 days"
 msgstr "آخر 30 يومًا"
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
 msgstr "قياس إتمام الطلب متوقف. فعّل التسجيل في إعدادات الاسترداد لجمع نشاط جديد."
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Distinct measured sessions"
 msgstr "جلسات مختلفة تم قياسها"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Orders created"
 msgstr "الطلبات التي تم إنشاؤها"
 
-#: build/dashboard.js:6
 #: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Placement rate"
 msgstr "معدل إتمام الطلبات"
 
-#: build/dashboard.js:6
 #: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Placed orders divided by closed attempts"
 msgstr "الطلبات المكتملة مقسومة على المحاولات المنتهية"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Inactive beyond your threshold"
 msgstr "بدون نشاط لمدة أطول من الحد الذي حددته"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Potential abandoned checkout value"
 msgstr "القيمة المحتملة لعمليات إتمام الطلب المتروكة"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Captured cart value; not guaranteed lost or recoverable revenue"
 msgstr "قيمة السلات المسجلة؛ وليست بالضرورة إيرادات ضائعة أو قابلة للاسترداد"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Turn abandoned checkout value into recovered orders"
 msgstr "حوّل قيمة عمليات إتمام الطلب المتروكة إلى طلبات مستردة"
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "A separate add-on can automate recovery and add deeper reporting."
 msgstr "يمكن لإضافة منفصلة أتمتة الاسترداد وإضافة تقارير أعمق."
 
-#: build/dashboard.js:7
 #: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Explore recovery add-ons"
 msgstr "اكتشف إضافات الاسترداد"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The dashboard could not load its figures."
 msgstr "تعذر على لوحة التحكم تحميل الأرقام."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
 msgstr "تسجيل نشاط إتمام الطلب متوقف، لذلك لا يُسجَّل أي شيء جديد. شغّله من الإعدادات."
 
@@ -1055,15 +1058,15 @@ msgstr "ما زالت قيد التعبئة"
 msgid "Tracked checkouts that became orders"
 msgstr "عمليات إتمام طلب مسجلة تحولت إلى طلبات"
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
 msgstr "رسائل الاسترداد التلقائية وروابط استكمال السلة الآمنة وتقارير الإيرادات المستردة تقدمها إضافة منفصلة."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Checkout Activity"
 msgstr "نشاط إتمام الطلب"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "See unfinished checkouts and the value currently being left behind."
 msgstr "شاهد عمليات إتمام الطلب غير المكتملة والقيمة المتروكة حاليًا."
 
@@ -1119,89 +1122,89 @@ msgstr "عنوان الفوترة"
 msgid "Shipping address"
 msgstr "عنوان الشحن"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Mostly left empty"
 msgstr "غالبًا تُركت فارغة"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Mostly not accepted as entered"
 msgstr "غالبًا لم تُقبل كما أُدخلت"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Mostly refused by a field rule"
 msgstr "غالبًا رُفضت بسبب قاعدة الحقل"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Reason not known"
 msgstr "السبب غير معروف"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Edit in Checkout Fields"
 msgstr "التعديل في حقول الدفع"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Other fields also failed, each in fewer than 30 attempts, so they are not listed."
 msgstr "فشلت حقول أخرى أيضًا، كل منها في أقل من 30 محاولة، لذلك لم تُعرض."
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "No field errors were recorded in this period."
 msgstr "لم تُسجَّل أخطاء في الحقول في هذه الفترة."
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Opened checkout only"
 msgstr "فتح صفحة الدفع فقط"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Chose shipping"
 msgstr "اختار طريقة الشحن"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Chose payment"
 msgstr "اختار طريقة الدفع"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Pressed Place order"
 msgstr "ضغط إتمام الطلب"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Fewer than 30"
 msgstr "أقل من 30"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "No attempts were abandoned in this period."
 msgstr "لم تُترك أي محاولة في هذه الفترة."
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkout health"
 msgstr "صحة صفحة الدفع"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Attempts with a field error"
 msgstr "محاولات فيها خطأ في حقل"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Place order was stopped at least once because of a field"
 msgstr "توقف إتمام الطلب مرة واحدة على الأقل بسبب حقل"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Fields that fail most"
 msgstr "الحقول الأكثر فشلًا"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Where abandoned attempts stop"
 msgstr "أين تتوقف المحاولات المتروكة"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "The furthest step each abandoned attempt reached."
 msgstr "أبعد خطوة وصلت إليها كل محاولة متروكة."
 
 #. translators: 1: attempts needed, 2: attempts in the period.
-#: build/dashboard.js:5
+#: build/dashboard.js:6
 #, js-format
 msgid "Checkout health is shown once a period has at least %1$d checkout attempts. This period has %2$d."
 msgstr "تظهر صحة صفحة الدفع عندما تضم الفترة %1$d محاولة دفع على الأقل. هذه الفترة فيها %2$d."
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "These are signals from checkout behaviour, not proof of why a shopper left."
 msgstr "هذه مؤشرات من سلوك صفحة الدفع، وليست دليلًا على سبب مغادرة العميل."
 
@@ -1230,7 +1233,7 @@ msgid "On the Checkout block, fields that fit share a row, and a 50% field with 
 msgstr "في صفحة إتمام الطلب (البلوك): الحقول التي يتّسع لها الصف تتجاور، والحقل بعرض 50% الذي لا يجاوره حقل يملأ صفّه كاملًا."
 
 #: src/Core/Settings/ModuleSettings.php:59
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Order bump"
 msgstr "العرض الإضافي"
 
@@ -1283,127 +1286,127 @@ msgstr "تعذر حفظ العرض الإضافي. حاول مرة أخرى."
 msgid "Order Bump"
 msgstr "العرض الإضافي"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkouts shown the offer"
 msgstr "عمليات إتمام الطلب التي ظهر فيها العرض"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkout attempts that opened with the offer on the page"
 msgstr "محاولات إتمام الطلب التي فُتحت والعرض ظاهر في الصفحة"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkouts that accepted it"
 msgstr "عمليات إتمام الطلب التي قبلته"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkout attempts where the shopper added the offer"
 msgstr "محاولات إتمام الطلب التي أضاف فيها المتسوق العرض"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Orders with the offer"
 msgstr "الطلبات التي فيها العرض"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Orders placed in this period with the offer in them"
 msgstr "الطلبات المكتملة في هذه الفترة والعرض ضمنها"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Order bump revenue"
 msgstr "إيرادات العرض الإضافي"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "The offer’s line with its tax, after refunds"
 msgstr "سطر العرض مع ضريبته، بعد المبالغ المستردة"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Only measured checkouts are counted. These figures do not show what shoppers would have bought without the offer."
 msgstr "تُحتسب عمليات إتمام الطلب التي تم قياسها فقط. لا توضح هذه الأرقام ما كان المتسوقون سيشترونه بدون العرض."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Find a product"
 msgstr "ابحث عن منتج"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Type a product name. Simple and variable published products; the shopper chooses the variation of a variable product in the offer."
 msgstr "اكتب اسم منتج. المنتجات المنشورة البسيطة ومتعددة الأنواع؛ ويختار المتسوق نوع المنتج متعدد الأنواع داخل العرض."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No products found."
 msgstr "لم يتم العثور على منتجات."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Product to offer"
 msgstr "المنتج المعروض"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Remove product"
 msgstr "إزالة المنتج"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No product chosen."
 msgstr "لم يتم اختيار منتج."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Image"
 msgstr "الصورة"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The product image"
 msgstr "صورة المنتج"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No image"
 msgstr "بدون صورة"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "An image from the media library"
 msgstr "صورة من مكتبة الوسائط"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose the offer image"
 msgstr "اختر صورة العرض"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose image"
 msgstr "اختيار صورة"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The chosen product no longer exists. Choose another product."
 msgstr "المنتج المختار لم يعد موجودًا. اختر منتجًا آخر."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The chosen product is not a simple or variable product, so it is not offered. Choose a simple or variable product."
 msgstr "المنتج المختار ليس منتجًا بسيطًا أو متعدد الأنواع، لذلك لا يُعرض. اختر منتجًا بسيطًا أو متعدد الأنواع."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The chosen product cannot be bought right now (not published, out of stock or on backorder; for a variable product, none of its variations can be bought), so it is not offered until it can be."
 msgstr "لا يمكن شراء المنتج المختار حاليًا (غير منشور، أو غير متوفر في المخزون، أو متاح بالطلب المسبق؛ وفي المنتج متعدد الأنواع لا يمكن شراء أي من أنواعه)، لذلك لن يُعرض حتى يصبح متاحًا للشراء."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose a product to offer."
 msgstr "اختر منتجًا لعرضه."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "What the shopper sees"
 msgstr "ما يراه المتسوق"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Title"
 msgstr "العنوان"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Leave empty to use the product name."
 msgstr "اتركه فارغًا لاستخدام اسم المنتج."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Description"
 msgstr "الوصف"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Order bump saved."
 msgstr "تم حفظ العرض الإضافي."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Save order bump"
 msgstr "حفظ العرض الإضافي"
 
@@ -1429,64 +1432,64 @@ msgstr "يُضاف العرض من صفحة الدفع مرة واحدة. لشر
 msgid "The order bump was sent without these values: %s. Reload the page and try again."
 msgstr "أُرسل العرض الإضافي بدون هذه القيم: %s. أعد تحميل الصفحة وحاول مرة أخرى."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Untitled order bump"
 msgstr "عرض إضافي بدون عنوان"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Product"
 msgstr "المنتج"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "More order bumps come with Checkout Lift Pro"
 msgstr "عروض إضافية أكثر مع Checkout Lift Pro"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them."
 msgstr "تضيف نسخة Pro حتى تسعة عروض إضافية أخرى، لكل منها خصمه وشروط السلة الخاصة به، وتتيح عرض أكثر من عرض واحد في صفحة إتمام الطلب نفسها."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "See Checkout Lift Pro"
 msgstr "تعرّف على Checkout Lift Pro"
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "“%s” is now shown on checkout."
 msgstr "أصبح «%s» ظاهرًا في صفحة إتمام الطلب."
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "“%s” is no longer shown on checkout."
 msgstr "لم يعد «%s» ظاهرًا في صفحة إتمام الطلب."
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "Delete “%s”?"
 msgstr "حذف «%s»؟"
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "Show “%s” on checkout"
 msgstr "إظهار «%s» في صفحة إتمام الطلب"
 
-#: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:3
+#: build/dashboard.js:12
 msgid "Order bumps"
 msgstr "العروض الإضافية"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Add order bump"
 msgstr "إضافة عرض إضافي"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Offer extra products above the Place order button. The shopper adds one with one tick; it is never ticked for them."
 msgstr "اعرض منتجات إضافية فوق زر تأكيد الطلب. يضيف المتسوق العرض بعلامة واحدة، ولا تُوضع العلامة بالنيابة عنه أبدًا."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "This store has ten order bumps, the most it can have. Delete one to add another."
 msgstr "في هذا المتجر عشرة عروض إضافية، وهو الحد الأقصى. احذف عرضًا لتضيف غيره."
 
@@ -1494,99 +1497,100 @@ msgstr "في هذا المتجر عشرة عروض إضافية، وهو الح�
 msgid "Saved."
 msgstr "تم الحفظ."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Name"
 msgstr "الاسم"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Shown"
 msgstr "ظاهر"
 
-#: build/dashboard.js:11
+#: src/Modules/CodGuard/CodPrivacy.php:101
+#: build/dashboard.js:12
 msgid "Created"
 msgstr "تاريخ الإنشاء"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Last modified"
 msgstr "آخر تعديل"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Actions"
 msgstr "الإجراءات"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Not offered"
 msgstr "لا يُعرض"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The new order is saved."
 msgstr "تم حفظ الترتيب الجديد."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Delete"
 msgstr "حذف"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Delete order bump"
 msgstr "حذف العرض الإضافي"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Order bump deleted."
 msgstr "تم حذف العرض الإضافي."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose a product to see the offer."
 msgstr "اختر منتجًا لترى العرض."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "A guide to the offer. On checkout it takes your theme’s look."
 msgstr "معاينة تقريبية للعرض. في صفحة إتمام الطلب يأخذ شكل القالب الخاص بك."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The price shows once the order bump is saved."
 msgstr "يظهر السعر بعد حفظ العرض الإضافي."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Shown on checkout"
 msgstr "ظاهر في صفحة إتمام الطلب"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Not shown"
 msgstr "غير ظاهر"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "← All order bumps"
 msgstr "→ كل العروض الإضافية"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "This order bump does not exist. It may have been deleted."
 msgstr "هذا العرض الإضافي غير موجود. ربما تم حذفه."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "New order bump"
 msgstr "عرض إضافي جديد"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Preview"
 msgstr "معاينة"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Switch the order bump on in the list of order bumps."
 msgstr "فعّل العرض الإضافي من قائمة العروض الإضافية."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "You have unsaved changes."
 msgstr "لديك تغييرات غير محفوظة."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Leave without saving?"
 msgstr "المغادرة بدون حفظ؟"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Your changes to this order bump are not saved and will be lost."
 msgstr "تغييراتك على هذا العرض الإضافي غير محفوظة وستضيع."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Leave without saving"
 msgstr "المغادرة بدون حفظ"
 
@@ -1598,7 +1602,7 @@ msgstr "لا يمكن حذف هذا العرض الإضافي. أوقفه لتت
 msgid "The order bump could not be deleted. Try again."
 msgstr "تعذّر حذف العرض الإضافي. حاول مرة أخرى."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No order bumps yet. Add one to offer it on checkout."
 msgstr "لا توجد عروض إضافية بعد. أضف عرضًا ليظهر في صفحة الدفع."
 
@@ -1610,47 +1614,47 @@ msgstr "هذا العرض الإضافي غير موجود في الأرشيف. 
 msgid "The order bump’s figures could not be deleted. Try again."
 msgstr "تعذّر حذف أرقام العرض الإضافي. حاول مرة أخرى."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below."
 msgstr "سيُزال العرض الإضافي من هذه القائمة ولن يُعرض بعد الآن. ستبقى أرقامه في تحليلات الإيرادات، وسيُحفظ في الأرشيف بالأسفل."
 
 #. translators: %s: name of the deleted order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "Delete “%s” for good?"
 msgstr "حذف «%s» نهائيًا؟"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Archive"
 msgstr "الأرشيف"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Deleted order bumps. Their figures stay in Revenue Analytics until you delete them for good."
 msgstr "العروض الإضافية المحذوفة. تبقى أرقامها في تحليلات الإيرادات حتى تحذفها نهائيًا."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Deleted"
 msgstr "تاريخ الحذف"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Delete permanently"
 msgstr "حذف نهائي"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Its figures are removed from Revenue Analytics. Orders are not changed. This cannot be undone."
 msgstr "ستُحذف أرقامه من تحليلات الإيرادات. الطلبات لن تتغير. لا يمكن التراجع عن ذلك."
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The order bump and its figures are deleted."
 msgstr "تم حذف العرض الإضافي وأرقامه."
 
 #. translators: 1: number of days, 2: the figure for those days.
-#: build/dashboard.js:3
+#: build/dashboard.js:4
 #, js-format
 msgid "Previous %1$d days: %2$s"
 msgstr "الـ %1$d يومًا السابقة: %2$s"
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Each figure also shows the period of the same length just before. A rate is compared only when both periods have at least 30 finished checkouts. A change between periods is not proof of what caused it."
 msgstr "يعرض كل رقم أيضًا الفترة السابقة له مباشرةً بنفس الطول. لا تُقارَن النسبة إلا إذا كان في الفترتين 30 عملية إتمام طلب منتهية على الأقل. التغيّر بين الفترتين ليس دليلًا على سببه."
 
@@ -1676,59 +1680,59 @@ msgid "Choose a first and a last day, at most a year apart, with the first day n
 msgstr "اختر يوم بداية ويوم نهاية، بينهما سنة على الأكثر، على ألا يكون يوم البداية في المستقبل."
 
 #. translators: 1: change with its sign and unit, such as +12.5%, 2: number of days.
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 #, js-format
 msgid "%1$s vs the %2$d days before"
 msgstr "%1$s عن الـ %2$d يومًا السابقة"
 
 #. translators: 1: share of abandoned attempts, 2: checkout step.
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 #, js-format
 msgid "%1$s%% of abandoned attempts got no further than: %2$s."
 msgstr "%1$s%% من المحاولات المتروكة لم تتجاوز: %2$s."
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Custom range"
 msgstr "فترة مخصصة"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "From"
 msgstr "من"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "To"
 msgstr "إلى"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "A summary appears once 30 checkouts have finished in the period."
 msgstr "تظهر الخلاصة عند انتهاء 30 عملية إتمام طلب في الفترة."
 
 #. translators: 1: checkouts out of ten that ended in an order, 2: checkouts out of ten that were abandoned.
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 #, js-format
 msgid "Of every 10 finished checkouts, %1$d ended in an order and %2$d were abandoned."
 msgstr "من كل 10 عمليات إتمام طلب منتهية، %1$d انتهت بطلب و%2$d تُركت."
 
-#: build/dashboard.js:4
-#: build/dashboard.js:7
+#: build/dashboard.js:5
+#: build/dashboard.js:8
 msgid "pts"
 msgstr "نقطة"
 
 #. translators: %s: currency code, such as EGP.
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 #, js-format
 msgid "Store currency: %s"
 msgstr "عملة المتجر: %s"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Overview"
 msgstr "نظرة عامة"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Revenue"
 msgstr "الإيراد"
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "You can see the potential value. The add-on helps recover it."
 msgstr "يمكنك رؤية القيمة المحتملة، والإضافة تساعدك على استردادها."
 
@@ -1738,11 +1742,11 @@ msgstr "يمكنك رؤية القيمة المحتملة، والإضافة ت�
 msgid "%s of captured cart value: potential, not guaranteed lost or recoverable revenue"
 msgstr "%s من قيمة السلات المحفوظة: قيمة محتملة، وليست إيرادات مفقودة أو قابلة للاسترداد بشكل مؤكد"
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "fewer than 30 attempts"
 msgstr "أقل من 30 محاولة"
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Share of checkout attempts with an error on the field. On the classic checkout an error is counted when the store refuses the field after Place order; on the Checkout block, when the block stops Place order because of it, and a field shown in both the billing and shipping forms can count once for each."
 msgstr "نسبة محاولات إتمام الطلب التي فيها خطأ في الحقل. في صفحة الدفع الكلاسيكية يُحسب الخطأ عندما يرفض المتجر الحقل بعد الضغط على إتمام الطلب، وفي مكوّن صفحة الدفع (Checkout block) عندما يوقف المكوّن إتمام الطلب بسببه، وقد يُحسب الحقل الظاهر في نموذجي الفوترة والشحن مرة لكل نموذج."
 
@@ -1861,7 +1865,7 @@ msgstr "أُوقف يدويًا"
 msgid "Variant applied"
 msgstr "طُبّقت النسخة البديلة"
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "A/B tests"
 msgstr "اختبارات A/B"
 
@@ -1952,12 +1956,14 @@ msgid "We could not take the payment for order #%s, so the order is not complete
 msgstr "لم نتمكن من تحصيل الدفع للطلب رقم %s، لذلك لم يكتمل الطلب بعد. يمكنك المحاولة مرة أخرى بطريقة الدفع نفسها أو بطريقة أخرى."
 
 #. translators: %s: customer first name.
+#: src/Modules/CodGuard/CodEmail.php:52
 #: src/Modules/PaymentRescue/RescueEmail.php:134
 #, php-format
 msgid "Hi %s,"
 msgstr "مرحبًا %s،"
 
 #. translators: %s: customer first name.
+#: src/Modules/CodGuard/CodEmail.php:52
 #: src/Modules/PaymentRescue/RescueEmail.php:134
 msgid "Hi,"
 msgstr "مرحبًا،"
@@ -1981,6 +1987,7 @@ msgstr[4] "+ %d منتجًا آخر"
 msgstr[5] "+ %d منتج آخر"
 
 #. translators: %s: order number.
+#: src/Modules/CodGuard/CodEmail.php:80
 #: src/Modules/PaymentRescue/RescueEmail.php:199
 #, php-format
 msgid "Order #%s"
@@ -2084,7 +2091,7 @@ msgstr "إخفاء"
 msgid "You are not allowed to do this."
 msgstr "غير مسموح لك بتنفيذ هذا الإجراء."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:51
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:53
 #: src/Modules/PaymentRescue/RescuePrivacy.php:51
 #: src/Modules/PaymentRescue/RescuePrivacy.php:67
 #: src/Modules/PaymentRescue/RescuePrivacy.php:86
@@ -2092,61 +2099,63 @@ msgid "Payment reminders"
 msgstr "تذكيرات الدفع"
 
 #. translators: 1: reminder number, 2: its state in words.
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:85
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:87
 #, php-format
 msgid "Reminder %1$d: %2$s"
 msgstr "التذكير %1$d: %2$s"
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:111
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:113
 msgid "Stop reminders"
 msgstr "إيقاف التذكيرات"
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:124
+#: src/Modules/CodGuard/CodResend.php:127
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:126
 msgid "You are not allowed to change this order."
 msgstr "غير مسموح لك بتعديل هذا الطلب."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:130
+#: src/Modules/CodGuard/CodResend.php:134
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:132
 msgid "This order no longer exists."
 msgstr "هذا الطلب لم يعد موجودًا."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:158
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:160
 msgid "Paid through a reminder link."
 msgstr "دُفع عبر رابط التذكير."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:159
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:161
 msgid "Paid while reminders were active."
 msgstr "دُفع أثناء تفعيل التذكيرات."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:161
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:163
 msgid "Stopped. No more reminders will be sent."
 msgstr "متوقفة. لن تُرسل تذكيرات أخرى."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:163
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:165
 msgid "Ended: the 7 days after the failed payment have passed."
 msgstr "انتهت: مرّت 7 أيام على فشل الدفع."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:165
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:167
 msgid "Active: the customer gets reminders to pay for 7 days after the failed payment."
 msgstr "مفعّلة: يتلقى العميل تذكيرات بالدفع لمدة 7 أيام بعد فشل الدفع."
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:178
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:180
 msgid "sent"
 msgstr "أُرسل"
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:179
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:181
 msgid "sent, link followed"
 msgstr "أُرسل، وفُتح الرابط"
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:181
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:183
 msgid "not sent"
 msgstr "لم يُرسل"
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:183
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:185
 msgid "could not be sent"
 msgstr "تعذّر إرساله"
 
 #. translators: %s: date and time the reminder is due.
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:186
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:188
 #, php-format
 msgid "due %s"
 msgstr "موعده %s"
@@ -2172,7 +2181,7 @@ msgid "Every 15 minutes"
 msgstr "كل 15 دقيقة"
 
 #: build/dashboard.js:2
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "Failed payments"
 msgstr "المدفوعات الفاشلة"
 
@@ -2217,48 +2226,446 @@ msgid "Pro sends up to two more reminders and suggests another payment method."
 msgstr "نسخة Pro ترسل حتى تذكيرين إضافيين وتقترح طريقة دفع أخرى."
 
 #. translators: 1: amount, 2: minimum number of failed payments before a rate is shown.
-#: build/dashboard.js:9
+#: build/dashboard.js:10
 #, js-format
 msgid "%1$s. No rate below %2$d failed payments."
 msgstr "%1$s. لا تُعرض نسبة قبل %2$d عملية دفع فاشلة."
 
 #. translators: 1: amount, 2: percentage of failed payments.
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 #, js-format
 msgid "%1$s, %2$s%% of failed payments"
 msgstr "%1$s، %2$s%% من المدفوعات الفاشلة"
 
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "Failed payments, last 30 days"
 msgstr "المدفوعات الفاشلة، آخر 30 يومًا"
 
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "Payment reminders are switched off. These figures are from before."
 msgstr "تذكيرات الدفع متوقفة. هذه الأرقام من فترة سابقة."
 
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "No card payment has failed in this period."
 msgstr "لم يفشل أي دفع بالبطاقة في هذه الفترة."
 
 #. translators: %d: number of reminder emails sent.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "%d reminders sent"
 msgstr "التذكيرات المرسلة: %d"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Paid through a reminder link"
 msgstr "دُفعت عبر رابط التذكير"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Paid after a reminder"
 msgstr "دُفعت بعد التذكير"
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "“Paid after a reminder” counts orders paid in any way after a reminder was sent. It shows timing, not that the reminder caused the payment."
 msgstr "\"دُفعت بعد التذكير\" تحسب الطلبات المدفوعة بأي طريقة بعد إرسال تذكير. هذا يوضح التوقيت، ولا يثبت أن التذكير هو سبب الدفع."
 
-#: build/dashboard.js:11
-
+#: build/dashboard.js:12
 msgid "Values are the order totals at the failed payment. Refunds made later are not subtracted here."
 msgstr "القيم هي إجماليات الطلبات وقت فشل الدفع. المبالغ المستردة لاحقًا لا تُخصم هنا."
+
+#: build/dashboard.js:3
+msgid "License"
+msgstr "الترخيص"
+
+#: src/Modules/CodGuard/CodController.php:136
+msgid "The settings could not be saved."
+msgstr "تعذّر حفظ الإعدادات."
+
+#. translators: %s: order number.
+#: src/Modules/CodGuard/CodEmail.php:46
+#, php-format
+msgid "Please confirm your order #%s"
+msgstr "يرجى تأكيد طلبك رقم %s"
+
+#: src/Modules/CodGuard/CodEmail.php:50
+msgid "One click confirms your cash on delivery order."
+msgstr "نقرة واحدة تؤكد طلبك بالدفع عند الاستلام."
+
+#: src/Modules/CodGuard/CodEmail.php:53
+msgid "Please confirm your order"
+msgstr "يرجى تأكيد طلبك"
+
+#. translators: %s: order number.
+#: src/Modules/CodGuard/CodEmail.php:55
+#, php-format
+msgid "You chose to pay for order #%s in cash on delivery. Please confirm you still want it, so the store can prepare it."
+msgstr "اخترت الدفع عند الاستلام للطلب رقم %s. يرجى تأكيد أنك ما زلت تريده، ليجهّزه المتجر."
+
+#: src/Modules/CodGuard/CodEmail.php:58
+#: src/Modules/CodGuard/CodLink.php:210
+msgid "Confirm my order"
+msgstr "تأكيد طلبي"
+
+#: src/Modules/CodGuard/CodEmail.php:59
+msgid "If you did not place this order, you can cancel it with the link above or ignore this email."
+msgstr "إذا لم تطلب هذا الطلب، يمكنك إلغاؤه من الرابط أعلاه أو تجاهل هذه الرسالة."
+
+#: src/Modules/CodGuard/CodEmail.php:83
+msgid "To pay on delivery"
+msgstr "المبلغ المطلوب عند الاستلام"
+
+#: src/Modules/CodGuard/CodEmail.php:98
+msgid "Changed your mind?"
+msgstr "غيّرت رأيك؟"
+
+#: src/Modules/CodGuard/CodEmail.php:101
+msgid "Cancel this order"
+msgstr "إلغاء هذا الطلب"
+
+#: src/Modules/CodGuard/CodLink.php:87
+msgid "Your cash on delivery order"
+msgstr "طلبك بالدفع عند الاستلام"
+
+#: src/Modules/CodGuard/CodLink.php:100
+msgid "This link is not valid. Please use the link in the most recent message about your order."
+msgstr "هذا الرابط غير صالح. يرجى استخدام الرابط في أحدث رسالة عن طلبك."
+
+#: src/Modules/CodGuard/CodLink.php:138
+msgid "Checkout Lift: the customer confirmed this cash on delivery order."
+msgstr "Checkout Lift: أكّد العميل هذا الطلب بالدفع عند الاستلام."
+
+#: src/Modules/CodGuard/CodLink.php:142
+msgid "Released for fulfilment after the customer confirmed."
+msgstr "أُطلق للتجهيز بعد تأكيد العميل."
+
+#: src/Modules/CodGuard/CodLink.php:154
+msgid "Thank you. Your order is confirmed and will be prepared for delivery."
+msgstr "شكرًا لك. تم تأكيد طلبك وسيُجهَّز للتوصيل."
+
+#: src/Modules/CodGuard/CodLink.php:170
+msgid "Checkout Lift: the customer cancelled this cash on delivery order from the confirmation link."
+msgstr "Checkout Lift: ألغى العميل هذا الطلب بالدفع عند الاستلام من رابط التأكيد."
+
+#: src/Modules/CodGuard/CodLink.php:172
+msgid "Your order has been cancelled. Nothing will be delivered and you owe nothing."
+msgstr "تم إلغاء طلبك. لن يُوصَّل شيء ولا يلزمك دفع أي مبلغ."
+
+#. translators: 1: order number, 2: order total.
+#: src/Modules/CodGuard/CodLink.php:194
+#, php-format
+msgid "Order #%1$s, total %2$s, to be paid in cash on delivery."
+msgstr "الطلب رقم %1$s، الإجمالي %2$s، يُدفع عند الاستلام."
+
+#: src/Modules/CodGuard/CodLink.php:200
+msgid "You already confirmed this order. You can still cancel it before it is shipped."
+msgstr "لقد أكّدت هذا الطلب بالفعل. ما زال بإمكانك إلغاؤه قبل شحنه."
+
+#: src/Modules/CodGuard/CodLink.php:202
+msgid "Do you want to cancel this order?"
+msgstr "هل تريد إلغاء هذا الطلب؟"
+
+#: src/Modules/CodGuard/CodLink.php:204
+msgid "Please confirm that you still want this order, so the store can prepare it for delivery."
+msgstr "يرجى تأكيد أنك ما زلت تريد هذا الطلب، ليجهّزه المتجر للتوصيل."
+
+#: src/Modules/CodGuard/CodLink.php:214
+msgid "Cancel my order"
+msgstr "إلغاء طلبي"
+
+#: src/Modules/CodGuard/CodLink.php:245
+msgid "This order has been cancelled."
+msgstr "تم إلغاء هذا الطلب."
+
+#: src/Modules/CodGuard/CodLink.php:247
+msgid "This order is confirmed. To change it now, please contact the store."
+msgstr "هذا الطلب مؤكَّد. لتغييره الآن، يرجى التواصل مع المتجر."
+
+#: src/Modules/CodGuard/CodLink.php:249
+msgid "This order can no longer be changed here. Please contact the store."
+msgstr "لم يعد ممكنًا تغيير هذا الطلب من هنا. يرجى التواصل مع المتجر."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:49
+msgid "Cash on delivery confirmation"
+msgstr "تأكيد الدفع عند الاستلام"
+
+#: src/Modules/CodGuard/CodOrderScreen.php:139
+msgid "Returned: the parcel came back."
+msgstr "مرتجع: عادت الشحنة."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:141
+msgid "Delivered."
+msgstr "تم التوصيل."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:143
+msgid "Cancelled by the customer from the confirmation link."
+msgstr "ألغاه العميل من رابط التأكيد."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:145
+msgid "Cancelled."
+msgstr "ملغى."
+
+#. translators: %s: date and time.
+#: src/Modules/CodGuard/CodOrderScreen.php:148
+#, php-format
+msgid "Confirmed by the customer on %s."
+msgstr "أكّده العميل في %s."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:150
+msgid "Not confirmed in time. Check with the customer before shipping."
+msgstr "لم يُؤكَّد في الوقت المحدد. تحقّق مع العميل قبل الشحن."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:152
+msgid "The request to confirm could not be sent."
+msgstr "تعذّر إرسال طلب التأكيد."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:154
+msgid "Waiting to send the request to confirm."
+msgstr "في انتظار إرسال طلب التأكيد."
+
+#. translators: %s: date and time.
+#: src/Modules/CodGuard/CodOrderScreen.php:157
+#, php-format
+msgid "Waiting for the customer to confirm, until %s."
+msgstr "في انتظار تأكيد العميل حتى %s."
+
+#: src/Modules/CodGuard/CodPrivacy.php:49
+#: src/Modules/CodGuard/CodPrivacy.php:65
+#: src/Modules/CodGuard/CodPrivacy.php:85
+msgid "Cash on delivery confirmations"
+msgstr "تأكيدات الدفع عند الاستلام"
+
+#: src/Modules/CodGuard/CodPrivacy.php:93
+msgid "Answer"
+msgstr "الرد"
+
+#: src/Modules/CodGuard/CodPrivacy.php:94
+#: src/Modules/CodGuard/CodPrivacy.php:98
+msgid "None"
+msgstr "لا يوجد"
+
+#: src/Modules/CodGuard/CodPrivacy.php:97
+msgid "Outcome"
+msgstr "النتيجة"
+
+#: src/Modules/CodGuard/CodPrivacy.php:151
+msgid "Checkout Lift: cash on delivery confirmation"
+msgstr "Checkout Lift: تأكيد الدفع عند الاستلام"
+
+#: src/Modules/CodGuard/CodPrivacy.php:154
+msgid "When a customer chooses cash on delivery, this store asks them to confirm the order by email, with a link to confirm or cancel it. Checkout Lift keeps the order number, the amount, when the request was sent, the answer and what became of the order (delivered, returned or cancelled), with keyed codes made from the email address and phone number, not the values themselves. These records are deleted after the retention period the store sets, and never kept less than 7 days."
+msgstr "عندما يختار العميل الدفع عند الاستلام، يطلب منه هذا المتجر تأكيد الطلب بالبريد الإلكتروني، مع رابط لتأكيده أو إلغائه. يحتفظ Checkout Lift برقم الطلب والمبلغ ووقت إرسال الطلب والرد وما آل إليه الطلب (تم توصيله أو أُرجع أو أُلغي)، مع رموز مشفّرة بمفتاح مصنوعة من البريد الإلكتروني ورقم الهاتف، لا القيم نفسها. تُحذف هذه السجلات بعد مدة الاحتفاظ التي يحددها المتجر، ولا تُحفظ أقل من 7 أيام."
+
+#: src/Modules/CodGuard/CodWorker.php:141
+msgid "Checkout Lift: asked the customer by email to confirm this cash on delivery order."
+msgstr "Checkout Lift: طُلب من العميل بالبريد الإلكتروني تأكيد هذا الطلب بالدفع عند الاستلام."
+
+#: src/Modules/CodGuard/CodWorker.php:142
+msgid "Checkout Lift: asked the customer by WhatsApp or SMS to confirm this cash on delivery order."
+msgstr "Checkout Lift: طُلب من العميل عبر واتساب أو رسالة نصية تأكيد هذا الطلب بالدفع عند الاستلام."
+
+#: src/Modules/CodGuard/CodWorker.php:151
+msgid "Checkout Lift: the request to confirm this cash on delivery order could not be sent. Please contact the customer before shipping."
+msgstr "Checkout Lift: تعذّر إرسال طلب تأكيد هذا الطلب بالدفع عند الاستلام. يرجى التواصل مع العميل قبل الشحن."
+
+#: src/Modules/CodGuard/CodWorker.php:168
+msgid "Checkout Lift: the customer did not confirm this cash on delivery order in time. Please check with the customer before shipping."
+msgstr "Checkout Lift: لم يؤكد العميل هذا الطلب بالدفع عند الاستلام في الوقت المحدد. يرجى التحقق مع العميل قبل الشحن."
+
+#: src/Modules/CodGuard/ReturnedStatus.php:47
+#: src/Modules/CodGuard/ReturnedStatus.php:70
+msgctxt "Order status"
+msgid "Returned on delivery"
+msgstr "مرتجع عند التسليم"
+
+#. translators: %s: number of orders.
+#: src/Modules/CodGuard/ReturnedStatus.php:53
+#, php-format
+msgid "Returned on delivery <span class=\"count\">(%s)</span>"
+msgid_plural "Returned on delivery <span class=\"count\">(%s)</span>"
+msgstr[0] "مرتجع عند التسليم <span class=\"count\">(%s)</span>"
+msgstr[1] "مرتجع عند التسليم <span class=\"count\">(%s)</span>"
+msgstr[2] "مرتجع عند التسليم <span class=\"count\">(%s)</span>"
+msgstr[3] "مرتجع عند التسليم <span class=\"count\">(%s)</span>"
+msgstr[4] "مرتجع عند التسليم <span class=\"count\">(%s)</span>"
+msgstr[5] "مرتجع عند التسليم <span class=\"count\">(%s)</span>"
+
+#: src/Modules/CodGuard/CodState.php:80
+#: build/dashboard.js:2
+msgid "Confirmed"
+msgstr "مؤكَّد"
+
+#: src/Modules/CodGuard/CodState.php:79
+#: build/dashboard.js:2
+msgid "Cancelled"
+msgstr "ملغى"
+
+#: src/Modules/CodGuard/CodReviewList.php:59
+#: src/Modules/CodGuard/CodState.php:81
+#: build/dashboard.js:2
+msgid "Not confirmed in time"
+msgstr "لم يُؤكَّد في الوقت المحدد"
+
+#: src/Modules/CodGuard/CodState.php:77
+#: build/dashboard.js:2
+msgid "Delivered"
+msgstr "تم التوصيل"
+
+#: src/Modules/CodGuard/CodState.php:76
+#: build/dashboard.js:2
+msgid "Returned"
+msgstr "مرتجع"
+
+#: build/dashboard.js:2
+msgid "Estimated return costs avoided"
+msgstr "تقدير تكاليف المرتجعات التي تم تفاديها"
+
+#: build/dashboard.js:3
+msgid "Cash on delivery orders, last 30 days"
+msgstr "طلبات الدفع عند الاستلام، آخر 30 يومًا"
+
+#: build/dashboard.js:3
+msgid "No cash on delivery order asked for confirmation in this period."
+msgstr "لم يُطلب تأكيد أي طلب بالدفع عند الاستلام في هذه الفترة."
+
+#: build/dashboard.js:3
+msgid "Counts orders that asked for confirmation. Values are order totals when placed."
+msgstr "يحسب الطلبات التي طُلب تأكيدها. القيم هي إجمالي الطلبات وقت إنشائها."
+
+#: build/dashboard.js:3
+msgid "Cash on delivery is not turned on in WooCommerce payments, so nothing here applies yet."
+msgstr "الدفع عند الاستلام غير مفعّل في مدفوعات WooCommerce، لذلك لا ينطبق شيء هنا بعد."
+
+#: build/dashboard.js:3
+msgid "Order confirmation"
+msgstr "تأكيد الطلب"
+
+#: build/dashboard.js:3
+msgid "Ask cash on delivery customers to confirm their order"
+msgstr "اطلب من عملاء الدفع عند الاستلام تأكيد طلبهم"
+
+#: build/dashboard.js:3
+msgid "Right after the order, the customer gets an email with a button to confirm and a link to cancel. A cancelled order puts its stock back."
+msgstr "بعد الطلب مباشرةً يصل للعميل بريد فيه زر للتأكيد ورابط للإلغاء. الطلب الملغى يُرجع مخزونه."
+
+#: build/dashboard.js:3
+msgid "Hours the customer has to confirm"
+msgstr "عدد الساعات المتاحة للعميل للتأكيد"
+
+#: build/dashboard.js:3
+msgid "From 1 to 168 hours. After that the order gets a note that it was not confirmed. It is never cancelled on its own."
+msgstr "من 1 إلى 168 ساعة. بعدها تُضاف للطلب ملاحظة بأنه لم يُؤكَّد. لا يُلغى الطلب تلقائيًا أبدًا."
+
+#: build/dashboard.js:3
+msgid "Keep the order on hold until the customer confirms"
+msgstr "أبقِ الطلب معلّقًا حتى يؤكد العميل"
+
+#: build/dashboard.js:3
+msgid "The order waits in the On hold status and moves to Processing once confirmed. Leave this off to prepare orders as usual and only use the confirmation as a signal."
+msgstr "ينتظر الطلب في حالة «معلّق» وينتقل إلى «قيد التنفيذ» بعد التأكيد. اترك هذا الخيار مغلقًا لتجهيز الطلبات كالمعتاد واستخدام التأكيد كإشارة فقط."
+
+#: build/dashboard.js:3
+msgid "Returns"
+msgstr "المرتجعات"
+
+#: build/dashboard.js:3
+msgid "When a parcel comes back, set the order to “Returned on delivery”. Its stock goes back and it counts as a return below."
+msgstr "عندما تعود الشحنة، غيّر حالة الطلب إلى «مرتجع عند التسليم». يعود مخزونه ويُحسب كمرتجع أدناه."
+
+#: build/dashboard.js:3
+msgid "Other statuses that also mean a return:"
+msgstr "حالات أخرى تعني المرتجع أيضًا:"
+
+#: build/dashboard.js:3
+msgid "More cash on delivery protection in Pro"
+msgstr "حماية أكثر للدفع عند الاستلام في النسخة المدفوعة"
+
+#: build/dashboard.js:3
+msgid "Pro confirms by WhatsApp or SMS, adds a cash on delivery fee, hides cash on delivery outside the cart totals you set, and blocks customers who keep returning parcels."
+msgstr "النسخة المدفوعة تؤكد الطلب عبر واتساب أو الرسائل النصية، وتضيف رسوم الدفع عند الاستلام، وتخفيه خارج حدود إجمالي السلة التي تحددها، وتحظر العملاء الذين يُرجعون الشحنات باستمرار."
+
+#: build/dashboard.js:3
+msgid "Cash on delivery"
+msgstr "الدفع عند الاستلام"
+
+#. translators: %d: number of orders the customer cancelled.
+#: build/dashboard.js:3
+#, js-format
+msgid "Estimate: %d order the customer cancelled before shipping, times the return cost you entered."
+msgid_plural "Estimate: %d orders the customer cancelled before shipping, times the return cost you entered."
+msgstr[0] "تقدير: %d طلب ألغاه العميل قبل الشحن، مضروبًا في تكلفة المرتجع التي أدخلتها."
+msgstr[1] "تقدير: %d طلب ألغاه العميل قبل الشحن، مضروبًا في تكلفة المرتجع التي أدخلتها."
+msgstr[2] "تقدير: %d طلب ألغاهما العميل قبل الشحن، مضروبًا في تكلفة المرتجع التي أدخلتها."
+msgstr[3] "تقدير: %d طلبات ألغاها العميل قبل الشحن، مضروبة في تكلفة المرتجع التي أدخلتها."
+msgstr[4] "تقدير: %d طلبًا ألغاها العميل قبل الشحن، مضروبًا في تكلفة المرتجع التي أدخلتها."
+msgstr[5] "تقدير: %d طلب ألغاها العميل قبل الشحن، مضروبًا في تكلفة المرتجع التي أدخلتها."
+
+#: src/Modules/CodGuard/CodLink.php:104
+msgid "This link has expired. Please contact the store about your order."
+msgstr "انتهت صلاحية هذا الرابط. يرجى التواصل مع المتجر بخصوص طلبك."
+
+#: src/Modules/CodGuard/CodLink.php:90
+msgid "Too many links that are not valid were opened from this device. Please wait an hour, then use the link in the most recent message about your order."
+msgstr "تم فتح روابط غير صالحة كثيرة من هذا الجهاز. يرجى الانتظار ساعة، ثم استخدام الرابط الموجود في أحدث رسالة عن طلبك."
+
+#. translators: 1: times sent again, 2: most times allowed.
+#: src/Modules/CodGuard/CodOrderScreen.php:94
+#, php-format
+msgid "Sent again %1$d of %2$d times."
+msgstr "أُعيد الإرسال %1$d من %2$d مرات."
+
+#. translators: %s: date and time.
+#: src/Modules/CodGuard/CodOrderScreen.php:101
+#, php-format
+msgid "You can send the request again after %s."
+msgstr "يمكنك إرسال الطلب مرة أخرى بعد %s."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:105
+msgid "Send the request again"
+msgstr "إرسال الطلب مرة أخرى"
+
+#: src/Modules/CodGuard/CodOrderScreen.php:117
+msgid "The request was sent again with a new link. The old link no longer works."
+msgstr "أُرسل الطلب مرة أخرى برابط جديد. الرابط القديم لم يعد يعمل."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:119
+msgid "The request could not be sent right now. It will be tried again within 15 minutes."
+msgstr "تعذّر إرسال الطلب الآن. ستُعاد المحاولة خلال 15 دقيقة."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:121
+msgid "The request was sent again less than an hour ago. Try again later."
+msgstr "أُعيد إرسال الطلب منذ أقل من ساعة. حاول مرة أخرى لاحقًا."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:123
+msgid "The request was already sent again 3 times for this order."
+msgstr "أُعيد إرسال الطلب 3 مرات بالفعل لهذا الطلب."
+
+#: src/Modules/CodGuard/CodOrderScreen.php:125
+msgid "The customer already answered, or the order is closed, so nothing was sent."
+msgstr "العميل ردّ بالفعل، أو الطلب مغلق، لذلك لم يُرسَل شيء."
+
+#: src/Modules/CodGuard/CodReviewList.php:56
+msgid "All cash on delivery confirmations"
+msgstr "كل تأكيدات الدفع عند الاستلام"
+
+#: src/Modules/CodGuard/CodReviewList.php:115
+#: src/Modules/CodGuard/CodReviewList.php:120
+msgid "COD confirmation"
+msgstr "تأكيد الدفع عند الاستلام"
+
+#: src/Modules/CodGuard/CodState.php:78
+msgid "Cancelled by the customer"
+msgstr "ألغاه العميل"
+
+#: src/Modules/CodGuard/CodState.php:82
+msgid "Request not sent"
+msgstr "لم يُرسَل الطلب"
+
+#: src/Modules/CodGuard/CodState.php:83
+msgid "Sending the request"
+msgstr "جارٍ إرسال الطلب"
+
+#: src/Modules/CodGuard/CodState.php:84
+msgid "Waiting for the customer"
+msgstr "في انتظار العميل"
+
+#: src/Modules/CodGuard/CodReviewList.php:60
+msgid "Filter by cash on delivery confirmation"
+msgstr "التصفية حسب تأكيد الدفع عند الاستلام"

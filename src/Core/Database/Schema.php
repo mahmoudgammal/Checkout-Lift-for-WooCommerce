@@ -33,7 +33,7 @@ final class Schema {
 	 * @return list<string>
 	 */
 	public function statements(): array {
-		return array( $this->carts(), $this->messages(), $this->attempts(), $this->events(), $this->bump_orders(), $this->rescues(), $this->rescue_messages() );
+		return array( $this->carts(), $this->messages(), $this->attempts(), $this->events(), $this->bump_orders(), $this->rescues(), $this->rescue_messages(), $this->cod_orders() );
 	}
 
 	/**
@@ -254,6 +254,46 @@ final class Schema {
 			UNIQUE KEY rescue_step (rescue_id,step),
 			UNIQUE KEY token_hash (token_hash),
 			KEY status_scheduled (status,scheduled_at)
+		) {$this->charset_collate()};";
+	}
+
+	/**
+	 * Return the cash on delivery confirmation table definition.
+	 *
+	 * One row per cash on delivery order that asked the customer to confirm.
+	 * Like payment rescues it holds keyed hashes, not the email or phone.
+	 */
+	private function cod_orders(): string {
+		$table = $this->tables->name( TableNames::COD_ORDERS );
+
+		return "CREATE TABLE {$table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			order_id bigint(20) unsigned NOT NULL,
+			email_hash char(64) NOT NULL,
+			phone_hash char(64) NOT NULL DEFAULT '',
+			currency char(3) NOT NULL DEFAULT '',
+			order_total decimal(19,4) NOT NULL DEFAULT 0.0000,
+			token_hash char(64) NULL,
+			channel varchar(10) NOT NULL DEFAULT '',
+			attempts tinyint(3) unsigned NOT NULL DEFAULT 0,
+			lease_until datetime NULL,
+			sent_at datetime NULL,
+			due_at datetime NOT NULL,
+			flagged_at datetime NULL,
+			answer varchar(10) NOT NULL DEFAULT '',
+			answered_at datetime NULL,
+			outcome varchar(10) NOT NULL DEFAULT '',
+			cancel_source varchar(10) NOT NULL DEFAULT '',
+			outcome_at datetime NULL,
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY order_id (order_id),
+			UNIQUE KEY token_hash (token_hash),
+			KEY answer_due (answer,outcome,due_at),
+			KEY email_outcome (email_hash,outcome),
+			KEY phone_outcome (phone_hash,outcome),
+			KEY currency_created (currency,created_at)
 		) {$this->charset_collate()};";
 	}
 

@@ -37,6 +37,12 @@ delete_option( 'scfe_disable_shipping' );
 delete_option( 'scfe_multilingual_notice_dismissed' );
 delete_metadata( 'user', 0, 'scfe_payment_rescue_notice_dismissed', '', true );
 wp_clear_scheduled_hook( 'scfe_payment_rescue_send' );
+wp_clear_scheduled_hook( 'scfe_cod_guard_run' );
+wp_unschedule_hook( 'scfe_cod_guard_send' );
+delete_option( 'scfe_cod_guard' );
+delete_option( 'scfe_cod_key' );
+delete_option( 'scfe_pro_cod_guard' );
+delete_option( 'scfe_pro_cod_db_version' );
 delete_option( 'scfe_db_version' );
 delete_option( 'scfe_privacy' );
 delete_option( 'scfe_recovery' );
@@ -81,6 +87,7 @@ delete_option( 'scfe_pro_messaging' );
 delete_option( 'scfe_pro_messaging_secrets' );
 delete_option( 'scfe_pro_messaging_templates' );
 delete_option( 'scfe_pro_phone_key' );
+delete_option( 'scfe_pro_phone_key_check' );
 delete_option( 'scfe_pro_messaging_db_version' );
 // Checkout Lift Pro: its license as the Licentra client stores it (key,
 // sealed activation secret, last answers) and its cached checks. The
@@ -94,6 +101,6 @@ wp_clear_scheduled_hook( 'scfe_pro_license_check' );
 
 global $wpdb;
 
-foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_payment_rescues', 'scfe_payment_rescue_messages', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes', 'scfe_experiment_exposures', 'scfe_pro_message_log', 'scfe_pro_message_consents', 'scfe_pro_phone_suppressions' ) as $scfe_table ) {
+foreach ( array( 'scfe_carts', 'scfe_messages', 'scfe_checkout_attempts', 'scfe_checkout_events', 'scfe_bump_orders', 'scfe_payment_rescues', 'scfe_payment_rescue_messages', 'scfe_cod_orders', 'scfe_pro_cod_blocks', 'scfe_attributions', 'scfe_email_suppressions', 'scfe_recovery_resumes', 'scfe_experiment_exposures', 'scfe_pro_message_log', 'scfe_pro_message_consents', 'scfe_pro_phone_suppressions' ) as $scfe_table ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $scfe_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifiers cannot be bound, and the name is built from a hardcoded suffix plus the site prefix.
 }

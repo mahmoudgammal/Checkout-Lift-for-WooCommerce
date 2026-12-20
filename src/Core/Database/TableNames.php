@@ -54,12 +54,17 @@ final class TableNames {
 	public const RESCUE_MESSAGES = 'scfe_payment_rescue_messages';
 
 	/**
+	 * Cash on delivery orders waiting for, or past, the customer's confirmation.
+	 */
+	public const COD_ORDERS = 'scfe_cod_orders';
+
+	/**
 	 * Return every table this plugin owns.
 	 *
 	 * @return list<string> Unprefixed table names.
 	 */
 	public static function all(): array {
-		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS, self::EVENTS, self::BUMP_ORDERS, self::RESCUES, self::RESCUE_MESSAGES );
+		return array( self::CARTS, self::MESSAGES, self::ATTEMPTS, self::EVENTS, self::BUMP_ORDERS, self::RESCUES, self::RESCUE_MESSAGES, self::COD_ORDERS );
 	}
 
 	/**

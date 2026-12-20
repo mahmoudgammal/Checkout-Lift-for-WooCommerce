@@ -57,7 +57,9 @@ const FormToggle = ( { checked, disabled, onChange, ...props } ) =>
 
 // The help text sits beside the label, as in the real component, so it is not
 // part of the field's accessible name.
-const TextControl = ( { label, value, onChange, type, help } ) =>
+// Like the real control, other props (onBlur, onKeyDown, min, max...) reach the input.
+// eslint-disable-next-line no-unused-vars
+const TextControl = ( { label, value, onChange, type, help, __nextHasNoMarginBottom, __next40pxDefaultSize, hideLabelFromVision, ...rest } ) =>
 	createElement(
 		Fragment,
 		null,
@@ -66,6 +68,7 @@ const TextControl = ( { label, value, onChange, type, help } ) =>
 			null,
 			label,
 			createElement( 'input', {
+				...rest,
 				type: type || 'text',
 				value: value ?? '',
 				onChange: ( e ) => onChange && onChange( e.target.value ),

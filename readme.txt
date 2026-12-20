@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.4.3
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,23 @@ When a card or other online payment fails, the order stays in WooCommerce as Fai
 * **Figures for the last 30 days** on the Recovery screen: failed payments, reminders sent, orders paid through a reminder link and orders paid after a reminder. Paid after a reminder shows timing, not that the reminder caused the payment
 
 A reminder starts only when the payment gateway marks the order Failed. No particular payment gateway is claimed as supported.
+
+= Cash on delivery confirmation =
+
+Parcels refused at the door cost shipping both ways. Lite can ask each cash on delivery customer to confirm the order first:
+
+* **Off until you turn it on** in Settings > Cash on delivery
+* **One email with Confirm and Cancel buttons.** Opening the link changes nothing; the customer presses a button on the page it opens, so mail scanners cannot confirm or cancel an order. The link works for 7 days after it was sent
+* **Cancel cancels the order at once** and restores stock. Confirm notes the order
+* **Never cancelled on its own.** An order not confirmed in time (24 hours by default) is flagged on the order for you to decide. An order you refund first counts as cancelled by the store and is not flagged
+* **Send it again:** while the customer has not answered, a button on the order sends a new link and the old one stops working; at most once an hour and 3 times per order
+* **Orders list:** a confirmation column, and a filter for orders not confirmed in time
+* **Wrong links slow down:** a device that opens 20 links that are not valid within an hour is asked to wait
+* **Optional hold:** new orders wait On hold until the customer confirms, then move to Processing
+* **Returned on delivery:** a new order status that restores stock and stays out of WooCommerce Analytics revenue. Other statuses can count as returns too
+* **Figures for the last 30 days**, per currency: confirmed, cancelled by the customer, not confirmed, delivered and returned, with their values
+
+Works with the classic checkout, the Checkout block and the order payment page. The records keep keyed codes made from the email and phone, never the values, and follow the store's retention period.
 
 = Order bump on the checkout =
 
@@ -110,6 +127,7 @@ Recovery is off until you turn it on, and how it behaves is yours to decide:
 * for each checkout attempt the plugin also stores a device class (mobile or desktop) and, when the store's own WooCommerce geolocation can tell, a two-letter country code. The IP address and user-agent are read on the store's server to work these out and are not stored. No lookup is sent to an outside service
 * checkout health events record which field failed and why (left empty, not accepted, refused, other), the chosen shipping and payment method ids, and when Place order was pressed; never what the shopper typed. They are deleted with their attempt
 * failed payment reminders, when turned on, keep the order number, amount, payment method, when each reminder was sent and whether its link was followed, and a keyed code made from the email address rather than the address. They are deleted with the other checkout records after the retention period, never before the 7 days a reminder can be sent, and are included in personal data export and erasure
+* cash on delivery confirmation, when turned on, keeps a count of links that are not valid opened from one network address for at most an hour, stored under a keyed code made from the address rather than the address itself
 * with the Pro add-on: when recovery coupons are on, a single-use coupon restricted to the customer's email address is created in WooCommerce for a recovery email; unused coupons are deleted after they expire
 
 = External service: Google Maps Platform =
@@ -225,6 +243,22 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 7. Lite Revenue Analytics, with the period, checkout funnel, and potential abandoned checkout value
 
 == Changelog ==
+
+= 1.5.0 =
+* New: Cash on delivery confirmation. A new cash on delivery order sends the customer one email with Confirm and Cancel buttons; opening the link changes nothing until a button is pressed, and the link works for 7 days. Confirm notes the order and, if it was held, moves it to Processing. Cancel cancels the order at once and restores stock. An order not confirmed in time (24 hours by default) is flagged for the merchant, never cancelled. Optionally, orders wait On hold until confirmed. Off by default; see Settings > Cash on delivery
+* New: Order status "Returned on delivery", which restores stock and is left out of WooCommerce Analytics revenue. Other statuses can also count as returns
+* New: Cash on delivery figures for the last 30 days, per currency: confirmed, cancelled by the customer, not confirmed, delivered and returned, with their values
+* New: Orders paid by cash on delivery from the order payment page are asked to confirm too
+* New: A "Send the request again" button on a cash on delivery order that has not been answered. It sends a new link and the old link stops working; at most once an hour and 3 times per order
+* New: A cash on delivery confirmation column in the WooCommerce orders list, and a filter for orders not confirmed in time
+* New: A device that opens 20 cash on delivery links that are not valid within an hour is asked to wait an hour before the next one is looked up
+* Change: Order bump records are deleted after the retention period the store sets, like other tracked records
+* Dev: New filters `scfe_cod_guard_needs_confirmation`, `scfe_cod_guard_deliver` and `scfe_cod_guard_stats`, and actions `scfe_cod_guard_confirmed` and `scfe_cod_guard_returned`
+* Note: Database schema 9 adds one table for cash on delivery confirmations. Uninstalling with data deletion on removes it, and also Checkout Lift Pro's cash on delivery settings and block list
+* Change: A payment reminder whose customer unsubscribed from the emails can still go by another channel the customer agreed to, such as WhatsApp or SMS from Checkout Lift Pro; the email itself is never sent to that address.
+* Dev: New filter `scfe_payment_rescue_other_channel`.
+* Fix: A payment reminder link that is wrong or can no longer be used no longer starts a guest session.
+* Fix: Green and orange text on the analytics screen is darker, for readable contrast.
 
 = 1.4.3 =
 * New: Failed payment reminders. When a card or online payment fails, one email links the customer back to the payment page of the same order. Off by default; see Settings > Checkout Recovery > Failed payments
@@ -372,6 +406,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds cash on delivery confirmation: one email with Confirm and Cancel buttons for each new cash on delivery order. Off by default. Database schema 9 adds one table. Update Checkout Lift Pro to 1.1.0 at the same time for its cash on delivery protection.
 
 = 1.4.3 =
 Adds failed payment reminders: one email that links the customer back to the payment page when a card or online payment fails. Off by default. Update Checkout Lift Pro at the same time.

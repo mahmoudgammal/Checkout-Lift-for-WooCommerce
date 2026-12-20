@@ -74,7 +74,6 @@ final class RescueLink {
 		}
 
 		nocache_headers();
-		$this->ensure_session();
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The token is the credential; a nonce cannot exist in a link sent by email.
 		$token  = sanitize_text_field( wp_unslash( (string) $_GET[ self::QUERY_ARG ] ) );
@@ -83,8 +82,13 @@ final class RescueLink {
 		$order  = null === $rescue ? false : wc_get_order( (int) $rescue['order_id'] );
 
 		if ( ! $order instanceof WC_Order || ! $order->needs_payment() ) {
+			// No session is started for an unusable link, so wrong links cannot
+			// fill the sessions table; a guest without one sees no notice
+			// (owner decision, 2026-12-20).
 			$this->leave( __( 'This payment link is no longer valid.', 'checkout-lift-for-woocommerce' ), 'notice' );
 		}
+
+		$this->ensure_session();
 
 		$this->rescues->record_click( (int) $rescue['message_id'], (int) $rescue['id'] );
 

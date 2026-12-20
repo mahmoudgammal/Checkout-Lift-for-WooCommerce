@@ -3,7 +3,7 @@
  * Plugin Name:          Checkout Lift for WooCommerce
  * Plugin URI:           https://mahmoudgamal.net/products/checkout-lift-for-woocommerce
  * Description:          WooCommerce abandoned cart tracking, an order bump, checkout analytics, and a checkout field editor. Abandoned cart recovery emails come with Pro.
- * Version:              1.4.3
+ * Version:              1.5.0
  * Author:               CheckoutLift
  * Author URI:           https://mahmoudgamal.net/
  * Text Domain:          checkout-lift-for-woocommerce
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SCFE_VERSION' ) ) {
-	define( 'SCFE_VERSION', '1.4.3' );
+	define( 'SCFE_VERSION', '1.5.0' );
 }
 if ( ! defined( 'SCFE_PLUGIN_DIR' ) ) {
 	define( 'SCFE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -152,5 +152,6 @@ function scfe_deactivate() {
 	wp_clear_scheduled_hook( $recovery_send_hook );
 	wp_clear_scheduled_hook( \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleScheduleHooks::REVENUE_CLASSIFY );
 	wp_clear_scheduled_hook( \DesignTich\SimpleCheckoutFieldsEditor\Core\Settings\ModuleScheduleHooks::PAYMENT_RESCUE );
+	wp_clear_scheduled_hook( \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodWorker::HOOK );
 }
 register_deactivation_hook( SCFE_PLUGIN_FILE, 'scfe_deactivate' );

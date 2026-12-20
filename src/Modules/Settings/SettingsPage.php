@@ -27,6 +27,14 @@ final class SettingsPage {
 	public const SLUG = 'scfe-settings';
 
 	/**
+	 * Tab that shows Pro's license panel, when Pro provides one.
+	 *
+	 * Pro checks that this constant exists before moving its license screen
+	 * here, so an older Checkout Lift keeps Pro's own screen.
+	 */
+	public const LICENSE_TAB = 'license';
+
+	/**
 	 * Register the submenu entry.
 	 */
 	public function register_menu(): void {

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Checkout Lift for WooCommerce 1.4.2\n"
+"Project-Id-Version: Checkout Lift for WooCommerce 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkout-lift-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T09:54:33+01:00\n"
+"POT-Creation-Date: 2026-12-20T12:40:43+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: checkout-lift-for-woocommerce\n"
@@ -95,7 +95,7 @@ msgstr ""
 #: src/Core/Privacy/PersonalDataExporter.php:93
 #: src/Modules/PaymentRescue/RescuePrivacy.php:106
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Status"
 msgstr ""
 
@@ -229,7 +229,7 @@ msgid "Order notes"
 msgstr ""
 
 #: src/Core/Settings/ModuleSettings.php:55
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Checkout Recovery"
 msgstr ""
 
@@ -246,7 +246,7 @@ msgid "WPML and Polylang support"
 msgstr ""
 
 #: src/Core/Settings/ModuleSettings.php:59
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Order bump"
 msgstr ""
 
@@ -286,7 +286,7 @@ msgid "Every fifteen minutes"
 msgstr ""
 
 #: src/Modules/CartTracking/CaptureController.php:87
-#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:85
+#: src/Modules/RevenueAnalytics/CheckoutEventsController.php:87
 msgid "Session expired."
 msgstr ""
 
@@ -332,6 +332,7 @@ msgstr ""
 
 #: src/Modules/CheckoutFieldsAdmin/SaveSettingsAction.php:70
 #: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Settings saved."
 msgstr ""
 
@@ -378,6 +379,354 @@ msgstr ""
 #, php-format
 msgid "%1$s (offending value: \"%2$s\")"
 msgstr ""
+
+#: src/Modules/CodGuard/CodController.php:136
+msgid "The settings could not be saved."
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Modules/CodGuard/CodEmail.php:46
+#, php-format
+msgid "Please confirm your order #%s"
+msgstr ""
+
+#: src/Modules/CodGuard/CodEmail.php:50
+msgid "One click confirms your cash on delivery order."
+msgstr ""
+
+#. translators: %s: customer first name.
+#: src/Modules/CodGuard/CodEmail.php:52
+#: src/Modules/PaymentRescue/RescueEmail.php:134
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#. translators: %s: customer first name.
+#: src/Modules/CodGuard/CodEmail.php:52
+#: src/Modules/PaymentRescue/RescueEmail.php:134
+msgid "Hi,"
+msgstr ""
+
+#: src/Modules/CodGuard/CodEmail.php:53
+msgid "Please confirm your order"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Modules/CodGuard/CodEmail.php:55
+#, php-format
+msgid "You chose to pay for order #%s in cash on delivery. Please confirm you still want it, so the store can prepare it."
+msgstr ""
+
+#: src/Modules/CodGuard/CodEmail.php:58
+#: src/Modules/CodGuard/CodLink.php:210
+msgid "Confirm my order"
+msgstr ""
+
+#: src/Modules/CodGuard/CodEmail.php:59
+msgid "If you did not place this order, you can cancel it with the link above or ignore this email."
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Modules/CodGuard/CodEmail.php:80
+#: src/Modules/PaymentRescue/RescueEmail.php:199
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: src/Modules/CodGuard/CodEmail.php:83
+msgid "To pay on delivery"
+msgstr ""
+
+#: src/Modules/CodGuard/CodEmail.php:98
+msgid "Changed your mind?"
+msgstr ""
+
+#: src/Modules/CodGuard/CodEmail.php:101
+msgid "Cancel this order"
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:87
+msgid "Your cash on delivery order"
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:90
+msgid "Too many links that are not valid were opened from this device. Please wait an hour, then use the link in the most recent message about your order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:100
+msgid "This link is not valid. Please use the link in the most recent message about your order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:104
+msgid "This link has expired. Please contact the store about your order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:138
+msgid "Checkout Lift: the customer confirmed this cash on delivery order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:142
+msgid "Released for fulfilment after the customer confirmed."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:154
+msgid "Thank you. Your order is confirmed and will be prepared for delivery."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:170
+msgid "Checkout Lift: the customer cancelled this cash on delivery order from the confirmation link."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:172
+msgid "Your order has been cancelled. Nothing will be delivered and you owe nothing."
+msgstr ""
+
+#. translators: 1: order number, 2: order total.
+#: src/Modules/CodGuard/CodLink.php:194
+#, php-format
+msgid "Order #%1$s, total %2$s, to be paid in cash on delivery."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:200
+msgid "You already confirmed this order. You can still cancel it before it is shipped."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:202
+msgid "Do you want to cancel this order?"
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:204
+msgid "Please confirm that you still want this order, so the store can prepare it for delivery."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:214
+msgid "Cancel my order"
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:245
+msgid "This order has been cancelled."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:247
+msgid "This order is confirmed. To change it now, please contact the store."
+msgstr ""
+
+#: src/Modules/CodGuard/CodLink.php:249
+msgid "This order can no longer be changed here. Please contact the store."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:49
+msgid "Cash on delivery confirmation"
+msgstr ""
+
+#. translators: 1: times sent again, 2: most times allowed.
+#: src/Modules/CodGuard/CodOrderScreen.php:94
+#, php-format
+msgid "Sent again %1$d of %2$d times."
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/Modules/CodGuard/CodOrderScreen.php:101
+#, php-format
+msgid "You can send the request again after %s."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:105
+msgid "Send the request again"
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:117
+msgid "The request was sent again with a new link. The old link no longer works."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:119
+msgid "The request could not be sent right now. It will be tried again within 15 minutes."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:121
+msgid "The request was sent again less than an hour ago. Try again later."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:123
+msgid "The request was already sent again 3 times for this order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:125
+msgid "The customer already answered, or the order is closed, so nothing was sent."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:139
+msgid "Returned: the parcel came back."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:141
+msgid "Delivered."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:143
+msgid "Cancelled by the customer from the confirmation link."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:145
+msgid "Cancelled."
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/Modules/CodGuard/CodOrderScreen.php:148
+#, php-format
+msgid "Confirmed by the customer on %s."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:150
+msgid "Not confirmed in time. Check with the customer before shipping."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:152
+msgid "The request to confirm could not be sent."
+msgstr ""
+
+#: src/Modules/CodGuard/CodOrderScreen.php:154
+msgid "Waiting to send the request to confirm."
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/Modules/CodGuard/CodOrderScreen.php:157
+#, php-format
+msgid "Waiting for the customer to confirm, until %s."
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:49
+#: src/Modules/CodGuard/CodPrivacy.php:65
+#: src/Modules/CodGuard/CodPrivacy.php:85
+msgid "Cash on delivery confirmations"
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:89
+#: src/Modules/PaymentRescue/RescuePrivacy.php:90
+#: build/dashboard.js:2
+msgid "Order"
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:93
+msgid "Answer"
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:94
+#: src/Modules/CodGuard/CodPrivacy.php:98
+msgid "None"
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:97
+msgid "Outcome"
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:101
+#: build/dashboard.js:12
+msgid "Created"
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:151
+msgid "Checkout Lift: cash on delivery confirmation"
+msgstr ""
+
+#: src/Modules/CodGuard/CodPrivacy.php:154
+msgid "When a customer chooses cash on delivery, this store asks them to confirm the order by email, with a link to confirm or cancel it. Checkout Lift keeps the order number, the amount, when the request was sent, the answer and what became of the order (delivered, returned or cancelled), with keyed codes made from the email address and phone number, not the values themselves. These records are deleted after the retention period the store sets, and never kept less than 7 days."
+msgstr ""
+
+#: src/Modules/CodGuard/CodResend.php:127
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:126
+msgid "You are not allowed to change this order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodResend.php:134
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:132
+msgid "This order no longer exists."
+msgstr ""
+
+#: src/Modules/CodGuard/CodReviewList.php:56
+msgid "All cash on delivery confirmations"
+msgstr ""
+
+#: src/Modules/CodGuard/CodReviewList.php:59
+#: src/Modules/CodGuard/CodState.php:81
+#: build/dashboard.js:2
+msgid "Not confirmed in time"
+msgstr ""
+
+#: src/Modules/CodGuard/CodReviewList.php:60
+msgid "Filter by cash on delivery confirmation"
+msgstr ""
+
+#: src/Modules/CodGuard/CodReviewList.php:115
+#: src/Modules/CodGuard/CodReviewList.php:120
+msgid "COD confirmation"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:76
+#: build/dashboard.js:2
+msgid "Returned"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:77
+#: build/dashboard.js:2
+msgid "Delivered"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:78
+msgid "Cancelled by the customer"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:79
+#: build/dashboard.js:2
+msgid "Cancelled"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:80
+#: build/dashboard.js:2
+msgid "Confirmed"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:82
+msgid "Request not sent"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:83
+msgid "Sending the request"
+msgstr ""
+
+#: src/Modules/CodGuard/CodState.php:84
+msgid "Waiting for the customer"
+msgstr ""
+
+#: src/Modules/CodGuard/CodWorker.php:141
+msgid "Checkout Lift: asked the customer by email to confirm this cash on delivery order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodWorker.php:142
+msgid "Checkout Lift: asked the customer by WhatsApp or SMS to confirm this cash on delivery order."
+msgstr ""
+
+#: src/Modules/CodGuard/CodWorker.php:151
+msgid "Checkout Lift: the request to confirm this cash on delivery order could not be sent. Please contact the customer before shipping."
+msgstr ""
+
+#: src/Modules/CodGuard/CodWorker.php:168
+msgid "Checkout Lift: the customer did not confirm this cash on delivery order in time. Please check with the customer before shipping."
+msgstr ""
+
+#: src/Modules/CodGuard/ReturnedStatus.php:47
+#: src/Modules/CodGuard/ReturnedStatus.php:70
+msgctxt "Order status"
+msgid "Returned on delivery"
+msgstr ""
+
+#. translators: %s: number of orders.
+#: src/Modules/CodGuard/ReturnedStatus.php:53
+#, php-format
+msgid "Returned on delivery <span class=\"count\">(%s)</span>"
+msgid_plural "Returned on delivery <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:78
 #: src/Modules/CustomOrderFields/OrderFieldsRenderer.php:135
@@ -446,7 +795,7 @@ msgstr ""
 #: src/Modules/OrderBump/BumpPage.php:42
 #: src/Modules/RecoveryDashboard/DashboardPage.php:54
 #: src/Modules/RevenueAnalytics/RevenuePage.php:42
-#: src/Modules/Settings/SettingsPage.php:54
+#: src/Modules/Settings/SettingsPage.php:62
 msgid "Loading…"
 msgstr ""
 
@@ -603,17 +952,6 @@ msgstr ""
 msgid "We could not take the payment for order #%s, so the order is not complete yet. You can try again with the same payment method or another one."
 msgstr ""
 
-#. translators: %s: customer first name.
-#: src/Modules/PaymentRescue/RescueEmail.php:134
-#, php-format
-msgid "Hi %s,"
-msgstr ""
-
-#. translators: %s: customer first name.
-#: src/Modules/PaymentRescue/RescueEmail.php:134
-msgid "Hi,"
-msgstr ""
-
 #. translators: %s: item quantity.
 #: src/Modules/PaymentRescue/RescueEmail.php:181
 #, php-format
@@ -627,12 +965,6 @@ msgid "+ %d more item"
 msgid_plural "+ %d more items"
 msgstr[0] ""
 msgstr[1] ""
-
-#. translators: %s: order number.
-#: src/Modules/PaymentRescue/RescueEmail.php:199
-#, php-format
-msgid "Order #%s"
-msgstr ""
 
 #: src/Modules/PaymentRescue/RescueEmail.php:203
 msgid "Total"
@@ -732,7 +1064,7 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:51
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:53
 #: src/Modules/PaymentRescue/RescuePrivacy.php:51
 #: src/Modules/PaymentRescue/RescuePrivacy.php:67
 #: src/Modules/PaymentRescue/RescuePrivacy.php:86
@@ -740,68 +1072,55 @@ msgid "Payment reminders"
 msgstr ""
 
 #. translators: 1: reminder number, 2: its state in words.
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:85
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:87
 #, php-format
 msgid "Reminder %1$d: %2$s"
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:111
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:113
 msgid "Stop reminders"
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:124
-msgid "You are not allowed to change this order."
-msgstr ""
-
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:130
-msgid "This order no longer exists."
-msgstr ""
-
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:158
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:160
 msgid "Paid through a reminder link."
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:159
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:161
 msgid "Paid while reminders were active."
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:161
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:163
 msgid "Stopped. No more reminders will be sent."
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:163
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:165
 msgid "Ended: the 7 days after the failed payment have passed."
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:165
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:167
 msgid "Active: the customer gets reminders to pay for 7 days after the failed payment."
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:178
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:180
 msgid "sent"
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:179
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:181
 msgid "sent, link followed"
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:181
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:183
 msgid "not sent"
 msgstr ""
 
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:183
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:185
 msgid "could not be sent"
 msgstr ""
 
 #. translators: %s: date and time the reminder is due.
-#: src/Modules/PaymentRescue/RescueOrderScreen.php:186
+#: src/Modules/PaymentRescue/RescueOrderScreen.php:188
 #, php-format
 msgid "due %s"
-msgstr ""
-
-#: src/Modules/PaymentRescue/RescuePrivacy.php:90
-#: build/dashboard.js:2
-msgid "Order"
 msgstr ""
 
 #: src/Modules/PaymentRescue/RescuePrivacy.php:94
@@ -900,7 +1219,7 @@ msgstr ""
 
 #: src/Modules/RevenueAnalytics/RevenuePage.php:27
 #: src/Modules/RevenueAnalytics/RevenuePage.php:28
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Revenue Analytics"
 msgstr ""
 
@@ -912,9 +1231,9 @@ msgstr ""
 msgid "Module settings could not be saved."
 msgstr ""
 
-#: src/Modules/Settings/SettingsPage.php:35
-#: src/Modules/Settings/SettingsPage.php:36
-#: build/dashboard.js:2
+#: src/Modules/Settings/SettingsPage.php:43
+#: src/Modules/Settings/SettingsPage.php:44
+#: build/dashboard.js:3
 msgid "Settings"
 msgstr ""
 
@@ -937,7 +1256,7 @@ msgid "Still being filled in"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Orders placed"
 msgstr ""
 
@@ -970,7 +1289,7 @@ msgid "Reached"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Abandoned"
 msgstr ""
 
@@ -1211,7 +1530,7 @@ msgid "Update field"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Cancel"
 msgstr ""
 
@@ -1284,12 +1603,12 @@ msgid "conditional"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Move up"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Move down"
 msgstr ""
 
@@ -1362,7 +1681,7 @@ msgid "Save"
 msgstr ""
 
 #: build/dashboard.js:2
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "Failed payments"
 msgstr ""
 
@@ -1499,6 +1818,7 @@ msgid "Turn this off to keep your settings and stored activity if you remove the
 msgstr ""
 
 #: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Save settings"
 msgstr ""
 
@@ -1615,638 +1935,718 @@ msgid "Variant applied"
 msgstr ""
 
 #: build/dashboard.js:2
+msgid "Estimated return costs avoided"
+msgstr ""
+
+#. translators: %d: number of orders the customer cancelled.
+#: build/dashboard.js:3
+#, js-format
+msgid "Estimate: %d order the customer cancelled before shipping, times the return cost you entered."
+msgid_plural "Estimate: %d orders the customer cancelled before shipping, times the return cost you entered."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/dashboard.js:3
+msgid "Cash on delivery orders, last 30 days"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "No cash on delivery order asked for confirmation in this period."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Counts orders that asked for confirmation. Values are order totals when placed."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Cash on delivery is not turned on in WooCommerce payments, so nothing here applies yet."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Order confirmation"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Ask cash on delivery customers to confirm their order"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Right after the order, the customer gets an email with a button to confirm and a link to cancel. A cancelled order puts its stock back."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Hours the customer has to confirm"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "From 1 to 168 hours. After that the order gets a note that it was not confirmed. It is never cancelled on its own."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Keep the order on hold until the customer confirms"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "The order waits in the On hold status and moves to Processing once confirmed. Leave this off to prepare orders as usual and only use the confirmation as a signal."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Returns"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "When a parcel comes back, set the order to “Returned on delivery”. Its stock goes back and it counts as a return below."
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Other statuses that also mean a return:"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "More cash on delivery protection in Pro"
+msgstr ""
+
+#: build/dashboard.js:3
+msgid "Pro confirms by WhatsApp or SMS, adds a cash on delivery fee, hides cash on delivery outside the cart totals you set, and blocks customers who keep returning parcels."
+msgstr ""
+
+#: build/dashboard.js:3
 msgid "General"
 msgstr ""
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "Checkout"
 msgstr ""
 
-#: build/dashboard.js:2
-#: build/dashboard.js:11
+#: build/dashboard.js:3
+msgid "Cash on delivery"
+msgstr ""
+
+#: build/dashboard.js:3
+#: build/dashboard.js:12
 msgid "Order bumps"
 msgstr ""
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
 msgid "A/B tests"
 msgstr ""
 
-#: build/dashboard.js:2
+#: build/dashboard.js:3
+msgid "License"
+msgstr ""
+
+#: build/dashboard.js:3
 msgid "Everything the plugin can do, and how each part behaves."
 msgstr ""
 
 #. translators: 1: number of days, 2: the figure for those days.
-#: build/dashboard.js:3
+#: build/dashboard.js:4
 #, js-format
 msgid "Previous %1$d days: %2$s"
 msgstr ""
 
 #. translators: 1: change with its sign and unit, such as +12.5%, 2: number of days.
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 #, js-format
 msgid "%1$s vs the %2$d days before"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Opened checkout only"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Chose shipping"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Chose payment"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Pressed Place order"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Mostly left empty"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Mostly not accepted as entered"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Mostly refused by a field rule"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Reason not known"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Edit in Checkout Fields"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Other fields also failed, each in fewer than 30 attempts, so they are not listed."
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "No field errors were recorded in this period."
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "Fewer than 30"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "No attempts were abandoned in this period."
 msgstr ""
 
-#: build/dashboard.js:4
-#: build/dashboard.js:7
+#: build/dashboard.js:5
+#: build/dashboard.js:8
 msgid "pts"
 msgstr ""
 
-#: build/dashboard.js:4
+#: build/dashboard.js:5
 msgid "fewer than 30 attempts"
 msgstr ""
 
 #. translators: 1: attempts needed, 2: attempts in the period.
-#: build/dashboard.js:5
+#: build/dashboard.js:6
 #, js-format
 msgid "Checkout health is shown once a period has at least %1$d checkout attempts. This period has %2$d."
 msgstr ""
 
 #. translators: 1: share of abandoned attempts, 2: checkout step.
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 #, js-format
 msgid "%1$s%% of abandoned attempts got no further than: %2$s."
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkout health"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "These are signals from checkout behaviour, not proof of why a shopper left."
 msgstr ""
 
-#: build/dashboard.js:6
 #: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Placement rate"
 msgstr ""
 
-#: build/dashboard.js:6
 #: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Placed orders divided by closed attempts"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Attempts with a field error"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Place order was stopped at least once because of a field"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Where abandoned attempts stop"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "The furthest step each abandoned attempt reached."
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Fields that fail most"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Share of checkout attempts with an error on the field. On the classic checkout an error is counted when the store refuses the field after Place order; on the Checkout block, when the block stops Place order because of it, and a field shown in both the billing and shipping forms can count once for each."
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Only measured checkouts are counted. These figures do not show what shoppers would have bought without the offer."
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkouts shown the offer"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkout attempts that opened with the offer on the page"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkouts that accepted it"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Checkout attempts where the shopper added the offer"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Orders with the offer"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Orders placed in this period with the offer in them"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Order bump revenue"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "The offer’s line with its tax, after refunds"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Last 7 days"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Last 30 days"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Period"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Custom range"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "From"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "To"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Overview"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "Revenue"
 msgstr ""
 
-#: build/dashboard.js:6
+#: build/dashboard.js:7
 msgid "A summary appears once 30 checkouts have finished in the period."
 msgstr ""
 
 #. translators: 1: checkouts out of ten that ended in an order, 2: checkouts out of ten that were abandoned.
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 #, js-format
 msgid "Of every 10 finished checkouts, %1$d ended in an order and %2$d were abandoned."
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Checkout attempts"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Abandoned attempts"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Checkout funnel"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Distinct measured sessions"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Orders created"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Inactive beyond your threshold"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Potential abandoned checkout value"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Captured cart value; not guaranteed lost or recoverable revenue"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Turn abandoned checkout value into recovered orders"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "A separate add-on can automate recovery and add deeper reporting."
 msgstr ""
 
-#: build/dashboard.js:7
 #: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Explore recovery add-ons"
 msgstr ""
 
-#: build/dashboard.js:7
+#: build/dashboard.js:8
 msgid "Measure checkout outcomes and the potential value sitting in abandoned checkouts."
 msgstr ""
 
 #. translators: %s: currency code, such as EGP.
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 #, js-format
 msgid "Store currency: %s"
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Each figure also shows the period of the same length just before. A rate is compared only when both periods have at least 30 finished checkouts. A change between periods is not proof of what caused it."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Checkout measurement is off. Enable recording in Recovery settings to collect new activity."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "You can see the potential value. The add-on helps recover it."
 msgstr ""
 
-#: build/dashboard.js:8
+#: build/dashboard.js:9
 msgid "Automated recovery emails, secure cart-resume links, and recovered-revenue reporting are provided by a separate add-on."
 msgstr ""
 
 #. translators: 1: amount, 2: minimum number of failed payments before a rate is shown.
-#: build/dashboard.js:9
+#: build/dashboard.js:10
 #, js-format
 msgid "%1$s. No rate below %2$d failed payments."
 msgstr ""
 
 #. translators: 1: amount, 2: percentage of failed payments.
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 #, js-format
 msgid "%1$s, %2$s%% of failed payments"
 msgstr ""
 
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "Failed payments, last 30 days"
 msgstr ""
 
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "Payment reminders are switched off. These figures are from before."
 msgstr ""
 
-#: build/dashboard.js:10
+#: build/dashboard.js:11
 msgid "No card payment has failed in this period."
 msgstr ""
 
 #. translators: %d: number of reminder emails sent.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "%d reminders sent"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Paid through a reminder link"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Paid after a reminder"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "“Paid after a reminder” counts orders paid in any way after a reminder was sent. It shows timing, not that the reminder caused the payment."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Values are the order totals at the failed payment. Refunds made later are not subtracted here."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Untitled order bump"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The chosen product no longer exists. Choose another product."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The chosen product is not a simple or variable product, so it is not offered. Choose a simple or variable product."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The chosen product cannot be bought right now (not published, out of stock or on backorder; for a variable product, none of its variations can be bought), so it is not offered until it can be."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose a product to offer."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Find a product"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Type a product name. Simple and variable published products; the shopper chooses the variation of a variable product in the offer."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No products found."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Product to offer"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Remove product"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No product chosen."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Image"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The product image"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No image"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "An image from the media library"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose the offer image"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose image"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Product"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "What the shopper sees"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Title"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Leave empty to use the product name."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Description"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "More order bumps come with Checkout Lift Pro"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Pro adds up to nine more order bumps, each with its own discount and cart rules, and lets one checkout show more than one of them."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "See Checkout Lift Pro"
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "“%s” is now shown on checkout."
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "“%s” is no longer shown on checkout."
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "Delete “%s”?"
 msgstr ""
 
 #. translators: %s: name of the order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "Show “%s” on checkout"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Add order bump"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Offer extra products above the Place order button. The shopper adds one with one tick; it is never ticked for them."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "This store has ten order bumps, the most it can have. Delete one to add another."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Name"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Shown"
 msgstr ""
 
-#: build/dashboard.js:11
-msgid "Created"
-msgstr ""
-
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Last modified"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Actions"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "No order bumps yet. Add one to offer it on checkout."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Not offered"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The new order is saved."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Delete"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The order bump leaves this list and is no longer offered. Its figures stay in Revenue Analytics, and it is kept in the archive below."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Delete order bump"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Order bump deleted."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Choose a product to see the offer."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "A guide to the offer. On checkout it takes your theme’s look."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The price shows once the order bump is saved."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Shown on checkout"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Not shown"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "← All order bumps"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "This order bump does not exist. It may have been deleted."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "New order bump"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Preview"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Switch the order bump on in the list of order bumps."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Order bump saved."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Save order bump"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "You have unsaved changes."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Leave without saving?"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Your changes to this order bump are not saved and will be lost."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Leave without saving"
 msgstr ""
 
 #. translators: %s: name of the deleted order bump.
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 #, js-format
 msgid "Delete “%s” for good?"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Archive"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Deleted order bumps. Their figures stay in Revenue Analytics until you delete them for good."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Deleted"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Delete permanently"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Its figures are removed from Revenue Analytics. Orders are not changed. This cannot be undone."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The order bump and its figures are deleted."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "The dashboard could not load its figures."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Recording checkout activity is switched off, so nothing new is being captured. Turn it on in Settings."
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "Checkout Activity"
 msgstr ""
 
-#: build/dashboard.js:11
+#: build/dashboard.js:12
 msgid "See unfinished checkouts and the value currently being left behind."
 msgstr ""

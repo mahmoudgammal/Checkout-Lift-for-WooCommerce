@@ -162,7 +162,17 @@ final class RescueWorker {
 		 */
 		$delivered = apply_filters( 'scfe_payment_rescue_deliver', null, $order, $step, $token, $attempt >= RescueRepository::MAX_ATTEMPTS );
 		$by_email  = ! is_bool( $delivered );
-		$sent      = $by_email ? $this->mailer->send( $order, $step, $token ) : $delivered;
+
+		if ( $by_email && ! $this->eligibility->may_email( $order ) ) {
+			// Unsubscribed from email, kept for another channel that did not take this one.
+			if ( $this->rescues->cancel_message( $message_id, RescueEligibility::UNSUBSCRIBED ) ) {
+				$this->notes->cancelled( $order, $step, RescueEligibility::UNSUBSCRIBED );
+			}
+
+			return;
+		}
+
+		$sent = $by_email ? $this->mailer->send( $order, $step, $token ) : $delivered;
 
 		if ( $sent ) {
 			$this->rescues->mark_sent( $message_id );

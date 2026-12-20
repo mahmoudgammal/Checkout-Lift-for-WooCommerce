@@ -119,6 +119,7 @@ final class Plugin {
 			$this->settings_module(),
 			$this->order_bump_records_module(),
 			$this->payment_rescue_module(),
+			$this->cod_guard_module(),
 		);
 
 		// Pro releases before 1.4.3 answer unsubscribe links themselves; one handler is enough.
@@ -195,6 +196,44 @@ final class Plugin {
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescuePrivacy( $rescues, $key, $privacy ),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueStatsController( $rescues, $settings ),
 			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\PaymentRescue\RescueNotice( $settings )
+		);
+	}
+
+	/**
+	 * Compose cash on delivery confirmation.
+	 *
+	 * Built in for the same reason as payment reminders: links already sent,
+	 * outcomes and privacy must keep working while the switch is off.
+	 *
+	 * @return \DesignTich\SimpleCheckoutFieldsEditor\Core\Contracts\Module
+	 */
+	private function cod_guard_module() {
+		$tables   = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames();
+		$orders   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodRepository( $tables );
+		$settings = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodSettings();
+		$identity = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodIdentity();
+		$tokens   = new \DesignTich\SimpleCheckoutFieldsEditor\Core\Recovery\ResumeToken();
+		$link     = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodLink( $orders, $tokens, new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodLinkLimit() );
+		$mailer   = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodMailer(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodEmail(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Email\BrandedEmailTemplate( new \DesignTich\SimpleCheckoutFieldsEditor\Core\Email\EmailBrand() )
+			)
+		);
+
+		$worker = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodWorker( $orders, $settings, $mailer, $link, $tokens );
+		$resend = new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodResend( $orders, $worker );
+
+		return new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodGuardModule(
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodStarter( $orders, $settings, $identity ),
+			$worker,
+			$link,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodOutcome( $orders, $settings ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\ReturnedStatus( $settings ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodOrderScreen( $orders, $resend ),
+			$resend,
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodReviewList( $orders, $settings ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodController( $settings, $orders ),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\CodGuard\CodPrivacy( $orders, $identity, new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings(), $settings )
 		);
 	}
 
@@ -732,6 +771,10 @@ final class Plugin {
 					),
 					new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpCart()
 				)
+			),
+			new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpRetention(
+				new \DesignTich\SimpleCheckoutFieldsEditor\Modules\OrderBump\BumpOrderRepository( new \DesignTich\SimpleCheckoutFieldsEditor\Core\Database\TableNames() ),
+				new \DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\PrivacySettings()
 			)
 		);
 	}

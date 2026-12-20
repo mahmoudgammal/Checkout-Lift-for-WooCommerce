@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace DesignTich\SimpleCheckoutFieldsEditor\Core\Unsubscribe;
 
+use DesignTich\SimpleCheckoutFieldsEditor\Core\Privacy\StoredKey;
+
 /**
  * Hashes an email address and signs unsubscribe links with one site secret.
  *
@@ -55,27 +57,7 @@ final class SuppressionKey {
 	 * The stored secret, created when missing.
 	 */
 	private function secret(): string {
-		if ( null !== $this->secret ) {
-			return $this->secret;
-		}
-
-		$stored = get_option( self::OPTION, '' );
-
-		if ( ! is_string( $stored ) || ! preg_match( '/^[a-f0-9]{64}$/', $stored ) ) {
-			$stored = bin2hex( random_bytes( 32 ) );
-			// A concurrent request may have created it first; keep whichever won.
-			if ( ! add_option( self::OPTION, $stored, '', false ) ) {
-				$existing = get_option( self::OPTION, '' );
-
-				if ( is_string( $existing ) && preg_match( '/^[a-f0-9]{64}$/', $existing ) ) {
-					$stored = $existing;
-				} else {
-					update_option( self::OPTION, $stored, false );
-				}
-			}
-		}
-
-		$this->secret = $stored;
+		$this->secret ??= StoredKey::get( self::OPTION );
 
 		return $this->secret;
 	}

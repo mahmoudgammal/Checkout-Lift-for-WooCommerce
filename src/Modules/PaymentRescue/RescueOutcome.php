@@ -99,7 +99,8 @@ final class RescueOutcome {
 	}
 
 	/**
-	 * Stop every active rescue of an address that unsubscribed.
+	 * Stop every active rescue of an address that unsubscribed, except those
+	 * another channel carries (owner decision 2026-12-19).
 	 *
 	 * @param mixed $email_hash Keyed hash of the address.
 	 */
@@ -109,6 +110,13 @@ final class RescueOutcome {
 		}
 
 		foreach ( $this->rescues->active_for_email( $email_hash ) as $rescue ) {
+			$order = wc_get_order( (int) $rescue['order_id'] );
+
+			// Another channel keeps the reminders; the worker skips their emails.
+			if ( $order instanceof WC_Order && RescueEligibility::other_channel( $order ) ) {
+				continue;
+			}
+
 			$this->stop( $rescue, RescueEligibility::UNSUBSCRIBED );
 		}
 	}
