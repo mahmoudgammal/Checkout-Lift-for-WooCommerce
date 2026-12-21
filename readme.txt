@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -244,6 +244,10 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.5.1 =
+* Dev: New action `scfe_cod_guard_order_total_changed`. An extension that adds to an order after checkout fires it with the order, and the cash on delivery figures then use the order's new total. Checkout Lift Pro 1.2.0 fires it when a post-purchase offer is accepted
+* Change: Uninstalling with data deletion on also removes Checkout Lift Pro's post-purchase offer settings and table
+
 = 1.5.0 =
 * New: Cash on delivery confirmation. A new cash on delivery order sends the customer one email with Confirm and Cancel buttons; opening the link changes nothing until a button is pressed, and the link works for 7 days. Confirm notes the order and, if it was held, moves it to Processing. Cancel cancels the order at once and restores stock. An order not confirmed in time (24 hours by default) is flagged for the merchant, never cancelled. Optionally, orders wait On hold until confirmed. Off by default; see Settings > Cash on delivery
 * New: Order status "Returned on delivery", which restores stock and is left out of WooCommerce Analytics revenue. Other statuses can also count as returns
@@ -406,6 +410,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Small update for Checkout Lift Pro 1.2.0's post-purchase offers: cash on delivery figures follow an order's new total, and uninstalling removes the offers' data. Update both at the same time.
 
 = 1.5.0 =
 Adds cash on delivery confirmation: one email with Confirm and Cancel buttons for each new cash on delivery order. Off by default. Database schema 9 adds one table. Update Checkout Lift Pro to 1.1.0 at the same time for its cash on delivery protection.
