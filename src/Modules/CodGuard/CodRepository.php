@@ -451,6 +451,19 @@ final class CodRepository {
 	}
 
 	/**
+	 * Set an order's total after a line was added to it. `updated_at` stays
+	 * as it was: the confirmation link's expiry counts from it (`CodLink`).
+	 *
+	 * @param int    $order_id Order ID.
+	 * @param string $total    The order's total now.
+	 */
+	public function set_order_total( int $order_id, string $total ): void {
+		global $wpdb;
+
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET order_total = %s WHERE order_id = %d', $this->table(), $total, $order_id ) );
+	}
+
+	/**
 	 * Delete the row of a deleted order.
 	 *
 	 * @param int $order_id Order ID.

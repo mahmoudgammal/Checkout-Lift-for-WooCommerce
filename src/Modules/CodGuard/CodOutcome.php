@@ -71,6 +71,18 @@ final class CodOutcome {
 	}
 
 	/**
+	 * `scfe_cod_guard_order_total_changed`: an extension added to the order
+	 * after checkout, so the report's value follows its new total.
+	 *
+	 * @param mixed $order The order.
+	 */
+	public function total_changed( $order ): void {
+		if ( $order instanceof \WC_Order ) {
+			$this->orders->set_order_total( $order->get_id(), (string) wc_format_decimal( (string) $order->get_total(), 4 ) );
+		}
+	}
+
+	/**
 	 * `woocommerce_before_delete_order`: a deleted order leaves no row.
 	 *
 	 * @param mixed $order_id Order ID.

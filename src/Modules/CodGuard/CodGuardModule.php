@@ -84,6 +84,8 @@ final class CodGuardModule implements Module {
 
 		add_action( 'woocommerce_order_status_changed', array( $this->outcome, 'status_changed' ), 10, 3 );
 		add_action( 'woocommerce_before_delete_order', array( $this->outcome, 'order_deleted' ) );
+		// Fired by Pro's post-purchase offers after adding a line to a placed order.
+		add_action( 'scfe_cod_guard_order_total_changed', array( $this->outcome, 'total_changed' ) );
 		add_action( 'before_delete_post', array( $this->outcome, 'post_deleted' ) );
 
 		add_filter( 'woocommerce_register_shop_order_post_statuses', array( $this->returned, 'register' ) );

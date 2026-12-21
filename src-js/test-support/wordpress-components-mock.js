@@ -55,6 +55,19 @@ const FormToggle = ( { checked, disabled, onChange, ...props } ) =>
 		'aria-label': props[ 'aria-label' ],
 	} );
 
+// A labelled switch: the real one is a checkbox with its label.
+const ToggleControl = ( { label, checked, onChange } ) =>
+	createElement(
+		'label',
+		null,
+		createElement( 'input', {
+			type: 'checkbox',
+			checked: !! checked,
+			onChange: ( e ) => onChange && onChange( e.target.checked ),
+		} ),
+		label
+	);
+
 // The help text sits beside the label, as in the real component, so it is not
 // part of the field's accessible name.
 // Like the real control, other props (onBlur, onKeyDown, min, max...) reach the input.
@@ -200,4 +213,5 @@ module.exports = {
 	TabPanel,
 	TextControl,
 	TextareaControl,
+	ToggleControl,
 };
