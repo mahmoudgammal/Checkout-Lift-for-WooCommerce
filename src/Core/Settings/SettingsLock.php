@@ -52,7 +52,7 @@ final class SettingsLock {
 		 * @since 1.5.0
 		 *
 		 * @param WP_Error|null $refusal  An error with the reason, or null.
-		 * @param string        $area     checkout_fields, order_bump, pro_order_bumps or recovery.
+		 * @param string        $area     checkout_fields, order_bump, pro_order_bumps, recovery, or exit_offers (Pro's exit offers screen).
 		 * @param array         $incoming The settings about to be saved.
 		 */
 		$refusal = apply_filters( 'scfe_settings_save_blocked', null, $area, $incoming );

@@ -1997,11 +1997,11 @@ msgstr "الطلب رقم %s"
 msgid "Total"
 msgstr "الإجمالي"
 
-#: src/Modules/PaymentRescue/RescueLink.php:86
+#: src/Modules/PaymentRescue/RescueLink.php:88
 msgid "This payment link is no longer valid."
 msgstr "رابط الدفع هذا لم يعد صالحًا."
 
-#: src/Modules/PaymentRescue/RescueLink.php:92
+#: src/Modules/PaymentRescue/RescueLink.php:96
 msgid "This order can no longer be paid as it is, because an item in it is out of stock. You can place a new order from the shop."
 msgstr "لم يعد من الممكن دفع هذا الطلب كما هو، لأن أحد منتجاته نفد من المخزون. يمكنك تقديم طلب جديد من المتجر."
 
@@ -2669,3 +2669,7 @@ msgstr "في انتظار العميل"
 #: src/Modules/CodGuard/CodReviewList.php:60
 msgid "Filter by cash on delivery confirmation"
 msgstr "التصفية حسب تأكيد الدفع عند الاستلام"
+
+#: build/dashboard.js:2
+msgid "Exit offer"
+msgstr "عرض الخروج"

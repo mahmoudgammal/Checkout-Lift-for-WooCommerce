@@ -19,6 +19,7 @@ export function areaNames() {
 		bump_offer: __( 'Order bump offer', 'checkout-lift-for-woocommerce' ),
 		bump_placement: __( 'Order bump place', 'checkout-lift-for-woocommerce' ),
 		emails: __( 'Recovery emails', 'checkout-lift-for-woocommerce' ),
+		exit_offer: __( 'Exit offer', 'checkout-lift-for-woocommerce' ),
 	};
 }
 

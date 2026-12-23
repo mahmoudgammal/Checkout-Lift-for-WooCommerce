@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 10.0
 WC tested up to: 11.3
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -244,6 +244,10 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 
 == Changelog ==
 
+= 1.5.2 =
+* Tweak: A/B test results name a test of Checkout Lift Pro 1.3.0's exit offers
+* Change: Uninstalling with data deletion on also removes Checkout Lift Pro's exit offer settings and table. The discount codes they gave are ordinary WooCommerce coupons and stay
+
 = 1.5.1 =
 * Dev: New action `scfe_cod_guard_order_total_changed`. An extension that adds to an order after checkout fires it with the order, and the cash on delivery figures then use the order's new total. Checkout Lift Pro 1.2.0 fires it when a post-purchase offer is accepted
 * Change: Uninstalling with data deletion on also removes Checkout Lift Pro's post-purchase offer settings and table
@@ -410,6 +414,9 @@ Yes. **Checkout Fields → Tools** exports your whole configuration to a file an
 * Complete removal of plugin-created options when data deletion is enabled on uninstall
 
 == Upgrade Notice ==
+
+= 1.5.2 =
+Small update for Checkout Lift Pro 1.3.0's exit offers: A/B test results name them, and uninstalling removes their data. Update both at the same time.
 
 = 1.5.1 =
 Small update for Checkout Lift Pro 1.2.0's post-purchase offers: cash on delivery figures follow an order's new total, and uninstalling removes the offers' data. Update both at the same time.
